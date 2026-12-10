@@ -1891,11 +1891,10 @@ de incerteza estatística conforme o
 protocolo estabelecido na
 Seção~\ref{sec:met-avaliacao}.
 
-A implementação será realizada em Python,
-utilizando bibliotecas compatíveis com
-as necessidades de processamento dos dados,
-aprendizado de máquina e operações
-vetoriais. As bibliotecas efetivamente
+A implementação do SERN será realizada
+em Python, com TensorFlow e Keras para
+a definição, o treinamento e a avaliação
+dos modelos neurais. As bibliotecas
 empregadas e suas versões serão documentadas.
 
 
@@ -1993,13 +1992,11 @@ foram obtidos e facilitarão a
 identificação de diferenças associadas
 às configurações experimentais.
 
-O protótipo não terá como finalidade
-reproduzir uma plataforma comercial
-de recomendação nem oferecer uma
-interface de interação com usuários
-finais. Sua finalidade será viabilizar
-a investigação experimental das fontes
-de informação consideradas.
+O uso do SERN será restrito à operação
+local pelo pesquisador para investigar
+os efeitos das fontes de informação
+consideradas na reordenação das notícias
+já expostas em cada impressão.
 
 \subsection{Limitações e alcance das conclusões}
 \label{subsec:met-limitacoes}
@@ -2191,11 +2188,21 @@ e semântico-relacional, permitindo a
 execução das configurações A, B, C e D.
 
 Após a verificação do funcionamento
-do protótipo, serão realizados os
+do motor experimental, serão realizados os
 experimentos piloto, o ajuste dos
 hiperparâmetros e a seleção do
 número de épocas com base na
 validação interna.
+
+Entre M1 e M2, será definido o contrato de
+integração que especifica como o painel
+envia configurações, solicita execuções
+e recupera estados e resultados do motor
+experimental.
+Após a verificação do contrato no piloto,
+a integração e os testes do painel
+ocorrerão em M3 e M4, com dados de
+treinamento e validação.
 
 Com as decisões de modelagem
 estabelecidas, os modelos serão
@@ -2211,10 +2218,9 @@ contrastes fatoriais e as
 estimativas de incerteza estatística.
 
 A etapa final compreenderá a análise
-dos resultados, a documentação
-das condições de execução e
-a elaboração do texto final
-do TCC II.
+dos resultados, a documentação das
+condições de execução e do uso do painel
+e a redação do TCC~II.
 
 O Quadro~\ref{qua:met-cronograma-tcc2}
 apresenta a distribuição preliminar
@@ -2253,6 +2259,11 @@ das atividades.
 		e da representação histórica &
 		X & X & & & \\
 		\hline
+
+		Definição do contrato de integração
+		entre motor e painel &
+		X & X & & & \\
+		\hline
 		
 		Implementação dos componentes
 		contextual e semântico-relacional &
@@ -2266,6 +2277,10 @@ das atividades.
 		
 		Experimento piloto, validação
 		e seleção de hiperparâmetros &
+		& & X & X & \\
+		\hline
+
+		Integração e testes do painel local &
 		& & X & X & \\
 		\hline
 		
@@ -2323,18 +2338,12 @@ modelos, o treinamento das quatro
 configurações e a avaliação
 dos rankings produzidos.
 
-O protótipo experimental será
-desenvolvido em Python, com
-utilização de bibliotecas
-adequadas à manipulação de dados,
-operações numéricas, aprendizado
-de máquina e análise estatística.
-
-A seleção definitiva das
-bibliotecas e de suas versões
-será realizada durante a
-preparação do ambiente de
-desenvolvimento e documentada
+Na preparação do ambiente em Python,
+serão selecionadas as bibliotecas
+auxiliares para manipulação de dados,
+operações numéricas e análise estatística.
+Serão registradas as versões de Python,
+TensorFlow, Keras e das demais dependências
 para fins de reprodutibilidade.
 
 A implementação será organizada
@@ -2423,13 +2432,15 @@ registros necessários para
 reconstituir o procedimento
 executado.
 
-O protótipo será destinado
-à execução experimental
-controlada, não sendo prevista
-a implementação de uma
-interface gráfica ou sua
-integração a uma plataforma
-de recomendação em produção.
+O SERN contará com um painel gráfico local
+para o pesquisador, previsto para o TCC II
+e preferencialmente desenvolvido em Streamlit.
+O painel permitirá configurar e iniciar
+execuções, acompanhar seu andamento,
+consultar resultados e exportar evidências.
+O motor experimental manterá uma entrada
+por linha de comando e concentrará as regras
+de preparação, treinamento e avaliação.
 
 
 
