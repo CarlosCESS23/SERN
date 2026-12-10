@@ -1,0 +1,66 @@
+@startuml
+' Base: arquitetura da especificação SERN v0.2, §§ 5–7 e D01–D05.
+!pragma layout smetana
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam defaultFontColor #142337
+skinparam backgroundColor white
+skinparam ArrowColor #46617B
+skinparam PackageBorderColor #365671
+skinparam PackageBackgroundColor #F3F7FA
+skinparam ComponentBorderColor #365671
+skinparam ComponentBackgroundColor #FFFFFF
+skinparam RectangleBorderColor #365671
+skinparam RectangleBackgroundColor #EAF2F7
+skinparam nodesep 25
+skinparam ranksep 42
+
+title SERN — Diagrama de componentes
+
+package "Entradas locais" {
+    component "Painel do Pesquisador\nStreamlit (preferencial)\nT01–T04" as Painel
+    component "Linha de comando" as CLI
+}
+
+rectangle "«interface»\nOperação local" as Operacao
+
+package "Motor experimental em Python" {
+    component "Gestão de experimentos\nConfiguração e orquestração" as Gerenciamento
+    component "Preparação\nMIND-small" as Dados
+    component "Treino, validação\ne reajuste" as Treino
+    component "Núcleo neural\nTensorFlow/Keras" as Nucleo
+    component "Pontuação e ranking\nListas completas" as Ranking
+    component "Cálculo de métricas\nNDCG@10 e Recall@10" as Metricas
+    component "Comparação fatorial\nEfeitos, interação e ICs" as Comparacao
+    component "Exportação" as Exportacao
+    rectangle "«interface»\nRótulos do teste" as Relevancia
+    rectangle "«interface»\nRegistros e artefatos" as Registros
+    component "Persistência local" as Persistencia
+}
+
+Painel ..> Operacao
+CLI ..> Operacao
+Operacao <|.. Gerenciamento
+
+Gerenciamento ..> Dados
+Gerenciamento ..> Treino
+Gerenciamento ..> Ranking
+Gerenciamento ..> Metricas
+Gerenciamento ..> Comparacao
+Gerenciamento ..> Exportacao
+Gerenciamento ..> Registros
+
+Treino ..> Dados : partições autorizadas
+Treino ..> Nucleo : ajuste
+Ranking ..> Nucleo : modelo congelado
+Ranking ..> Dados : entrada sem rótulos
+Metricas ..> Ranking : ranking gerado
+Metricas .right.> Relevancia
+Dados .right.|> Relevancia
+Comparacao ..> Metricas : por impressão
+Comparacao ..> Dados : grupos por usuário
+Exportacao ..> Registros : consulta
+Registros <|.. Persistencia
+@enduml

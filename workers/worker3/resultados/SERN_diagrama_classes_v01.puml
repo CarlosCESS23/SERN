@@ -1,0 +1,197 @@
+' Uma modelagem de classes em cinco vistas para o espaço de texto da monografia.
+' Base: especificação SERN v0.2, §§ 4–10, e UC01–UC06.
+@startuml SERN_diagrama_classes_v01
+!startsub estilo
+!pragma layout smetana
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #142337
+skinparam backgroundColor white
+skinparam ArrowColor #46617B
+skinparam ClassBorderColor #365671
+skinparam ClassBackgroundColor #F4F8FC
+skinparam nodesep 22
+skinparam ranksep 32
+!endsub
+
+title SERN — Estrutura de classes
+
+class ConfiguracaoExperimento
+class ParticoesMIND
+class LoteExperimental
+class TentativaExecucao
+class ModeloNeural
+class Avaliacao
+class Ranking
+class ComparacaoFatorial
+
+LoteExperimental "0..*" -left-> "1" ConfiguracaoExperimento : configuração usada
+ConfiguracaoExperimento "0..*" -down-> "1" ParticoesMIND : dados validados
+LoteExperimental "1" *-down- "0..*" TentativaExecucao
+TentativaExecucao "1" -right- "0..*" ModeloNeural : artefatos
+TentativaExecucao "1" -down- "0..1" Avaliacao : avaliação final
+Avaliacao "1" *-right- "0..*" Ranking : rankings
+ComparacaoFatorial "0..*" -up-> "4" Avaliacao : A–D da mesma semente
+@enduml
+
+@startuml SERN_diagrama_classes_dados_v01
+!includesub SERN_diagrama_classes_v01.puml!estilo
+title SERN — Dados do MIND-small
+
+class PreparadorMIND <<serviço>> {
+    +validar(origens): Diagnostico
+    +preparar(origens): ParticoesMIND
+}
+class ParticoesMIND {
+    +idDados: Identificador
+    +origens: train, dev
+    +arquivos, digests, contagens
+    +manifestoTemporal
+    +paresDeAjuste(etapa, semente)
+    +impressoesParaPontuar(etapa)
+    +agrupamentoPorUsuario()
+}
+class RotulosTeste {
+    +idParticao: Identificador
+    +cliquesPorImpressaoECandidato
+}
+class Impressao {
+    +chave: Origem e ID original
+    +horaRegistrada: DataHora
+    +historico: Lista<IdNoticia>
+    +candidatos: Lista<IdNoticia>
+}
+class Noticia {
+    +id: IdNoticia
+    +entidadesTitulo: Lista<IdEntidade>
+    +entidadesResumo: Lista<IdEntidade>
+}
+
+PreparadorMIND .down.> ParticoesMIND : produz
+PreparadorMIND .right.> RotulosTeste : segrega
+ParticoesMIND "0..*" -down-> "0..*" Impressao : visões por etapa
+Impressao "0..*" -down-> "0..*" Noticia : histórico e candidatos
+@enduml
+
+@startuml SERN_diagrama_classes_execucao_v01
+!includesub SERN_diagrama_classes_v01.puml!estilo
+title SERN — Execução e registros
+
+class Orquestrador <<serviço>> {
+    +registrarConfiguracao(configuracao)
+    +iniciar(configuracao): IdLote
+    +consultarEstado(idLote)
+}
+class ConfiguracaoExperimento {
+    +id, versaoProtocolo
+    +modo: Piloto ou Final
+    +sementes, dimensaoComum
+    +hiperparametros, orcamentoBusca
+    +validar(): Diagnostico
+}
+enum Condicao {
+    A (0,0)
+    B (1,0)
+    C (0,1)
+    D (1,1)
+}
+class LoteExperimental {
+    +id: Identificador
+    +progressoPorCondicaoESemente
+    +situacaoDaComparacao
+}
+class TentativaExecucao {
+    +id, semente, etapa, estado
+    +ambiente, versaoCodigo
+    +eventos, escolhasCongeladas
+    +registrarEvento(evento)
+}
+interface RepositorioExperimental {
+    +registrarConfiguracao(configuracao)
+    +gravarTentativa(tentativa)
+    +persistirArtefato(id, artefato)
+    +recuperarHistorico(idLote)
+    +consultarResultado(id, chave)
+}
+class ExportadorEvidencias <<serviço>> {
+    +exportar(id, destino): Pacote
+}
+
+Orquestrador .down.> LoteExperimental : coordena
+LoteExperimental "0..*" -down-> "1" ConfiguracaoExperimento
+LoteExperimental "1" *-right- "0..*" TentativaExecucao
+ConfiguracaoExperimento .down.> Condicao : seleção de 1 a 4
+TentativaExecucao ..> Condicao : condição usada
+TentativaExecucao "0..*" --> "0..1" TentativaExecucao : anterior
+Orquestrador .up.> RepositorioExperimental
+ExportadorEvidencias .right.> RepositorioExperimental
+@enduml
+
+@startuml SERN_diagrama_classes_treino_v01
+!includesub SERN_diagrama_classes_v01.puml!estilo
+title SERN — Treino e ranking
+
+class Orquestrador
+class Treinador <<serviço>> {
+    +ajustar(configuracao, pares)
+    +selecionarNaValidacao(resultados)
+    +reajustar(escolhasCongeladas, pares)
+}
+class ModeloNeural <<TensorFlow/Keras>> {
+    +idArtefato, etapaAjuste
+    +pesos, vocabularios, vieses
+    +congelado: Boolean
+    +pontuar(impressao, noticias)
+}
+class Impressao
+class GeradorRanking <<serviço>> {
+    +rankear(modelo, impressoes, noticias)
+}
+class Ranking {
+    +chaveImpressao
+    +posicoes: Lista<Posicao, IdNoticia, Escore>
+}
+
+Orquestrador .down.> Treinador : coordena o ajuste
+Treinador .down.> ModeloNeural : ajusta
+GeradorRanking .left.> ModeloNeural : obtém escores
+GeradorRanking .down.> Ranking : ordena toda a lista
+ModeloNeural .down.> Impressao : entrada sem rótulos
+@enduml
+
+@startuml SERN_diagrama_classes_avaliacao_v01
+!includesub SERN_diagrama_classes_v01.puml!estilo
+title SERN — Avaliação e comparação
+
+class CalculadorMetricas <<serviço>> {
+    +medirTeste(rankings, rotulos): Avaliacao
+    +medirValidacao(rankings, relevancias)
+}
+class RotulosTeste
+class Ranking
+class Avaliacao {
+    +id, refTeste, refRelevancia
+    +impressoesAvaliaveis, exclusoes
+    +metricasPorImpressao, denominador
+    +ndcg@10, recall@10: Agregados
+}
+class ComparadorFatorial <<serviço>> {
+    +validarPareamento(avaliacoes)
+    +estimar(avaliacoes, grupos, semente)
+}
+class ComparacaoFatorial {
+    +idLote
+    +sementeTreino, sementeBootstrap
+    +contrastes, interacao, intervalos95
+}
+
+CalculadorMetricas .right.> RotulosTeste : após o ranking
+CalculadorMetricas .down.> Avaliacao : produz
+Avaliacao "1" *-down- "0..*" Ranking
+ComparadorFatorial .down.> ComparacaoFatorial : estima
+ComparacaoFatorial "0..*" -up-> "4" Avaliacao : A–D por semente
+@enduml
