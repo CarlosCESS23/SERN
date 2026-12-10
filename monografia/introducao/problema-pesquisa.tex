@@ -1,0 +1,131 @@
+\section{Problema de Pesquisa}
+
+Os sistemas de recomendação podem utilizar
+diferentes fontes de informação para estimar
+a relevância dos itens. Entretanto, a ampliação
+das informações disponíveis não assegura
+necessariamente melhorias na qualidade
+das recomendações.
+
+Informações contextuais podem apresentar
+diferentes níveis de relevância para
+determinada tarefa, enquanto representações
+semântico-relacionais dependem da qualidade
+e da cobertura das relações existentes
+no domínio.
+
+Assim, o enriquecimento de um recomendador
+pode produzir ganhos, resultados semelhantes
+ou reduções de desempenho.
+
+Embora a utilização dessas dimensões já
+tenha sido investigada na literatura,
+permanece relevante examinar suas
+contribuições em condições experimentais
+delimitadas, considerando as características
+do conjunto de dados e das representações
+utilizadas.
+
+Diante desse cenário, estabelece-se
+a seguinte questão de pesquisa:
+
+\begin{quote}
+	\textit{Em que medida a incorporação
+		individual e combinada do contexto
+		temporal e do conhecimento
+		semântico-relacional influencia
+		a qualidade da reordenação de notícias,
+		em comparação com uma abordagem
+		baseada apenas no histórico
+		de interações?}
+\end{quote}
+
+A investigação considera a comparação
+entre configurações que utilizam diferentes
+combinações dessas fontes de informação,
+sem pressupor antecipadamente a
+superioridade de qualquer uma delas.
+
+\subsection{Hipóteses da Pesquisa}
+
+Com base no problema de pesquisa
+apresentado, foram estabelecidas
+hipóteses científicas destinadas
+a orientar a avaliação experimental
+da contribuição das informações
+contextuais e do conhecimento
+semântico-relacional na qualidade
+das recomendações.
+
+As hipóteses serão examinadas por
+meio de um delineamento fatorial
+\(2 \times 2\), considerando a
+presença ou ausência dessas duas
+fontes de informação e mantendo
+o histórico de interações como
+referência comum às configurações
+experimentais.
+
+Nesse sentido, são estabelecidas
+as seguintes hipóteses:
+
+\begin{description}
+	
+	\item[H0 -- Hipótese nula:]
+	A incorporação de informações
+	contextuais e semântico-relacionais
+	não produz diferenças sistemáticas
+	na qualidade da reordenação
+	de notícias, segundo as métricas
+	e condições experimentais estabelecidas.
+	
+	\item[H1 -- Hipótese alternativa:]
+	A incorporação de pelo menos uma
+	dessas fontes de informação produz
+	diferenças mensuráveis na qualidade
+	da reordenação de notícias.
+	
+	\item[H2 -- Hipótese de interação:]
+	Existe interação entre o contexto
+	temporal e o conhecimento
+	semântico-relacional, de modo
+	que a contribuição de uma fonte
+	para o desempenho depende da
+	presença ou ausência da outra.
+	
+\end{description}
+
+As hipóteses não pressupõem que
+a incorporação de informações
+adicionais produza necessariamente
+resultados superiores.
+
+A avaliação poderá identificar
+ganhos, perdas ou diferenças que
+não sejam estatisticamente conclusivas.
+
+A hipótese de interação será
+examinada separadamente, por meio
+do contraste correspondente ao
+delineamento fatorial \(2 \times 2\).
+
+A investigação utilizará a
+NDCG@10 como métrica principal
+de qualidade da recomendação,
+complementada pela Recall@10,
+juntamente com procedimentos
+estatísticos adequados à
+estrutura dos dados.
+
+A análise considerará a magnitude,
+a consistência e a incerteza das
+diferenças observadas, evitando
+interpretar a ausência de
+significância estatística como
+comprovação definitiva da
+inexistência de diferenças.
+
+Os procedimentos utilizados
+para examinar essas hipóteses
+serão detalhados no capítulo
+de Metodologia.

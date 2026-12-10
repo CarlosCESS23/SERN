@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="620" viewBox="0 0 1500 620">
+<rect x="0" y="0" width="1500" height="620" fill="#FFFFFF"/>
+<text x="750" y="43" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" font-weight="700" fill="#1E2F40">Fundamentos da investigação</text>
+<rect x="46" y="78" width="334" height="188" rx="17" fill="#E5EDF6" stroke="#CCD8E3" stroke-width="2"/>
+<rect x="64" y="95" width="8" height="42" rx="4" fill="#28527A"/>
+<text x="85" y="116" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#28527A">Sistemas de</text><text x="85" y="145" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#28527A">recomendação</text>
+<text x="71" y="188" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#24384B">Interações e histórico</text>
+<text x="71" y="220" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#24384B">de preferências</text>
+<path d="M 213 266 L 213 308" stroke="#738393" stroke-width="3" fill="none"/>
+<path d="M 204 300 L 213 311 L 222 300" fill="none" stroke="#738393" stroke-width="3"/>
+<rect x="404" y="78" width="334" height="188" rx="17" fill="#E9EEF8" stroke="#CCD8E3" stroke-width="2"/>
+<rect x="422" y="95" width="8" height="42" rx="4" fill="#3C5787"/>
+<text x="443" y="127" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#3C5787">Contexto</text>
+<text x="429" y="188" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#24384B">Situação de consumo</text>
+<text x="429" y="220" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#24384B">e contexto relevante</text>
+<path d="M 571 266 L 571 308" stroke="#738393" stroke-width="3" fill="none"/>
+<path d="M 562 300 L 571 311 L 580 300" fill="none" stroke="#738393" stroke-width="3"/>
+<rect x="762" y="78" width="334" height="188" rx="17" fill="#EEEAF5" stroke="#CCD8E3" stroke-width="2"/>
+<rect x="780" y="95" width="8" height="42" rx="4" fill="#705A8C"/>
+<text x="801" y="127" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#705A8C">Semântica relacional</text>
+<text x="787" y="188" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#24384B">Entidades e relações</text>
+<text x="787" y="220" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#24384B">entre conteúdos</text>
+<path d="M 929 266 L 929 308" stroke="#738393" stroke-width="3" fill="none"/>
+<path d="M 920 300 L 929 311 L 938 300" fill="none" stroke="#738393" stroke-width="3"/>
+<rect x="1120" y="78" width="334" height="188" rx="17" fill="#E9F0ED" stroke="#CCD8E3" stroke-width="2"/>
+<rect x="1138" y="95" width="8" height="42" rx="4" fill="#32695A"/>
+<text x="1159" y="127" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#32695A">TV conectada</text>
+<text x="1145" y="188" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#24384B">Consumo compartilhado</text>
+<text x="1145" y="220" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" fill="#24384B">e situações variáveis</text>
+<path d="M 1287 266 L 1287 308" stroke="#738393" stroke-width="3" fill="none"/>
+<path d="M 1278 300 L 1287 311 L 1296 300" fill="none" stroke="#738393" stroke-width="3"/>
+<rect x="156" y="326" width="1188" height="105" rx="18" fill="#EDF2F7" stroke="#CBD7E1" stroke-width="2"/>
+<text x="750" y="368" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" fill="#1D3851">Questão de pesquisa</text>
+<text x="750" y="404" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" fill="#26394D">Qual é a contribuição da integração entre contexto e semântica para a recomendação em TV?</text>
+<path d="M 750 431 L 750 472" stroke="#738393" stroke-width="3" fill="none"/>
+<path d="M 741 462 L 750 474 L 759 462" fill="none" stroke="#738393" stroke-width="3"/>
+<rect x="260" y="488" width="980" height="84" rx="16" fill="#FFFFFF" stroke="#4C647A" stroke-width="2"/>
+<text x="750" y="527" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" fill="#1D3851">Avaliação experimental</text>
+<text x="750" y="557" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" fill="#39546B">Comparar o uso conjunto com alternativas menos estruturadas</text>
+</svg>

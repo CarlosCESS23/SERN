@@ -1,0 +1,2435 @@
+\section{Delineamento da Pesquisa}
+\label{sec:met-delineamento}
+
+Esta pesquisa caracteriza-se, quanto à natureza, como aplicada, por investigar um problema relacionado à utilização de diferentes fontes de informação em sistemas de recomendação. Quanto à abordagem, classifica-se como quantitativa, uma vez que a avaliação será realizada por meio de métricas numéricas e procedimentos de análise estatística.
+
+Quanto aos objetivos, a investigação apresenta caráter predominantemente explicativo, ao buscar examinar as contribuições individuais e combinadas da incorporação de informações contextuais e conhecimento semântico-relacional sobre a qualidade das recomendações.
+
+O estudo também contempla uma etapa exploratória, destinada à identificação, caracterização e análise preliminar dos conjuntos de dados disponíveis.
+Em relação aos procedimentos, será adotado um delineamento experimental
+computacional com avaliação offline, fundamentado na utilização de registros de interações previamente coletados.
+
+Com isso, a pesquisa apresenta caráter empírico, pois suas conclusões serão fundamentadas em evidências obtidas por meio da implementação, execução e avaliação de modelos computacionais.
+
+O experimento será estruturado segundo um delineamento fatorial \(2 \times 2\), considerando dois fatores: a utilização de informações contextuais e a utilização de conhecimento semântico-relacional.
+
+Cada fator apresentará dois níveis, correspondentes à presença ou à ausência da respectiva fonte de informação.
+
+A combinação desses fatores resultará em quatro configurações experimentais: \textbf{(A)} histórico de interações; \textbf{(B)} histórico de interações acrescido de contexto; \textbf{(C)} histórico de interações acrescido de conhecimento semântico-relacional; e \textbf{(D)} histórico de interações combinado com ambas as fontes adicionais.
+
+A unidade principal de avaliação será a impressão registrada no MIND-small, correspondente a uma lista de notícias expostas a um usuário em determinado instante.
+
+Para cada impressão, as quatro configurações deverão ordenar os mesmos itens candidatos, utilizando os respectivos rótulos de clique como referência para avaliar a qualidade do ranking produzido.
+
+O histórico de interações permanecerá como fonte de informação comum às quatro configurações.
+
+Será preservada uma arquitetura de referência compartilhada, permitindo a incorporação independente dos componentes contextual e semântico-relacional.
+
+As configurações serão treinadas separadamente, sob condições comparáveis de preparação, treinamento e avaliação, buscando reduzir fatores de confusão na interpretação dos resultados.
+
+A investigação buscará examinar a contribuição individual de cada fator e verificar a existência de possíveis efeitos de interação entre contexto e conhecimento semântico-relacional.
+Não será pressuposta a superioridade de qualquer configuração, considerando que a incorporação de novas informações poderá produzir ganhos, perdas ou diferenças não conclusivas.
+
+A avaliação será realizada no domínio de recomendação de notícias, utilizando o conjunto de dados MIND-small.
+
+A tarefa experimental consistirá na reordenação das notícias expostas em cada impressão, considerando os históricos de interação, as informações contextuais e os vínculos semântico-relacionais disponíveis.
+
+A utilização de outros conjuntos
+de dados poderá ser considerada
+como ampliação posterior da pesquisa,
+desde que não comprometa a execução
+do experimento principal. Como instrumento da investigação, será desenvolvido um protótipo experimental capaz de preparar os dados, executar as quatro configurações propostas, produzir rankings de notícias e registrar os resultados obtidos.
+
+O protótipo não terá como finalidade reproduzir integralmente uma plataforma comercial, mas permitir a execução controlada e reproduzível do experimento.
+
+
+A Figura~\ref{fig:met-fluxo} apresenta a organização geral das etapas previstas para a execução do experimento computacional.
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Fluxo geral da metodologia experimental}
+	\label{fig:met-fluxo}
+	
+	\begin{tikzpicture}[
+		bloco/.style={
+			draw,
+			rounded corners=3pt,
+			minimum width=3.4cm,
+			minimum height=1.2cm,
+			text width=3cm,
+			align=center,
+			font=\small
+		},
+		seta/.style={
+			-{Stealth[length=2.5mm]},
+			thick
+		}
+		]
+		
+		\node[bloco] (dados) at (0,0)
+		{Conjunto de dados\\MIND-small};
+		
+		\node[bloco] (prep) at (4.1,0)
+		{Preparação e\\particionamento};
+		
+		\node[bloco] (repr) at (8.2,0)
+		{Representações\\das informações};
+		
+		\node[bloco] (config) at (8.2,-2.5)
+		{Configurações\\A, B, C e D};
+		
+		\node[bloco] (ranking) at (4.1,-2.5)
+		{Treinamento e\\reordenação};
+		
+		\node[bloco] (avaliacao) at (0,-2.5)
+		{Avaliação e\\análise estatística};
+		
+		\draw[seta] (dados) -- (prep);
+		\draw[seta] (prep) -- (repr);
+		\draw[seta] (repr) -- (config);
+		\draw[seta] (config) -- (ranking);
+		\draw[seta] (ranking) -- (avaliacao);
+		
+	\end{tikzpicture}
+	
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria.\par}
+\end{figure}
+
+Os resultados serão analisados
+considerando as características
+do conjunto de dados MIND-small,
+os procedimentos de avaliação
+e as limitações das representações
+utilizadas.
+
+Por se tratar de uma avaliação
+computacional com dados previamente
+coletados, as conclusões estarão
+relacionadas ao desempenho preditivo
+dos modelos nas condições investigadas,
+não implicando necessariamente efeitos
+sobre a satisfação dos usuários
+em ambientes reais.
+
+\section{Seleção e Caracterização do Conjunto de Dados}
+\label{sec:met-selecao}
+
+A seleção do conjunto de dados constitui uma etapa fundamental para a viabilidade da pesquisa, uma vez que o delineamento experimental proposto depende da disponibilidade de registros de interação, informações contextuais e conhecimento semântico-relacional associado aos itens.
+
+A escolha não se fundamentou exclusivamente na quantidade de registros ou na utilização prévia das bases em estudos científicos. Foram consideradas a qualidade e a disponibilidade das informações, sua adequação à tarefa de recomendação e a possibilidade de implementar as quatro configurações experimentais sob condições comparáveis.
+
+Após a inspeção preliminar dos conjuntos de dados Amazon-Book, Last-FM, MIND-small e LDOS-CoMoDa, o MIND-small foi selecionado como conjunto de dados principal da pesquisa. 
+
+
+A escolha considerou a disponibilidade
+de registros de impressão, históricos
+de interação, informações temporais,
+listas de notícias candidatas e vínculos
+tipados de menção entre notícias e
+entidades identificadas nos títulos
+e resumos.
+
+
+
+Essas características permitem estabelecer
+uma tarefa de reordenação de notícias
+com condições comparáveis de avaliação
+para as quatro configurações experimentais.
+
+
+
+\subsection{Critérios de seleção}
+\label{subsec:met-criterios}
+
+Para a seleção do conjunto de dados, foram considerados critérios relacionados à disponibilidade, à qualidade e à estrutura das informações necessárias à pesquisa, buscando assegurar a viabilidade do delineamento experimental proposto.
+
+O primeiro critério correspondeu à existência de registros de interação entre usuários e itens, permitindo construir uma configuração de referência baseada no histórico de
+interações. Também foi considerada a possibilidade de identificar os usuários,
+os itens e os eventos que constituem a tarefa de recomendação.
+
+O segundo critério considerou a disponibilidade de variáveis contextuais associadas às interações ou às consultas de recomendação.
+Essas variáveis deveriam possuir significado identificável e apresentar relação justificável com a tarefa investigada.  Especial atenção foi dedicada ao momento de disponibilidade das informações, de modo a distinguir atributos conhecidos antes da recomendação daqueles derivados de eventos posteriores.
+
+
+O terceiro critério correspondeu à disponibilidade de conhecimento semântico-relacional associado aos itens. Foram considerados a existência de entidades, os tipos de relação, a compatibilidade entre identificadores e a cobertura dos itens representados. Também foi observada a possibilidade de construir relações
+tipadas a partir dos metadados disponíveis, distinguindo essas representações de grafos de conhecimento externos.
+
+Outro critério correspondeu à possibilidade de estabelecer condições comparáveis
+de avaliação, considerando a definição de conjuntos de treinamento, validação e teste, bem como a utilização das mesmas consultas, dos mesmos itens candidatos
+e das mesmas métricas nas quatro configurações experimentais.
+
+Adicionalmente, foram considerados a documentação das bases, suas condições
+de acesso e utilização, a quantidade de registros e as limitações identificadas
+durante a inspeção. A viabilidade computacional também integra os critérios,
+considerando os recursos de memória e processamento necessários à preparação
+dos dados e à execução dos modelos.
+
+O Quadro~\ref{qua:met-criterios-dados}
+sintetiza os critérios utilizados para orientar a inspeção e a comparação dos
+conjuntos de dados candidatos.
+
+\begin{quadro}[htbp]
+	\centering
+	\caption{Critérios para seleção e caracterização
+		do conjunto de dados}
+	\label{qua:met-criterios-dados}
+	\small
+	\renewcommand{\arraystretch}{1.13}
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}p{0.27\textwidth}|
+			>{\raggedright\arraybackslash}X|}
+		\hline
+		\textbf{Critério} &
+		\textbf{Aspectos examinados} \\
+		\hline
+		Histórico de interações &
+		Identificação de usuários, itens,
+		eventos e estrutura dos registros
+		utilizados na recomendação. \\
+		\hline
+		Contexto &
+		Significado, distribuição,
+		completude e disponibilidade
+		das variáveis contextuais no
+		momento da recomendação. \\
+		\hline
+		Conhecimento relacional &
+		Identificadores compatíveis,
+		entidades, tipos de relação
+		e cobertura dos itens nas
+		representações relacionais. \\
+		\hline
+		Avaliação &
+		Possibilidade de estabelecer
+		partições de treinamento,
+		validação e teste, com consultas,
+		candidatos e métricas comparáveis
+		entre as quatro configurações. \\
+		\hline
+		Viabilidade e uso &
+		Documentação, condições de
+		acesso e utilização, volume
+		de dados e recursos computacionais
+		necessários à execução. \\
+		\hline
+	\end{tabularx}
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria.\par}
+\end{quadro}
+
+
+\subsection{Caracterização e Inspeção Preliminar}
+\label{subsec:met-caracterizacao}
+
+Inicialmente, foram examinados os conjuntos de dados Amazon-Book e Last-FM, disponibilizados no repositório associado ao modelo PING, de \citeonline{liu2025ping}. A inspeção considerou os registros de interação, as partições de treinamento e teste, os arquivos de grafos de conhecimento e os mapeamentos de identificadores.
+
+No Amazon-Book, foram identificados 70.679 usuários distintos, 24.915 livros e 846.434 pares distintos de usuário e item. O grafo de conhecimento apresentou 2.557.746 triplas distintas, 113.487 entidades e 39 tipos de relação, com correspondência verificada para todos os livros do catálogo.
+
+Entretanto, a inspeção identificou limitações nas informações contextuais. Os atributos referentes ao mês, à hora e ao minuto apresentaram valores constantes. Além disso, foram observadas inconsistências entre os códigos de data e dia da semana. O atributo \texttt{c\_last}, associado ao item anterior, também apresentou dependência de interações pertencentes ao próprio conjunto de teste, exigindo cuidados quanto à disponibilidade dessas informações no momento da recomendação.
+
+No Last-FM, foram identificados 23.566 usuários distintos, 48.123 faixas
+musicais e 1.712.638 registros de interação, correspondentes a 1.542.856 pares distintos de usuário e item. Seu grafo apresentou 464.567 triplas distintas, 106.389 entidades e nove tipos de relação, com cobertura verificada para todas as faixas do catálogo.
+
+Embora o Last-FM tenha apresentado maior variação e consistência interna dos códigos temporais em comparação ao Amazon-Book, a inspeção não permitiu comprovar integralmente a correspondência entre essas informações e o momento em que uma recomendação seria solicitada. Também foram identificadas limitações relacionadas à separação temporal das interações e ao tratamento do histórico sequencial dos usuários.
+
+Outro conjunto examinado foi o LDOS-CoMoDa, voltado à recomendação de conteúdos audiovisuais sensível ao contexto. A distribuição analisada apresentou 2.296 avaliações explícitas, realizadas por 121 usuários sobre 1.232 itens, além de 12 variáveis contextuais associadas às experiências de consumo.
+
+Os metadados disponíveis permitiram identificar relações entre itens e atributos como gênero, direção, elenco, país e idioma. Entretanto, as informações contextuais foram registradas retrospectivamente, após o consumo dos conteúdos. A distribuição também não apresentou timestamps individuais das avaliações nem registros de exposição e de consultas de recomendação.
+
+Por fim, foi examinado o MIND-small, versão reduzida do conjunto de dados Microsoft News Dataset, apresentado por \citeonline{wu2020mind}. A inspeção compreendeu os arquivos de treinamento e validação, contendo registros de impressões, históricos de interação, notícias e representações de entidades.
+
+Considerando conjuntamente as
+distribuições originais de treinamento
+(\texttt{train}) e validação
+(\texttt{dev}) do MIND-small,
+foram identificados 94.057 usuários
+distintos, 65.238 notícias catalogadas
+e 230.117 impressões, totalizando
+8.584.442 exposições de notícias
+e 347.727 cliques registrados.
+
+A contagem de usuários distintos
+corresponde à união dos identificadores
+presentes nas duas distribuições,
+sem contabilizar repetidamente
+um mesmo usuário.
+
+Nesse levantamento, cada exposição
+corresponde à ocorrência de uma notícia
+na lista de candidatos de uma impressão,
+independentemente de ter recebido clique.
+
+Assim, uma mesma notícia pode contribuir
+com múltiplas exposições quando aparece
+em impressões diferentes. Os cliques
+registrados correspondem aos candidatos
+com rótulo positivo de interação.
+
+Diferentemente dos conjuntos anteriores, o MIND-small disponibiliza, para cada impressão, o horário registrado, o histórico de notícias previamente clicadas pelo usuário, a lista de notícias expostas e os respectivos rótulos de clique. Essa estrutura permite delimitar uma tarefa de reordenação dos itens apresentados em cada impressão.
+
+
+A cobertura observada correspondeu
+a 87,46\% das notícias catalogadas
+na união dos arquivos e a 79,67\%
+das exposições registradas na
+distribuição original \texttt{dev},
+reservada para o teste final
+desta pesquisa.
+
+
+
+As estatísticas de cobertura foram
+obtidas para fins de caracterização
+dos arquivos examinados, incluindo
+as distribuições originais de
+treinamento e validação do MIND-small.
+
+Essas estatísticas possuem finalidade
+descritiva e não serão utilizadas
+para ajustar parâmetros ou selecionar
+hiperparâmetros com base no conjunto
+de teste final.
+
+Durante a execução experimental,
+o vocabulário de entidades e os
+parâmetros de suas representações
+serão definidos a partir dos dados
+autorizados para cada etapa de ajuste,
+respeitando o particionamento temporal.
+
+
+
+Os vínculos semântico-relacionais
+associados ao conteúdo das notícias
+candidatas poderão ser utilizados
+inclusive para notícias não observadas
+durante o treinamento, desde que
+seus metadados estejam disponíveis
+no momento da impressão.
+
+Nessas situações, a representação
+semântico-relacional considerará
+somente as entidades pertencentes
+ao vocabulário aprendido durante
+o ajuste do modelo, conforme
+a regra estabelecida na
+Equação~\ref{eq:met-agregacao-entidades}.
+
+
+Esses vínculos permitem construir uma representação relacional baseada nas associações entre notícias e entidades. Entretanto, essa representação não equivale a um grafo completo de relações entre entidades do Wikidata, cuja construção exigiria informações adicionais.
+
+A inspeção temporal também identificou a possibilidade de estabelecer partições cronológicas. Os registros de treinamento abrangem os dias 9 a 14 de novembro de 2019, enquanto a partição de validação disponibilizada originalmente corresponde ao dia 15 de novembro de 2019.
+
+A caracterização demonstrou que o MIND-small apresenta condições favoráveis à utilização de histórico, contexto temporal e relações semântico-relacionais em uma mesma tarefa de recomendação. O horário da impressão será considerado uma aproximação do instante da consulta, sem pressupor a existência de um registro separado do momento exato da solicitação.
+
+Os resultados das inspeções fundamentaram a seleção do MIND-small como conjunto de dados principal da pesquisa. A análise de sua adequação às quatro configurações experimentais será detalhada na Subseção~\ref{subsec:met-viabilidade}.
+
+
+\subsection{Análise de Viabilidade Experimental}
+\label{subsec:met-viabilidade}
+
+A análise de viabilidade considerou a capacidade dos conjuntos de dados examinados de sustentar as quatro configurações previstas no delineamento fatorial \(2 \times 2\), preservando condições comparáveis de treinamento e avaliação.
+
+As inspeções do Amazon-Book e do Last-FM demonstraram a disponibilidade de históricos de interação e de representações semântico-relacionais com correspondência verificada para os itens dos respectivos catálogos. Entretanto, foram identificadas limitações relacionadas à interpretação e à disponibilidade das informações contextuais no momento da recomendação.
+
+O LDOS-CoMoDa, por sua vez, apresentou variáveis contextuais associadas ao consumo de conteúdos audiovisuais. Contudo, essas informações foram registradas retrospectivamente, e a ausência de registros de consultas e exposições limita sua utilização em uma avaliação de recomendação anterior ao consumo.
+
+Diante dessas características, o MIND-small foi selecionado como conjunto de dados principal da pesquisa, considerando a disponibilidade de históricos de interação, horários de impressão, listas de notícias expostas e vínculos semântico-relacionais entre notícias e entidades.
+
+A tarefa experimental será definida como a reordenação das notícias apresentadas em cada impressão. As quatro configurações utilizarão os mesmos registros avaliáveis e as mesmas listas de itens candidatos, variando somente as fontes adicionais de informação incorporadas ao modelo.  A configuração A utilizará o histórico de interações como fonte de informação. A configuração B acrescentará a informação contextual correspondente ao horário registrado da impressão.
+
+A configuração C incorporará ao histórico os vínculos semântico-relacionais entre notícias e entidades identificadas em títulos e resumos. Por fim, a configuração D combinará as informações contextuais e semântico-relacionais, preservando o histórico de interações. 
+
+O componente contextual utilizará o horário da impressão como aproximação do momento da consulta. Essa informação será associada à consulta e compartilhada entre os seus itens candidatos. Sua incorporação ao modelo deverá permitir que o contexto interaja com características dos itens, de modo que possa influenciar a ordenação produzida.
+
+O componente semântico-relacional será baseado em relações tipadas de menção entre notícias e entidades, distinguindo os vínculos identificados nos títulos daqueles presentes nos resumos. Essa representação não pressupõe a disponibilidade de um grafo completo de relações entre entidades externas.
+
+
+O experimento adotará um particionamento
+cronológico dos registros do MIND-small,
+contemplando o treinamento inicial, a
+validação interna, o reajuste final
+dos modelos e o teste.
+
+Os períodos correspondentes, as
+quantidades de impressões e os
+procedimentos de prevenção de vazamento
+de informação serão detalhados na
+Subseção~\ref{subsec:met-particionamento-temp}.
+
+
+As configurações compartilharão os mesmos critérios de preparação, partições,
+consultas, candidatos e métricas de avaliação. Notícias sem vínculos semântico-relacionais e usuários sem histórico registrado serão mantidos na população avaliada, mediante regras de tratamento definidas de forma comum às quatro configurações.
+
+Também será previsto um experimento piloto com uma amostra reduzida, destinado a
+verificar o funcionamento das etapas de preparação, treinamento e avaliação,
+sem utilizar os resultados do conjunto de teste para orientar decisões de modelagem.
+
+Dessa forma, a inspeção dos dados
+demonstrou a viabilidade técnica
+inicial de estruturar as quatro
+configurações experimentais sobre
+uma mesma tarefa de recomendação.
+
+Essa constatação não representa
+evidência de superioridade de
+qualquer configuração, uma vez que
+os possíveis ganhos, perdas e
+efeitos de interação entre as
+fontes contextuais e
+semântico-relacionais dependerão
+dos resultados obtidos durante
+a avaliação experimental.
+
+\section{Preparação e Tratamento dos Dados}
+\label{sec:met-preparacao}
+
+\subsection{Preparação e Organização dos Registros}
+\label{subsec:met-organizacao}
+
+A preparação dos dados será realizada a partir dos arquivos disponibilizados no conjunto de dados MIND-small, selecionado como base principal da pesquisa.
+
+Essa etapa terá como finalidade organizar os registros necessários à tarefa de reordenação de notícias, preservando as informações utilizadas pelas quatro configurações experimentais.  Serão utilizados principalmente os arquivos \texttt{behaviors.tsv} e \texttt{news.tsv}, presentes nas distribuições de treinamento e validação originalmente disponibilizadas pelo conjunto de dados.
+
+O arquivo \texttt{behaviors.tsv} contém os registros de impressões, incluindo os identificadores das consultas, dos usuários, os horários registrados, os históricos de notícias clicadas e as listas de candidatos com seus respectivos rótulos de clique. O arquivo \texttt{news.tsv} disponibiliza os identificadores das notícias e seus metadados, incluindo informações de categoria, título, resumo e anotações de entidades identificadas nos títulos e resumos.
+
+O Quadro~\ref{qua:met-arquivos}
+apresenta os principais campos
+considerados na preparação dos dados
+para a execução experimental.
+
+\begin{quadro}[htbp]
+	\centering
+	\caption{Arquivos e campos utilizados
+		na preparação do MIND-small}
+	\label{qua:met-arquivos}
+	
+	\small
+	\renewcommand{\arraystretch}{1.15}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}
+			p{0.22\textwidth}|
+			>{\raggedright\arraybackslash}
+			p{0.26\textwidth}|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		\textbf{Arquivo} &
+		\textbf{Campo} &
+		\textbf{Utilização} \\
+		\hline
+		
+		\texttt{behaviors.tsv} &
+		Identificador da impressão &
+		Identificação da unidade de recomendação
+		e avaliação, combinada com a distribuição
+		de origem. \\
+		\hline
+		
+		\texttt{behaviors.tsv} &
+		Identificador do usuário &
+		Associação entre impressões
+		e agrupamento estatístico. \\
+		\hline
+		
+		\texttt{behaviors.tsv} &
+		Horário da impressão &
+		Particionamento cronológico
+		e representação contextual. \\
+		\hline
+		
+		\texttt{behaviors.tsv} &
+		Histórico de notícias &
+		Construção da representação
+		das interações anteriores. \\
+		\hline
+		
+		\texttt{behaviors.tsv} &
+		Notícias candidatas e cliques &
+		Treinamento e avaliação
+		da ordenação das notícias. \\
+		\hline
+		
+		\texttt{news.tsv} &
+		Identificador da notícia &
+		Associação entre candidatos,
+		históricos e metadados. \\
+		\hline
+		
+		\texttt{news.tsv} &
+		Título e resumo &
+		Caracterização das notícias
+		e origem das anotações
+		de entidades. \\
+		\hline
+		
+		\texttt{news.tsv} &
+		Entidades do título e resumo &
+		Construção dos vínculos
+		semântico-relacionais tipados. \\
+		\hline
+	\end{tabularx}
+	
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria,
+		com base na estrutura do MIND-small.\par}
+\end{quadro}
+
+Durante a preparação, os registros de impressão serão organizados de modo a identificar, para cada consulta, o usuário associado, o histórico disponível, o horário registrado e o conjunto de notícias expostas.
+
+
+Como os identificadores das impressões
+podem se repetir entre as distribuições
+originais do MIND-small, cada impressão
+será identificada por uma chave composta
+pela distribuição de origem e pelo
+identificador original da impressão.
+
+
+Essa chave permitirá distinguir registros provenientes das distribuições \texttt{train} e \texttt{dev}, evitando a associação indevida de impressões distintas que compartilhem o mesmo identificador numérico. 
+
+A identificação composta será preservada durante o particionamento, a geração dos rankings e a organização dos resultados da avaliação. Os identificadores das notícias serão utilizados para estabelecer a correspondência entre os registros de interação e os metadados disponíveis no arquivo de notícias.
+
+O histórico de interações associado a cada impressão será obtido diretamente do campo de histórico disponível no arquivo \texttt{behaviors.tsv}. Não serão reconstruídos históricos adicionais a partir dos rótulos de clique de outras impressões.
+
+As ocorrências presentes no histórico original serão preservadas, inclusive eventuais repetições de uma mesma notícia, conforme a regra de agregação estabelecida para o modelo.
+
+
+Os rótulos de clique serão preservados
+e organizados conforme as partições
+experimentais.
+
+Nas impressões de treinamento, esses
+rótulos serão utilizados para construir
+os pares de notícias clicadas e não
+clicadas empregados no aprendizado
+da função de pontuação.
+
+Na validação interna, os rótulos
+permitirão calcular as métricas
+utilizadas na seleção dos
+hiperparâmetros e do número de
+épocas de treinamento.
+
+No conjunto de teste final, os
+rótulos serão utilizados
+exclusivamente como referência
+para a avaliação dos rankings
+produzidos.
+
+Em nenhuma dessas etapas os rótulos
+de clique da própria impressão
+serão utilizados como atributos
+de entrada da função de pontuação.
+
+
+Serão verificadas a integridade dos identificadores, a consistência dos horários registrados, a presença de campos obrigatórios e a correspondência entre os registros de interação e os metadados. Registros com valores ausentes ou inconsistentes serão identificados e documentados. O tratamento será definido de acordo com o significado do campo afetado, evitando exclusões desnecessárias ou alterações nos rótulos observados.
+
+As listas originais de notícias candidatas serão preservadas durante a preparação, de modo que as quatro configurações sejam avaliadas sobre as mesmas impressões e os mesmos itens. As transformações destinadas ao aprendizado dos modelos serão realizadas respeitando as partições experimentais, sem utilizar os rótulos reservados ao conjunto de teste.
+
+\subsection{Particionamento Temporal e Prevenção de Vazamento}
+\label{subsec:met-particionamento-temp}
+
+O particionamento dos registros
+será realizado considerando os
+horários associados às impressões
+do conjunto de dados MIND-small.
+
+A utilização de uma separação
+cronológica busca preservar a
+ordem temporal dos registros e
+reduzir o risco de utilização
+de informações provenientes
+de interações posteriores
+durante o treinamento.
+
+
+Inicialmente, as impressões registradas entre 9 e 13 de novembro de 2019 serão destinadas ao treinamento. As impressões de 14 de novembro de 2019 serão utilizadas para validação, incluindo a seleção de hiperparâmetros e decisões de modelagem.  As impressões de 15 de
+novembro de 2019, pertencentes à partição de validação original do MIND-small, serão reservadas para o teste final da pesquisa.
+
+A Figura~\ref{fig:met-particoes2}
+apresenta o particionamento
+cronológico previsto para
+o experimento.
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Particionamento cronológico
+		proposto para o MIND-small}
+	\label{fig:met-particoes2}
+	
+	\begin{tikzpicture}[
+		etapa/.style={
+			draw,
+			rounded corners=3pt,
+			minimum width=3.5cm,
+			minimum height=1.7cm,
+			text width=3.2cm,
+			align=center,
+			font=\small
+		},
+		seta/.style={
+			-{Stealth[length=2.5mm]},
+			thick
+		}
+		]
+		
+		\node[etapa] (treino) at (0,0)
+		{Treinamento\\
+			09--13/11/2019\\
+			126.695 impressões};
+		
+		\node[etapa] (validacao) at (4.5,0)
+		{Validação\\
+			14/11/2019\\
+			30.270 impressões};
+		
+		\node[etapa] (teste) at (9,0)
+		{Teste final\\
+			15/11/2019\\
+			73.152 impressões};
+		
+		\draw[seta] (treino) -- (validacao);
+		\draw[seta] (validacao) -- (teste);
+		
+	\end{tikzpicture}
+	
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria,
+		com base na inspeção do MIND-small.\par}
+\end{figure}
+
+
+Após a seleção dos hiperparâmetros e
+dos procedimentos de treinamento,
+as quatro configurações experimentais
+serão reajustadas utilizando as
+impressões de 9 a 14 de novembro de 2019,
+totalizando 156.965 impressões.
+
+As impressões de 15 de novembro de 2019,
+correspondentes à partição de validação
+original do MIND-small, permanecerão
+reservadas exclusivamente para o
+teste final da pesquisa.
+
+
+Estatísticas dependentes dos
+registros de treinamento,
+vocabulários aprendidos e
+parâmetros de transformação
+serão ajustados apenas com
+os dados autorizados em
+cada etapa experimental.
+
+O histórico utilizado para uma impressão deverá corresponder às informações disponíveis antes da respectiva recomendação. Os cliques registrados na própria impressão não poderão ser incorporados ao histórico empregado para produzir sua pontuação.
+
+Da mesma forma, os rótulos
+das impressões reservadas
+ao teste não poderão
+participar da construção
+de representações aprendidas,
+da seleção de hiperparâmetros
+ou da preparação dos exemplos
+de treinamento.
+
+Os metadados das notícias
+candidatas serão tratados
+como informações de conteúdo.
+Sua utilização na avaliação
+não implicará o aprendizado
+de parâmetros a partir
+dos rótulos de teste.
+
+As quatro configurações
+utilizarão as mesmas partições
+temporais, os mesmos critérios
+de preparação e as mesmas
+listas de candidatos, de modo
+a preservar a comparabilidade
+dos resultados.
+
+\subsection{Tratamento de Históricos e Itens
+	Não Observados}
+\label{subsec:met-ausencias}
+
+A preparação dos dados também considerará a presença de históricos vazios, identificadores não observados durante o treinamento e notícias sem anotações semântico-relacionais disponíveis. Essas situações serão tratadas sem exclusão automática das impressões ou dos candidatos, preservando a população de avaliação definida para as quatro configurações.
+
+Para impressões com histórico
+vazio, será utilizada uma
+representação vetorial nula,
+conforme a definição do
+modelo apresentada na
+Seção~\ref{sec:met-configuracoes}.
+
+Quando uma notícia candidata
+não possuir identificador
+observado durante o ajuste,
+sua representação de
+identidade receberá um
+vetor neutro, sem utilização
+de rótulos futuros.
+
+A ausência de uma representação
+histórica aprendida não
+impedirá, entretanto, o uso
+de vínculos semântico-relacionais
+válidos que estejam disponíveis
+para essa notícia.
+
+As entidades associadas aos títulos e resumos serão organizadas de acordo com seus identificadores, preservando a distinção entre os tipos de relação utilizados. Entidades sem representação aprendida no vocabulário de treinamento serão desconsideradas na respectiva operação de agregação. Quando não houver entidades válidas para determinada notícia, a representação semântico-relacional correspondente será definida como um vetor nulo.
+
+As mesmas regras de
+identificação, tratamento
+de ausências e preservação
+dos candidatos serão
+aplicadas às quatro
+configurações experimentais.
+
+A preparação também permitirá
+identificar impressões sem
+histórico e candidatos
+não observados anteriormente,
+possibilitando análises
+complementares sobre o
+desempenho nessas condições.
+
+Essas análises serão realizadas
+sem modificar a população
+principal de avaliação,
+permitindo examinar possíveis
+diferenças associadas à
+disponibilidade das fontes
+de informação utilizadas
+pelos modelos.
+
+As representações matemáticas
+do histórico, do contexto
+e dos vínculos semântico-relacionais
+serão detalhadas nas
+Seções~\ref{sec:met-representacoes}
+e~\ref{sec:met-configuracoes},
+enquanto os critérios de
+avaliação serão apresentados
+na Seção~\ref{sec:met-avaliacao}.
+
+
+\section{Representação Contextual e Semântico-Relacional}
+\label{sec:met-representacoes}
+
+\subsection{Seleção e codificação do contexto}
+\label{subsec:met-contexto}
+
+O contexto será entendido operacionalmente como o conjunto de atributos capazes de caracterizar condições associadas a uma interação e potencialmente úteis para a tarefa de recomendação. A seleção buscará variáveis funcionalmente relevantes, isto é, atributos cuja relação com o problema possa ser justificada e examinada empiricamente. Não será adotado o critério de utilizar todas as variáveis disponíveis apenas porque constam nos arquivos.
+
+A documentação da base será utilizada para diferenciar informações observadas e inferidas. Informações observadas correspondem a registros efetivamente coletados; informações inferidas correspondem a estimativas produzidas a partir de indícios e estão sujeitas a incerteza adicional. Sempre que necessário, será explicitado se o atributo caracteriza a sessão de recomendação, uma interação anterior ou um evento posterior, como a atribuição de uma avaliação.
+
+Após a verificação de significado e disponibilidade, serão examinadas a frequência, a diversidade e a completude das variáveis. Atributos com categorias extremamente raras poderão exigir agrupamento ou tratamento específico, desde que tal decisão não seja guiada pelo desempenho no conjunto de teste. Variáveis redundantes ou de significado incerto poderão ser descartadas mediante critérios documentados. As transformações deverão permitir que a configuração B utilize o contexto sem depender da camada semântico-relacional, preservando a separação dos dois fatores experimentais.
+
+Para o experimento principal, a variável contextual selecionada será a hora registrada da impressão no MIND-small, considerada uma aproximação do momento da consulta de recomendação. Essa escolha considera a disponibilidade da informação temporal e sua relação com a tarefa de reordenação das notícias expostas aos usuários.
+
+A hora será representada por uma
+codificação cíclica, utilizando
+as funções seno e cosseno, de modo
+a preservar a natureza periódica
+do ciclo diário de 24 horas.
+
+Para uma hora registrada
+\(h \in \{0,\ldots,23\}\),
+a representação será definida por:
+
+\begin{equation}
+	x_h =
+	\begin{bmatrix}
+		\sin\left(\frac{2\pi h}{24}\right)\\
+		\cos\left(\frac{2\pi h}{24}\right)
+	\end{bmatrix}.
+\end{equation}
+
+Essa codificação será transformada
+em uma representação contextual
+por meio de \(c_h = W_c x_h\),
+em que \(W_c\) corresponde
+a uma matriz de parâmetros
+aprendidos durante o ajuste
+do modelo.
+
+O horário registrado será
+aplicado igualmente a todos
+os itens candidatos de uma
+mesma impressão, enquanto
+sua interação com as
+representações dos itens
+ocorrerá na função de
+pontuação.
+
+A Figura~\ref{fig:met-contexto} apresenta o processamento da variável contextual selecionada.
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Processamento da informação contextual}
+	\label{fig:met-contexto}
+	
+	\begin{tikzpicture}[
+		bloco/.style={
+			draw,
+			rounded corners=3pt,
+			minimum width=3cm,
+			minimum height=1.3cm,
+			text width=2.8cm,
+			align=center,
+			font=\small
+		},
+		seta/.style={
+			-{Stealth[length=2.5mm]},
+			thick
+		}
+		]
+		
+		\node[bloco] (hora) at (0,0)
+		{Hora da impressão\\$h \in \{0,\ldots,23\}$};
+		
+		\node[bloco] (ciclo) at (3.7,0)
+		{Codificação cíclica\\
+			seno e cosseno};
+		
+		\node[bloco] (transformacao) at (7.4,0)
+		{Transformação\\
+			$c_h = W_c x_h$};
+		
+		\node[bloco] (modelo) at (11.1,0)
+		{Entrada contextual\\
+			nas condições B e D};
+		
+		\draw[seta] (hora) -- (ciclo);
+		\draw[seta] (ciclo) -- (transformacao);
+		\draw[seta] (transformacao) -- (modelo);
+		
+	\end{tikzpicture}
+	
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria.\par}
+\end{figure}
+
+
+
+A utilização desse atributo não
+pressupõe o conhecimento do fuso
+horário ou da localização do usuário.
+
+A variável será interpretada como
+a hora registrada no conjunto
+de dados, sem assumir que ela
+corresponda necessariamente ao
+horário local de cada usuário.
+
+Dessa forma, o experimento examinará
+a contribuição preditiva desse
+atributo temporal, sem atribuir
+a ele interpretações sobre
+hábitos individuais associados
+a períodos específicos do dia.
+
+\subsection{Construção e uso da camada semântico-relacional}
+\label{subsec:met-semantica}
+
+A camada semântico-relacional será
+construída a partir das entidades
+identificadas nos títulos e resumos
+das notícias do MIND-small.
+
+Serão considerados dois tipos de
+relação: a menção de uma entidade
+no título e a menção de uma entidade
+no resumo.
+
+Esses vínculos formarão uma estrutura
+bipartida de relações tipadas entre
+notícias e entidades, utilizada
+para representar informações
+semântico-relacionais dos itens.
+
+
+A Figura~\ref{fig:met-relacional}
+ilustra os dois tipos de vínculos
+utilizados na construção da
+camada semântico-relacional.
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Representação semântico-relacional
+		entre notícias e entidades}
+	\label{fig:met-relacional}
+	
+	\begin{tikzpicture}[
+		noticia/.style={
+			draw,
+			rounded corners=3pt,
+			minimum width=2.8cm,
+			minimum height=1.2cm,
+			align=center,
+			font=\small
+		},
+		entidade/.style={
+			draw,
+			rounded corners=3pt,
+			minimum width=2.8cm,
+			minimum height=1.1cm,
+			align=center,
+			font=\small
+		},
+		seta/.style={
+			-{Stealth[length=2.5mm]},
+			thick
+		}
+		]
+		
+		\node[noticia] (noticia) at (0,0)
+		{Notícia\\$n_i$};
+		
+		\node[entidade] (entA) at (8,1.5)
+		{Entidade A\\Wikidata};
+		
+		\node[entidade] (entB) at (8,-1.5)
+		{Entidade B\\Wikidata};
+		
+		\draw[seta]
+		(noticia.north east) --
+		node[
+		above,
+		sloped,
+		font=\small
+		] {menciona no título}
+		(entA.west);
+		
+		\draw[seta]
+		(noticia.south east) --
+		node[
+		below,
+		sloped,
+		font=\small
+		] {menciona no resumo}
+		(entB.west);
+		
+	\end{tikzpicture}
+	
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria.\par}
+\end{figure}
+
+
+
+Cada vínculo será representado por uma
+tripla \((h,r,t)\), na qual \(h\)
+corresponde à notícia, \(r\) identifica
+o tipo de relação e \(t\) representa
+a entidade associada à notícia.
+
+As entidades serão identificadas
+por seus respectivos identificadores
+do Wikidata, conforme as anotações
+disponíveis no MIND-small.
+
+A representação semântico-relacional
+das notícias será obtida pela agregação
+das representações vetoriais das
+entidades, preservando a distinção
+entre as menções presentes nos títulos
+e nos resumos.
+
+
+Os parâmetros das representações
+semântico-relacionais serão
+aprendidos exclusivamente com os
+dados permitidos em cada etapa
+de ajuste.
+
+As entidades sem representação
+aprendida no vocabulário da etapa
+correspondente serão desconsideradas
+na agregação.
+
+Quando uma notícia não apresentar
+entidades válidas para essa
+agregação, sua representação
+semântico-relacional será nula.
+
+Os rótulos de clique do conjunto
+de teste não serão utilizados
+para aprender essas representações
+nem para selecionar configurações
+do modelo.
+
+
+Notícias sem entidades identificadas
+serão mantidas na população avaliada
+e receberão uma representação
+semântico-relacional nula, conforme
+as regras estabelecidas para o modelo.
+
+A configuração C utilizará essa
+representação juntamente com o
+histórico de interações, enquanto
+a configuração D acrescentará
+também o componente contextual.
+
+A representação adotada não
+pressupõe a existência de
+relações adicionais entre entidades
+externas, restringindo-se aos
+vínculos tipados de menção presentes
+nos metadados do MIND-small.
+
+\section{Modelos e Configurações Experimentais}
+\label{sec:met-configuracoes}
+
+ A pesquisa adotará uma arquitetura neural modular de recomendação, destinada à tarefa de reordenação das notícias expostas em cada impressão do conjunto de dados MIND-small.
+
+A arquitetura utilizará representações vetoriais das notícias e dos históricos de interação, combinadas por uma função de pontuação baseada em produto interno.
+
+A escolha de uma estrutura modular busca permitir a ativação independente de dois componentes adicionais: um responsável pela incorporação de informações contextuais e outro pelo conhecimento semântico-relacional.
+
+Dessa forma, as quatro configurações experimentais compartilharão a mesma estrutura de referência, diferenciando-se pelas fontes de informação habilitadas.
+
+
+A Figura~\ref{fig:met-arquitetura} apresenta a organização conceitual da arquitetura modular proposta, destacando as fontes de informação utilizadas na composição das representações e na pontuação das notícias candidatas.
+
+
+\begin{figure}[htbp]
+	\centering
+	\caption{Arquitetura modular do modelo de recomendação}
+	\label{fig:met-arquitetura}
+	
+	\begin{tikzpicture}[
+		bloco/.style={
+			draw,
+			rounded corners=3pt,
+			text width=3cm,
+			minimum height=1.1cm,
+			align=center,
+			font=\small
+		},
+		seta/.style={
+			-{Stealth[length=2.5mm]},
+			thick
+		}
+		]
+		
+		% Fontes de informação
+		\node[bloco] (historico) at (0,3)
+		{Histórico de cliques\\$H_q$};
+		
+		\node[bloco] (candidato) at (0,1.5)
+		{Notícia candidata\\$i$};
+		
+		\node[bloco] (contexto) at (0,0)
+		{Hora da impressão\\$h$};
+		
+		\node[bloco] (relacional) at (0,-1.5)
+		{Vínculos notícia--entidade};
+		
+		% Combinação das representações
+		\node[bloco] (integracao) at (5.2,0.75)
+		{Representações combinadas\\
+			Histórico, contexto e relações};
+		
+		% Pontuação
+		\node[bloco] (pontuacao) at (9.6,0.75)
+		{Função de pontuação\\
+			$s_{\alpha,\beta}(q,i)$};
+		
+		% Saída
+		\node[bloco] (ranking) at (9.6,-1.5)
+		{Ranking das notícias\\
+			da impressão};
+		
+		% Fluxos
+		\draw[seta]
+		(historico.east) -- (integracao.west);
+		
+		\draw[seta]
+		(candidato.east) -- (integracao.west);
+		
+		\draw[seta]
+		(contexto.east) -- (integracao.west);
+		
+		\draw[seta]
+		(relacional.east) -- (integracao.west);
+		
+		\draw[seta]
+		(integracao.east) -- (pontuacao.west);
+		
+		\draw[seta]
+		(pontuacao.south) -- (ranking.north);
+		
+	\end{tikzpicture}
+	
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria.\par}
+\end{figure}
+
+
+
+\subsection{Definição do modelo-base e dos controles}
+\label{subsec:met-modelo}
+
+
+O modelo-base utilizará representações
+vetoriais aprendidas a partir dos
+registros de interação para estimar
+a compatibilidade entre o histórico
+de notícias clicadas e cada notícia
+candidata.
+
+A representação do histórico será
+obtida pela agregação dos vetores
+das notícias previamente clicadas.
+A pontuação dos candidatos será
+calculada por uma função baseada
+em produto interno.
+
+A arquitetura permitirá incorporar
+dois componentes adicionais: um
+contextual, associado à hora da
+impressão, e outro semântico-relacional,
+associado às entidades mencionadas
+nas notícias.
+
+Os parâmetros de cada configuração
+serão ajustados separadamente,
+preservando as mesmas partições,
+listas de candidatos, definições
+de relevância e condições de
+avaliação.
+
+As configurações utilizarão a
+mesma função de perda e procedimentos
+equivalentes de seleção de
+hiperparâmetros, parada de treinamento
+e controle da aleatoriedade.
+
+As diferenças de capacidade
+decorrentes da inclusão dos
+módulos adicionais serão
+registradas e consideradas
+na interpretação dos resultados.
+
+
+
+\subsection{Delineamento fatorial das quatro configurações}
+\label{subsec:met-fatorial}
+
+O Quadro~\ref{qua:met-fatorial} apresenta os níveis dos dois fatores experimentais. A abordagem de referência A utiliza apenas o histórico de interações. Em B, o contexto é acrescentado ao histórico; em C, são acrescentadas as informações semântico-relacionais; e, em D, ambas as fontes são utilizadas conjuntamente.
+
+\begin{quadro}[htbp]
+	\centering
+	\caption{Fontes de informação nas quatro configurações experimentais}
+	\label{qua:met-fatorial}
+	\small
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{0.17\textwidth}|>{\centering\arraybackslash}p{0.17\textwidth}|>{\centering\arraybackslash}p{0.17\textwidth}|}
+		\hline
+		\textbf{Configuração} & \textbf{Histórico} & \textbf{Contexto} & \textbf{Semântica} \\
+		\hline
+		A -- Referência & Sim & Não & Não \\
+		\hline
+		B -- Contextual & Sim & Sim & Não \\
+		\hline
+		C -- Semântico-relacional & Sim & Não & Sim \\
+		\hline
+		D -- Integrada & Sim & Sim & Sim \\
+		\hline
+	\end{tabularx}
+	\par\smallskip
+	{\raggedright\footnotesize Fonte: elaboração própria.\par}
+\end{quadro}
+
+O contraste entre B e A permite investigar o efeito da incorporação do contexto quando o conhecimento semântico-relacional está ausente. A comparação entre C e A permite examinar o efeito da camada relacional na ausência do contexto. As comparações entre D e C e entre D e B mostram, respectivamente, a contribuição adicional do contexto quando há semântica e a contribuição adicional da semântica quando há contexto.
+
+Esses contrastes não devem ser confundidos com a simples escolha da configuração que alcançar a maior média. Um desenho fatorial também permite investigar se os efeitos de contexto e semântica dependem um do outro. Para que a interpretação seja válida, todas as configurações deverão ser submetidas à mesma tarefa, à mesma amostra de avaliação e a um protocolo consistente. Modificações inevitáveis nos modelos serão tratadas como possíveis fatores de confusão na discussão dos resultados.
+
+\subsection{Representação do histórico de interações}
+
+Seja \(v_i \in \mathbb{R}^{d}\) a representação vetorial aprendida da notícia \(i\).
+
+
+Seja \(H_q = (j_1,\ldots,j_{n_q})\)
+a sequência de notícias previamente
+clicadas disponibilizada no histórico
+da impressão \(q\), em que \(n_q\)
+corresponde à quantidade de ocorrências
+registradas. Eventuais repetições de uma mesma
+notícia serão preservadas, de modo
+que cada ocorrência contribua
+para a agregação das representações.
+
+
+A representação histórica \(p_q\) será obtida pela agregação dos vetores das notícias presentes em \(H_q\), conforme a Equação~\ref{eq:met-historico} 
+
+
+\begin{equation}
+	\label{eq:met-historico}
+	p_q =
+	\begin{cases}
+		\displaystyle
+		\frac{1}{n_q}
+		\sum_{t=1}^{n_q} v_{j_t},
+		& \text{se } n_q > 0, \\[8pt]
+		\mathbf{0},
+		& \text{se } n_q = 0.
+	\end{cases}
+\end{equation}
+
+
+Nessa formulação, \(q\) representa uma impressão e \(H_q\) corresponde ao histórico de notícias clicadas disponibilizado para essa consulta.
+
+Quando o histórico estiver vazio, a representação será definida como um vetor nulo. Notícias com identificadores não observados durante o ajuste receberão representações neutras, conforme uma regra comum às quatro configurações experimentais.
+
+A configuração de referência, denominada A, utilizará exclusivamente as representações aprendidas das interações e a identidade das notícias candidatas, sem informações contextuais ou semântico-relacionais adicionais.
+
+\subsection{Representação contextual}
+
+O componente contextual utilizará a hora registrada da impressão,
+considerada uma aproximação do instante da consulta de recomendação.
+
+Seja \(h \in \{0,\ldots,23\}\) a hora associada à impressão. Inicialmente, essa informação será representada por uma codificação cíclica:
+
+\begin{equation}
+	\label{eq:met-contexto-ciclico}
+	x_h =
+	\begin{bmatrix}
+		\sin(2\pi h/24) \\
+		\cos(2\pi h/24)
+	\end{bmatrix}.
+\end{equation}
+
+
+A codificação considera a natureza periódica do horário, preservando a proximidade entre o final e o início de um ciclo diário.
+
+Uma transformação linear aprendida será utilizada para produzir a representação contextual:
+
+\begin{equation}
+	\label{eq:met-contexto-vetor}
+	c_h = W_c x_h,
+\end{equation}
+
+em que \(W_c \in \mathbb{R}^{d \times 2}\) corresponde à matriz de parâmetros do componente contextual.
+
+Essa representação será combinada com o histórico do usuário na função de pontuação, permitindo que o horário interaja com a representação de cada notícia candidata.
+
+A configuração B utilizará esse componente juntamente com o histórico, sem incorporar o conhecimento semântico-relacional.
+
+\subsection{Representação semântico-relacional}
+
+O componente semântico-relacional utilizará as entidades identificadas nos títulos e resumos das notícias do MIND-small.
+
+Serão considerados dois tipos de vínculo entre notícia e entidade: menção no título e menção no resumo. Essa estrutura constituirá um grafo bipartido de relações tipadas.
+
+
+Cada entidade \(k\), pertencente ao vocabulário disponível durante o ajuste, receberá uma representação vetorial aprendida \(e_k \in \mathbb{R}^{d}\), em que \(d\) corresponde à dimensão das representações utilizadas pelo modelo.
+
+As matrizes \(W_T\) e \(W_R\), pertencentes a \(\mathbb{R}^{d \times d}\), serão responsáveis por transformar as representações agregadas das entidades, distinguindo os vínculos presentes no título daqueles presentes no resumo.
+
+
+Para uma notícia \(i\), sejam \(E_i^T\) e \(E_i^R\) os conjuntos de entidades identificadas,
+respectivamente, no título e no resumo.
+
+A representação relacional da notícia será definida por:
+
+\begin{equation}
+	z_i =
+	W_T \operatorname{Agreg}(E_i^T)
+	+
+	W_R \operatorname{Agreg}(E_i^R),
+\end{equation}
+
+Nessa formulação, as contribuições das entidades mencionadas no título e no resumo são transformadas separadamente e combinadas para produzir a representação semântico-relacional da notícia.
+
+A função \(\operatorname{Agreg}\) corresponderá à média dos vetores das entidades disponíveis no vocabulário aprendido durante o ajuste.
+
+Seja \(E\) o conjunto de entidades associadas à notícia para o tipo de relação considerado, e seja \(V_{\mathrm{ajuste}}\) o vocabulário de entidades com representações aprendidas durante o ajuste do modelo.
+
+O conjunto de entidades válidas para a agregação será definido por \(E^{\mathrm{val}} = E \cap V_{\mathrm{ajuste}}\).
+
+Dessa forma, somente as entidades presentes tanto na notícia quanto no vocabulário aprendido contribuirão para o cálculo da representação semântico-relacional.
+
+\begin{equation}
+	\label{eq:met-agregacao-entidades}
+	\operatorname{Agreg}(E) =
+	\begin{cases}
+		\displaystyle
+		\frac{1}{|E^{\mathrm{val}}|}
+		\sum_{k \in E^{\mathrm{val}}} e_k,
+		& \text{se } |E^{\mathrm{val}}| > 0, \\[8pt]
+		\mathbf{0},
+		& \text{se } |E^{\mathrm{val}}| = 0.
+	\end{cases}
+\end{equation}
+
+Quando não houver entidades válidas, será utilizado um vetor nulo, preservando a notícia na avaliação.
+
+
+A representação semântico-relacional do histórico será obtida pela agregação das representações das notícias presentes no histórico de interações associado à impressão \(q\):
+
+
+
+\begin{equation}
+	\label{eq:met-historico-relacional}
+	z_q =
+	\begin{cases}
+		\displaystyle
+		\frac{1}{n_q}
+		\sum_{t=1}^{n_q} z_{j_t},
+		& \text{se } n_q > 0, \\[8pt]
+		\mathbf{0},
+		& \text{se } n_q = 0.
+	\end{cases}
+\end{equation}
+
+
+Para históricos vazios, será utilizada uma representação nula, preservando uma regra de tratamento consistente com o componente histórico do modelo.
+
+A configuração C utilizará o histórico e essas representações semântico-relacionais, sem incorporar o contexto temporal. A representação proposta se restringe às relações de menção entre notícias e entidades presentes no conjunto de dados. Não será pressuposta a existência de relações adicionais entre entidades do Wikidata.
+
+\subsection{Integração das informações}
+
+A integração será realizada por uma função comum de pontuação, na qual os componentes contextual e semântico-relacional poderão ser ativados independentemente.
+
+Seja \(q\) uma impressão, \(i\) uma notícia candidata e \(h_q\) a hora registrada nessa impressão.
+
+Seja \(b_i\) o viés aprendido da notícia candidata, considerando apenas os registros autorizados durante o treinamento.
+
+A função de pontuação será definida por:
+
+\begin{equation}
+	\label{eq:met-pontuacao}
+	s_{\alpha,\beta}(q,i) =
+	b_i +
+	\left(
+	p_q + \alpha c_{h_q} + \beta z_q
+	\right)^\top
+	\left(
+	v_i + \beta z_i
+	\right),
+\end{equation}
+Os valores de \(\alpha\) e \(\beta\) seguirão as combinações apresentadas no Quadro~\ref{qua:met-fatorial}.
+
+
+Para notícias cujos identificadores
+não tenham sido observados durante
+o treinamento, serão definidos
+\(v_i = \mathbf{0}\) e \(b_i = 0\),
+representando, respectivamente,
+uma identidade vetorial neutra
+e um viés individual nulo.
+Nas configurações C e D, essas notícias ainda poderão utilizar representações semântico-relacionais construídas a partir de entidades válidas presentes no vocabulário aprendido durante o ajuste.
+
+
+
+A configuração A utilizará \((\alpha,\beta)=(0,0)\); a configuração B, \((1,0)\); a configuração C, \((0,1)\); e a configuração D, \((1,1)\).
+
+A configuração D utilizará simultaneamente os dois componentes adicionais. A formulação permite que a representação contextual interaja também com a representação relacional do candidato, sem introduzir uma arquitetura exclusiva para essa configuração.
+
+Cada configuração terá seus parâmetros ajustados separadamente, a partir das mesmas condições de treinamento e avaliação.
+
+
+
+\subsection{Treinamento e comparação}
+\label{subsec:met-treinamento}
+
+O treinamento utilizará os rótulos de clique
+das impressões pertencentes ao conjunto de
+treinamento do MIND-small. Esses rótulos
+serão empregados como sinais de supervisão
+para o aprendizado da função de pontuação.
+
+Os históricos utilizados como entrada do
+modelo corresponderão aos registros
+disponibilizados no arquivo
+\texttt{behaviors.tsv}, conforme os
+procedimentos definidos na etapa de
+preparação dos dados.
+
+Os rótulos de clique da própria impressão
+não serão fornecidos como atributos de
+entrada da função de pontuação.
+
+Para o aprendizado, será utilizada uma
+função de perda logística pareada, que
+favorecerá a atribuição de pontuações
+maiores às notícias clicadas em relação
+às notícias expostas sem clique na
+mesma impressão.
+
+Seja \(q\) uma impressão, \(i^+\) uma
+notícia clicada e \(i^-\) uma notícia
+exposta sem clique nessa impressão.
+
+A função de perda de um par será
+definida por:
+
+\begin{equation}
+	\label{eq:met-perda-pareada}
+	\ell_q(i^+,i^-) =
+	\log \left(
+	1 +
+	\exp\left(
+	s(q,i^-)-s(q,i^+)
+	\right)
+	\right),
+\end{equation}
+
+em que \(s(q,i)\) representa,
+de forma abreviada, a função
+\(s_{\alpha,\beta}(q,i)\), definida
+para a configuração experimental
+considerada.
+
+Para cada notícia clicada em uma
+impressão de treinamento, será
+selecionada uma notícia exposta
+sem clique na mesma impressão,
+formando um par positivo-negativo.
+
+A seleção dos exemplos negativos
+será realizada por amostragem
+pseudoaleatória, utilizando uma
+semente registrada.
+
+Os pares selecionados permanecerão
+fixos durante todas as épocas
+de uma mesma execução experimental.
+
+Para cada semente de execução, as
+quatro configurações utilizarão
+os mesmos pares de treinamento,
+evitando diferenças decorrentes
+da seleção de exemplos distintos.
+
+Seja \(\mathcal{P}\) o conjunto
+dos pares selecionados para
+treinamento. A função objetivo
+será definida por:
+
+\begin{equation}
+	\label{eq:met-perda-total}
+	\mathcal{L} =
+	\frac{1}{|\mathcal{P}|}
+	\sum_{(q,i^+,i^-)\in\mathcal{P}}
+	\ell_q(i^+,i^-)
+	+
+	\lambda\|\Theta\|_2^2,
+\end{equation}
+
+em que \(\Theta\) representa os
+parâmetros treináveis da configuração
+e \(\lambda\) corresponde ao
+coeficiente de regularização.
+
+A regularização buscará reduzir
+o sobreajuste dos parâmetros
+aprendidos. Seu coeficiente
+será selecionado com base no
+conjunto de validação interna.
+
+As configurações A, B, C e D
+utilizarão a mesma função objetivo,
+dimensionalidade das representações,
+partições de dados e regras de
+seleção dos exemplos de treinamento.
+
+Os parâmetros de cada configuração
+serão ajustados separadamente,
+preservando procedimentos equivalentes
+de otimização, seleção de
+hiperparâmetros e controle
+da aleatoriedade.
+
+A busca de hiperparâmetros utilizará
+um orçamento computacional comparável,
+com registro das configurações
+avaliadas e dos recursos empregados.
+
+A NDCG@10 será adotada como
+critério principal para a seleção
+dos hiperparâmetros e do número
+de épocas durante a validação interna.
+
+Para cada configuração experimental,
+o número de épocas do reajuste final
+será definido com base no melhor
+desempenho observado na validação,
+considerando os critérios de parada
+estabelecidos no experimento piloto.
+
+A validação utilizará as listas
+completas de notícias candidatas,
+sem aplicar a amostragem de negativos
+empregada no treinamento.
+
+Após a seleção dos hiperparâmetros
+e do número de épocas, as quatro
+configurações serão reajustadas
+com os registros de 9 a 14 de
+novembro de 2019.
+
+Nesse reajuste, o treinamento será
+reiniciado, utilizando os parâmetros
+operacionais previamente selecionados
+e incluindo os rótulos de clique
+do dia 14 de novembro nos exemplos
+de aprendizagem.
+
+A geração dos pares de treinamento
+incluirá os registros desse período,
+preservando a mesma regra de
+amostragem e o controle das sementes.
+
+As impressões de 15 de novembro
+de 2019 permanecerão reservadas
+exclusivamente para o teste final,
+sem participação no aprendizado
+dos parâmetros ou nas decisões
+de modelagem.
+
+As quatro configurações serão
+avaliadas sobre as mesmas
+impressões e listas completas
+de notícias candidatas.
+
+Os rótulos do conjunto de teste
+serão utilizados exclusivamente
+para calcular a qualidade dos
+rankings produzidos.
+
+A métrica principal será a
+\textit{NDCG@10}, complementada
+pela \textit{Recall@10}, conforme
+os procedimentos estabelecidos
+na Seção~\ref{sec:met-avaliacao}.
+
+Também serão examinados os resultados para impressões com históricos vazios e notícias não observadas durante o treinamento, buscando identificar diferenças associadas à disponibilidade das representações.
+
+
+Serão realizadas execuções com
+diferentes sementes pseudoaleatórias
+registradas, permitindo examinar
+a estabilidade dos resultados.
+
+Embora as configurações compartilhem a arquitetura de referência, a inclusão dos componentes adicionais poderá aumentar o número de parâmetros treináveis.
+
+Essas diferenças serão documentadas e consideradas na interpretação dos resultados.
+
+A comparação contemplará a contribuição individual do contexto, do conhecimento semântico-relacional e da combinação dessas fontes, conforme o delineamento fatorial \(2 \times 2\).
+
+Os resultados serão interpretados como diferenças de desempenho preditivo na reordenação retrospectiva das notícias expostas, sem inferir efeitos causais sobre as preferências dos usuários.
+
+
+
+\section{Protocolo de Avaliação e Análise Estatística}
+\label{sec:met-avaliacao}
+
+\subsection{Tarefa de recomendação e conjunto de candidatos}
+\label{subsec:met-tarefa}
+
+
+A tarefa experimental consistirá na
+reordenação das notícias expostas em
+cada impressão do conjunto de dados
+MIND-small.
+
+Cada impressão, identificada por \(q\),
+será considerada uma unidade de
+avaliação, contendo o histórico
+de interações disponibilizado para
+a consulta, o horário registrado,
+a lista de notícias candidatas
+e os respectivos rótulos de clique.
+
+Seja \(C_q\) o conjunto de notícias
+expostas na impressão \(q\).
+Os modelos deverão atribuir uma
+pontuação a cada notícia pertencente
+a \(C_q\), produzindo uma lista
+ordenada conforme essas pontuações.
+
+Na avaliação final, os rótulos de clique das impressões do conjunto de teste serão utilizados exclusivamente como referência de relevância para o cálculo das métricas. Esses rótulos não serão fornecidos aos modelos durante a geração das pontuações ou a ordenação das notícias candidatas.
+
+A utilização dos cliques nas etapas de treinamento e validação seguirá os procedimentos descritos na Seção~\ref{sec:met-configuracoes}.
+
+
+
+Essa definição representa uma
+aproximação da relevância observada
+por meio de feedback implícito.
+A ausência de clique não implica
+necessariamente ausência de
+interesse ou rejeição explícita
+ao conteúdo.
+
+As quatro configurações
+experimentais utilizarão
+exatamente as mesmas impressões,
+notícias candidatas e referências
+de relevância.
+
+A avaliação será realizada sobre
+as listas completas de candidatos
+registradas nas impressões, sem
+amostragem adicional de itens
+não clicados ou inclusão de notícias
+externas às listas observadas.
+
+Notícias presentes no histórico,
+usuários sem histórico disponível
+e itens com identificadores não
+observados durante o treinamento
+não serão excluídos automaticamente
+da avaliação.
+
+Esses casos serão tratados conforme
+as regras estabelecidas durante
+a preparação dos dados, preservando
+a mesma população de avaliação
+nas quatro configurações.
+
+Quando duas notícias receberem
+pontuações iguais, será utilizado
+um critério determinístico de
+desempate baseado em seus
+identificadores, independentemente
+dos rótulos de clique e da
+posição original dos candidatos.
+
+A avaliação obtida corresponderá
+à qualidade da reordenação
+retrospectiva das notícias
+expostas, não representando
+uma avaliação sobre todo o catálogo
+disponível nem uma estimativa
+direta dos efeitos de recomendações
+futuras sobre o comportamento
+dos usuários.
+
+
+
+\subsection{Métricas de qualidade do ranking}
+\label{subsec:met-metricas}
+
+A qualidade das recomendações será avaliada por meio das métricas
+\textit{Normalized Discounted Cumulative
+	Gain} (NDCG@10) e \textit{Recall@10}.
+
+A NDCG@10 será adotada como métrica principal, enquanto a Recall@10 será utilizada como medida complementar.
+
+O valor \(K=10\) estabelece o limite das dez primeiras posições do ranking. Para impressões que contenham menos de dez notícias candidatas, serão considerados todos os itens disponíveis.
+
+Seja \(q\) uma impressão, \(C_q\) sua lista de notícias candidatas, \(G_q \subseteq C_q\) o conjunto de notícias clicadas e \(L_q^{(K)}\) a lista dos primeiros \(K\) itens ordenados pelo modelo, limitada à quantidade de candidatos disponíveis.
+
+A métrica \textit{Recall@K} será calculada por:
+
+\begin{equation}
+	\label{eq:met-recall}
+	\operatorname{Recall@K}(q) =
+	\frac{
+		|L_q^{(K)} \cap G_q|
+	}{
+		|G_q|
+	},
+	\qquad |G_q| > 0.
+\end{equation}
+
+Essa métrica representa a proporção das notícias clicadas que foram posicionadas entre os primeiros \(K\) resultados da impressão.
+
+Para avaliar também a posição ocupada pelas notícias relevantes, será utilizado o ganho cumulativo descontado:
+
+\begin{equation}
+	\label{eq:met-dcg}
+	\operatorname{DCG@K}(q) =
+	\sum_{j=1}^{\min(K,|C_q|)}
+	\frac{
+		2^{\operatorname{rel}_{q,j}}-1
+	}{
+		\log_2(j+1)
+	},
+\end{equation}
+
+em que \(\operatorname{rel}_{q,j}\) corresponde à relevância binária da notícia posicionada na posição \(j\) do ranking produzido para a impressão \(q\). 
+
+O ganho ideal \(\operatorname{IDCG@K}(q)\) corresponderá ao maior valor possível de DCG@K para as relevâncias observadas na mesma lista de candidatos.
+
+A métrica normalizada será
+calculada por:
+
+\begin{equation}
+	\label{eq:met-ndcg}
+	\operatorname{NDCG@K}(q) =
+	\frac{
+		\operatorname{DCG@K}(q)
+	}{
+		\operatorname{IDCG@K}(q)
+	},
+	\qquad
+	\operatorname{IDCG@K}(q)>0.
+\end{equation}
+
+Dessa forma, a NDCG@10 atribuirá maior importância às notícias relevantes posicionadas nas primeiras posições da lista. As métricas serão calculadas individualmente para cada impressão do conjunto de teste.
+
+
+Seja \(Q_{\mathrm{teste}}\) o conjunto
+de impressões da partição de teste.
+
+O conjunto de impressões avaliáveis
+será definido por:
+
+\begin{equation}
+	Q =
+	\left\{
+	q \in Q_{\mathrm{teste}} :
+	|C_q| > 0
+	\;\land\;
+	|G_q| > 0
+	\right\}.
+\end{equation}
+
+Essa definição considera apenas
+impressões com candidatos e pelo
+menos uma notícia clicada, garantindo
+que os denominadores das métricas
+estejam definidos.
+
+O mesmo conjunto \(Q\) será utilizado
+pelas quatro configurações, e
+eventuais exclusões serão documentadas.
+
+Seja \(M(q)\) o valor de uma das
+métricas na impressão \(q\).
+
+
+O resultado agregado será obtido pela média aritmética:
+
+\begin{equation}
+	\label{eq:met-media-metrica}
+	\overline{M} =
+	\frac{1}{|Q|}
+	\sum_{q \in Q} M(q).
+\end{equation}
+
+As quatro configurações utilizarão o mesmo conjunto \(Q\) e os mesmos critérios de cálculo.
+
+Na inspeção preliminar do MIND-small, as impressões examinadas apresentaram notícias clicadas e não clicadas, permitindo a aplicação das métricas propostas.
+
+Eventuais registros que não atendam às condições matemáticas de cálculo serão identificados e documentados, sem estabelecer exclusões específicas para determinada configuração.
+
+
+\subsection{Comparações fatoriais e incerteza estatística}
+\label{subsec:met-estatistica}
+
+A análise comparativa utilizará os resultados das quatro configurações experimentais, considerando a mesma métrica e as mesmas impressões avaliadas.
+
+Os contrastes \(B-A\) e \(D-C\)  permitirão examinar a contribuição do contexto, respectivamente, na ausência e na presença da informação semântico-relacional.
+
+Os contrastes \(C-A\) e \(D-B\) permitirão examinar a contribuição da semântica, respectivamente, na ausência e na presença do componente contextual. 
+
+Também serão estimados os efeitos médios dos dois fatores, definidos por:
+
+\begin{equation}
+	\label{eq:met-efeito-contexto}
+	E_{\mathrm{contexto}} =
+	\frac{(B-A)+(D-C)}{2},
+\end{equation}
+
+\begin{equation}
+	\label{eq:met-efeito-semantica}
+	E_{\mathrm{semantica}} =
+	\frac{(C-A)+(D-B)}{2}.
+\end{equation}
+
+Para investigar a possível interação entre contexto e conhecimento semântico-relacional, será considerada a diferença entre diferenças:
+
+\begin{equation}
+	\label{eq:met-interacao}
+	I = (D-C)-(B-A)
+	= D-C-B+A.
+\end{equation}
+
+Nessas expressões, as letras \(A\), \(B\), \(C\) e \(D\) representam os valores agregados de uma mesma métrica obtidos nas respectivas configurações. 
+
+Um valor positivo de \(I\) indicará que a contribuição do contexto foi maior na presença da semântica, na escala da métrica considerada.
+
+Um valor negativo indicará o comportamento inverso, enquanto valores próximos de zero sugerirão uma interação de pequena magnitude nessa escala.
+
+Para estimar a incerteza dos resultados, será utilizado o procedimento de reamostragem \textit{bootstrap} pareada por agrupamentos de usuários.
+
+Nesse procedimento, os usuários
+do conjunto de teste serão
+reamostrados com reposição,
+preservando em cada agrupamento
+as impressões correspondentes
+e os resultados das quatro
+configurações.
+
+A reamostragem por usuário
+buscará considerar a dependência
+entre impressões associadas
+ao mesmo usuário, evitando
+tratá-las automaticamente
+como observações independentes. 
+Em cada reamostragem, as métricas
+agregadas e os contrastes fatoriais
+serão recalculados a partir das
+impressões dos usuários selecionados,
+preservando a multiplicidade
+dos agrupamentos sorteados e
+a definição de média por impressão
+estabelecida anteriormente.
+
+
+Inicialmente, serão realizadas
+1.000 reamostragens, com semente
+de aleatoriedade registrada,
+para estimar intervalos de
+confiança de 95\% por meio
+dos percentis da distribuição
+bootstrap.
+
+Os intervalos serão calculados
+para os valores das métricas
+e para os contrastes fatoriais,
+incluindo o termo de interação.
+
+Quando houver múltiplas
+execuções de treinamento,
+os resultados também serão
+apresentados por semente,
+permitindo distinguir a
+variação associada ao
+treinamento daquela examinada
+pela reamostragem dos usuários.
+
+A análise distinguirá a
+significância estatística
+da magnitude prática dos
+resultados.
+
+Diferenças numericamente
+pequenas não serão
+automaticamente consideradas
+relevantes, assim como a
+ausência de evidência
+estatística de diferença
+não será interpretada
+como comprovação de equivalência.
+
+Quando forem realizados
+testes de hipóteses para
+múltiplos contrastes,
+será adotado um procedimento
+de correção para comparações
+múltiplas, como o método
+de Holm.
+
+Resultados favoráveis, desfavoráveis ou inconclusivos serão apresentados e discutidos, sem pressupor superioridade da configuração integrada.
+
+As conclusões serão restritas ao desempenho preditivo na reordenação retrospectiva de notícias expostas, não permitindo estabelecer efeitos causais sobre a satisfação ou as preferências dos usuários.
+
+
+
+\section{Execução, Reprodutibilidade e Limitações}
+\label{sec:met-reprodutibilidade}
+
+\subsection{Etapas de execução e registro experimental}
+\label{subsec:met-execucao}
+
+A execução experimental será organizada em
+etapas sucessivas, considerando a inspeção
+preliminar já realizada sobre os conjuntos
+de dados candidatos e a seleção do MIND-small
+como base principal da pesquisa.
+
+As etapas compreenderão a preparação e o
+particionamento dos registros, a construção
+das representações contextuais e
+semântico-relacionais, a implementação do
+modelo-base, o treinamento das quatro
+configurações, a avaliação dos rankings
+e a análise estatística dos resultados.
+
+Como instrumento computacional da pesquisa,
+será desenvolvido um protótipo experimental
+destinado à execução controlada e
+reproduzível do delineamento fatorial
+\(2 \times 2\).
+
+O protótipo deverá contemplar, no mínimo,
+a leitura dos registros de impressões e
+notícias do MIND-small, a preparação dos
+históricos de interação e das listas de
+candidatos, a extração da hora da impressão
+e a construção dos vínculos tipados entre
+notícias e entidades.
+
+Também deverá permitir o treinamento
+independente das configurações A, B, C e D,
+a atribuição de pontuações às notícias
+candidatas e a produção de rankings para
+as impressões avaliadas.
+
+A avaliação deverá compreender o cálculo
+das métricas NDCG@10 e Recall@10, a obtenção
+dos contrastes fatoriais e a estimativa
+de incerteza estatística conforme o
+protocolo estabelecido na
+Seção~\ref{sec:met-avaliacao}.
+
+A implementação será realizada em Python,
+utilizando bibliotecas compatíveis com
+as necessidades de processamento dos dados,
+aprendizado de máquina e operações
+vetoriais. As bibliotecas efetivamente
+empregadas e suas versões serão documentadas.
+
+
+O experimento piloto será utilizado
+para verificar a viabilidade
+computacional do treinamento e
+identificar configurações operacionais
+compatíveis com os recursos disponíveis.
+
+Nessa etapa, serão examinados
+aspectos como o otimizador,
+a dimensão das representações
+vetoriais, o tamanho dos lotes,
+a taxa de aprendizado,
+o coeficiente de regularização
+e o número máximo de épocas.
+
+O espaço de busca e o orçamento
+de ajuste dos hiperparâmetros
+serão documentados previamente.
+
+A seleção dos valores efetivamente
+utilizados será realizada por meio
+da validação interna, adotando
+a NDCG@10 como critério principal,
+sem consultar os resultados
+do conjunto de teste.
+
+Para cada configuração e semente
+de execução, o número de épocas
+utilizado no reajuste final será
+determinado pelo melhor desempenho
+obtido na validação interna,
+conforme os critérios de seleção
+estabelecidos previamente.
+
+Após a seleção, o treinamento será
+reiniciado com os registros de
+9 a 14 de novembro de 2019,
+utilizando os parâmetros operacionais
+definidos, sem consultar os
+resultados do conjunto de teste.
+
+As decisões operacionais e os
+valores efetivamente utilizados
+serão registrados, permitindo
+reproduzir as condições de cada
+execução experimental.
+
+Antes da execução definitiva, será realizado
+um experimento piloto com uma amostra dos
+registros destinados ao treinamento e à
+validação, buscando verificar a integridade
+do fluxo de preparação, treinamento,
+pontuação e avaliação.
+
+O conjunto de teste final permanecerá
+isolado durante o desenvolvimento e
+a seleção de hiperparâmetros, evitando
+que seus resultados orientem decisões
+de modelagem.
+
+Os programas de preparação, treinamento
+e avaliação serão mantidos sob controle
+de versão. Também serão registradas
+as versões das bibliotecas, as
+características do ambiente computacional,
+as sementes de aleatoriedade, os
+hiperparâmetros utilizados e os
+procedimentos de otimização.
+
+Serão documentadas as regras de
+particionamento, a seleção dos pares
+de treinamento, o tratamento de valores
+ausentes e a preservação das listas
+originais de candidatos utilizadas
+na avaliação.
+
+Sempre que viável, a execução será
+organizada por arquivos de configuração,
+permitindo identificar e reproduzir
+as condições utilizadas em cada uma
+das quatro configurações experimentais.
+
+Como saídas do protótipo, serão produzidos
+registros das execuções, pontuações ou
+rankings das impressões avaliadas,
+resultados individuais e agregados das
+métricas e sínteses das comparações
+estatísticas.
+
+Esses registros permitirão verificar
+as condições em que os resultados
+foram obtidos e facilitarão a
+identificação de diferenças associadas
+às configurações experimentais.
+
+O protótipo não terá como finalidade
+reproduzir uma plataforma comercial
+de recomendação nem oferecer uma
+interface de interação com usuários
+finais. Sua finalidade será viabilizar
+a investigação experimental das fontes
+de informação consideradas.
+
+\subsection{Limitações e alcance das conclusões}
+\label{subsec:met-limitacoes}
+
+A interpretação dos resultados considerará
+as restrições do conjunto de dados
+MIND-small e do delineamento experimental
+adotado.
+
+A informação contextual utilizada será
+limitada à hora registrada da impressão,
+considerada uma aproximação do momento
+da consulta de recomendação.
+
+Essa representação não contempla outras
+dimensões contextuais, como localização,
+dispositivo utilizado ou condições
+particulares de acesso às notícias.
+
+A representação semântico-relacional
+será construída a partir das entidades
+identificadas nos títulos e resumos
+das notícias, distinguindo os vínculos
+de menção segundo sua origem.
+
+A cobertura dessas anotações não é
+uniforme entre os itens. Além disso,
+a representação não corresponderá a
+um grafo completo de conhecimento
+externo, restringindo-se às relações
+tipadas disponíveis no conjunto
+de dados utilizado.
+
+As interações observadas representam
+sinais implícitos de preferência,
+obtidos a partir dos registros de
+clique. A ausência de clique não
+será interpretada como evidência
+definitiva de desinteresse ou
+insatisfação do usuário.
+
+A avaliação também estará sujeita
+às limitações dos registros de
+exposição previamente coletados,
+incluindo possíveis efeitos da
+posição original das notícias e
+dos mecanismos responsáveis pela
+seleção dos candidatos apresentados.
+
+Consequentemente, os resultados
+estarão relacionados à capacidade
+dos modelos de reordenar as notícias
+efetivamente expostas, não permitindo
+avaliar diretamente sua atuação
+sobre todo o catálogo disponível.
+
+Outra limitação corresponde à
+presença de usuários sem histórico
+registrado e de notícias não
+observadas durante o treinamento.
+Essas situações poderão afetar
+a qualidade das representações
+aprendidas e serão consideradas
+na análise dos resultados.
+
+Embora as quatro configurações
+compartilhem a mesma arquitetura
+de referência e condições
+comparáveis de treinamento,
+a incorporação dos módulos
+adicionais poderá aumentar
+o número de parâmetros
+treináveis.
+
+Dessa forma, eventuais diferenças
+de desempenho deverão ser
+interpretadas considerando também
+a capacidade representacional
+e o custo computacional
+das configurações.
+
+O conjunto de dados MIND-small é
+disponibilizado para fins de pesquisa
+não comercial, sob os Termos de
+Licença de Pesquisa da Microsoft.
+
+A obtenção, o processamento e a
+utilização dos registros respeitarão
+as condições estabelecidas pelos
+responsáveis pelo conjunto de dados.
+
+A disponibilização de códigos,
+configurações e resultados
+experimentais observará essas
+condições, sem pressupor autorização
+para redistribuir os arquivos
+originais do conjunto de dados.
+
+Também serão adotados cuidados para
+evitar a divulgação indevida de
+informações associadas aos usuários.
+
+As condições oficiais de acesso
+e utilização estão disponíveis em
+\url{https://msnews.github.io/}.
+
+A ausência de avaliação com
+usuários em tempo real limitará
+as conclusões sobre satisfação,
+experiência de uso e efeitos da
+implantação em serviços reais.
+
+Os resultados serão discutidos
+como evidências referentes ao
+domínio de recomendação de notícias,
+à tarefa de reordenação por
+impressão, ao conjunto de dados
+MIND-small e às condições
+experimentais efetivamente
+investigadas.
+
+A utilização de outros conjuntos
+de dados ou domínios poderá
+constituir uma ampliação
+posterior da pesquisa, sem
+integrar os requisitos mínimos
+de execução do experimento
+principal.
+
+
+Outra limitação corresponde à
+abrangência temporal do conjunto
+de teste final, composto por
+impressões registradas em um
+único dia, 15 de novembro de 2019.
+
+Dessa forma, os resultados não
+permitem avaliar diretamente
+a estabilidade dos modelos em
+períodos prolongados, em outras
+datas ou diante de mudanças
+temporais nas preferências
+dos usuários.
+
+
+A investigação buscará, assim,
+produzir evidências comparativas
+sobre a contribuição individual
+e combinada do contexto temporal
+e do conhecimento
+semântico-relacional, sem
+pressupor superioridade de uma
+configuração ou generalização
+automática para outros sistemas
+de recomendação.
+
+
+\section{Planejamento de Execução do TCC II}
+\label{sec:met-planejamento-tcc2}
+
+
+\subsection{Cronograma de Execução}
+\label{subsec:met-cronograma}
+
+A execução das atividades previstas para
+o TCC II será organizada em etapas
+sucessivas, considerando o desenvolvimento
+do protótipo experimental, a implementação
+das quatro configurações do delineamento
+fatorial \(2 \times 2\), a avaliação
+dos resultados e a documentação
+dos procedimentos realizados.
+
+O cronograma será estruturado em cinco
+meses de referência, identificados
+como M1 a M5, a serem associados
+posteriormente ao calendário acadêmico
+do período de realização do TCC II.
+
+Inicialmente, serão preparados os dados
+do MIND-small e implementados os
+procedimentos de particionamento
+temporal e prevenção de vazamento
+de informação.
+
+Em seguida, serão desenvolvidos o
+modelo-base e os componentes contextual
+e semântico-relacional, permitindo a
+execução das configurações A, B, C e D.
+
+Após a verificação do funcionamento
+do protótipo, serão realizados os
+experimentos piloto, o ajuste dos
+hiperparâmetros e a seleção do
+número de épocas com base na
+validação interna.
+
+Com as decisões de modelagem
+estabelecidas, os modelos serão
+reajustados com os registros
+de 9 a 14 de novembro de 2019,
+mantendo as impressões de
+15 de novembro de 2019 reservadas
+exclusivamente ao teste final.
+
+Posteriormente, serão calculadas
+as métricas de avaliação, os
+contrastes fatoriais e as
+estimativas de incerteza estatística.
+
+A etapa final compreenderá a análise
+dos resultados, a documentação
+das condições de execução e
+a elaboração do texto final
+do TCC II.
+
+O Quadro~\ref{qua:met-cronograma-tcc2}
+apresenta a distribuição preliminar
+das atividades.
+
+\begin{quadro}[htbp]
+	\centering
+	\caption{Cronograma preliminar
+		de execução do TCC II}
+	\label{qua:met-cronograma-tcc2}
+	
+	\scriptsize
+	\renewcommand{\arraystretch}{1.25}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}X|
+			*{5}{>{\centering\arraybackslash}
+				p{0.075\textwidth}|}
+		}
+		\hline
+		
+		\textbf{Atividade} &
+		\textbf{M1} &
+		\textbf{M2} &
+		\textbf{M3} &
+		\textbf{M4} &
+		\textbf{M5} \\
+		\hline
+		
+		Preparação dos dados e
+		particionamento temporal &
+		X & & & & \\
+		\hline
+		
+		Implementação do modelo-base
+		e da representação histórica &
+		X & X & & & \\
+		\hline
+		
+		Implementação dos componentes
+		contextual e semântico-relacional &
+		& X & X & & \\
+		\hline
+		
+		Integração e verificação das
+		configurações A, B, C e D &
+		& & X & & \\
+		\hline
+		
+		Experimento piloto, validação
+		e seleção de hiperparâmetros &
+		& & X & X & \\
+		\hline
+		
+		Reajuste dos modelos
+		e execução do teste final &
+		& & & X & \\
+		\hline
+		
+		Cálculo das métricas,
+		contrastes e incerteza estatística &
+		& & & X & X \\
+		\hline
+		
+		Análise dos resultados,
+		documentação e redação final &
+		& & & & X \\
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria.
+		M1 a M5 representam meses
+		relativos ao início do TCC II;
+		X indica o período previsto
+		para a atividade.\par}
+\end{quadro}
+
+A distribuição apresentada constitui
+um planejamento preliminar e poderá
+ser ajustada de acordo com o calendário
+acadêmico, a disponibilidade dos
+recursos computacionais e os resultados
+das verificações iniciais.
+
+Eventuais ajustes deverão preservar
+a ordem lógica entre preparação,
+validação, definição dos parâmetros
+e avaliação final, impedindo
+que os resultados do conjunto
+de teste orientem o treinamento
+ou as decisões de modelagem.
+
+
+\subsection{Recursos Computacionais Necessários}
+\label{subsec:met-recursos}
+
+A execução do experimento exigirá
+recursos computacionais para o
+processamento dos registros do
+MIND-small, a construção das
+representações utilizadas pelos
+modelos, o treinamento das quatro
+configurações e a avaliação
+dos rankings produzidos.
+
+O protótipo experimental será
+desenvolvido em Python, com
+utilização de bibliotecas
+adequadas à manipulação de dados,
+operações numéricas, aprendizado
+de máquina e análise estatística.
+
+A seleção definitiva das
+bibliotecas e de suas versões
+será realizada durante a
+preparação do ambiente de
+desenvolvimento e documentada
+para fins de reprodutibilidade.
+
+A implementação será organizada
+em módulos responsáveis pela
+leitura e preparação dos dados,
+construção das representações,
+treinamento dos modelos,
+pontuação dos candidatos
+e avaliação dos resultados.
+
+O treinamento das configurações
+será realizado em ambiente
+computacional com capacidade
+de processamento e memória
+compatíveis com o volume dos
+dados e com as representações
+vetoriais utilizadas.
+
+
+Para a execução experimental, estará
+disponível uma unidade de processamento
+gráfico NVIDIA GeForce GTX 1650,
+com 4 GB de memória de vídeo (VRAM),
+que poderá ser utilizada para acelerar
+o treinamento das configurações
+experimentais.
+
+A viabilidade da utilização da GPU
+será verificada durante o experimento
+piloto, considerando as limitações
+de memória, o tempo de processamento
+e a compatibilidade com as
+bibliotecas de aprendizado de máquina.
+
+Caso a memória de vídeo disponível
+seja insuficiente para determinadas
+operações, serão consideradas
+estratégias como a redução do
+tamanho dos lotes e a execução
+de operações em CPU, preservando
+o protocolo experimental e
+a comparabilidade entre as
+quatro configurações.
+
+
+
+A viabilidade computacional será
+acompanhada por medições de tempo
+de execução, consumo de memória
+e utilização dos recursos disponíveis.
+
+Os ajustes operacionais necessários
+serão documentados e aplicados
+segundo critérios compatíveis com
+as quatro configurações, preservando
+o protocolo experimental e as
+condições de comparação.
+
+
+Também será necessário espaço
+de armazenamento para os arquivos
+originais do MIND-small,
+os dados preparados, os
+parâmetros aprendidos, os
+registros de execução e
+os resultados experimentais.
+
+Os arquivos de configuração,
+as sementes de aleatoriedade,
+as versões das bibliotecas
+e os parâmetros efetivamente
+utilizados serão documentados.
+
+O código-fonte será mantido
+sob controle de versão,
+permitindo acompanhar
+as alterações realizadas
+durante o desenvolvimento.
+
+A reprodução dos experimentos
+dependerá da disponibilidade
+dos dados segundo suas
+condições de uso, do código,
+das configurações e dos
+registros necessários para
+reconstituir o procedimento
+executado.
+
+O protótipo será destinado
+à execução experimental
+controlada, não sendo prevista
+a implementação de uma
+interface gráfica ou sua
+integração a uma plataforma
+de recomendação em produção.
+
+
+

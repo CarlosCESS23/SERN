@@ -1,0 +1,192 @@
+\section{Objetivos}
+\label{sec:objetivos}
+
+\subsection{Objetivo Geral}
+\label{subsec:objetivo-geral}
+
+Avaliar experimentalmente a contribuição
+individual e combinada do contexto temporal
+e do conhecimento semântico-relacional
+para a qualidade da reordenação de notícias,
+por meio de um delineamento fatorial
+\(2 \times 2\), utilizando o conjunto de
+dados MIND-small e condições comparáveis
+de treinamento e avaliação.
+
+\subsection{Objetivos Específicos}
+\label{subsec:objetivos-especificos}
+
+Para alcançar o objetivo geral,
+estabelecem-se os seguintes
+objetivos específicos:
+
+\begin{enumerate}
+	
+	\item Inspecionar conjuntos de dados
+	candidatos e caracterizar o MIND-small,
+	justificando sua seleção a partir
+	da disponibilidade de históricos
+	de interação, informações contextuais,
+	notícias candidatas e anotações
+	semântico-relacionais.
+	
+	\item Identificar e representar
+	o contexto temporal associado
+	à hora registrada da impressão,
+	considerando sua disponibilidade
+	e adequação à tarefa de
+	reordenação de notícias.
+	
+	\item Construir uma representação
+	semântico-relacional baseada
+	nos vínculos tipados de menção
+	entre notícias e entidades
+	identificadas nos títulos
+	e resumos do MIND-small.
+	
+	\item Implementar quatro configurações
+	experimentais: histórico de interações;
+	histórico e contexto temporal;
+	histórico e conhecimento
+	semântico-relacional; e integração
+	das três fontes de informação.
+	
+	
+	\item Avaliar comparativamente
+	a qualidade dos rankings produzidos
+	pelas quatro configurações,
+	utilizando NDCG@10 como métrica
+	principal e Recall@10 como
+	métrica complementar, sobre as
+	mesmas impressões e listas
+	de notícias candidatas.
+	
+	
+	\item Analisar os efeitos individuais
+	e combinados das informações
+	contextuais e semântico-relacionais,
+	examinando os contrastes fatoriais,
+	a interação entre os fatores
+	e a incerteza estatística
+	associada às diferenças observadas.
+	
+	
+	
+\end{enumerate}
+
+A correspondência entre os objetivos
+específicos, as atividades metodológicas
+e as evidências previstas para verificar
+seu cumprimento é apresentada no
+Quadro~\ref{qua:objetivos-evidencias}.
+
+\begin{quadro}[htbp]
+	\centering
+	\caption{Correspondência entre objetivos
+		específicos, atividades metodológicas
+		e evidências de cumprimento}
+	\label{qua:objetivos-evidencias}
+	
+	\scriptsize
+	\renewcommand{\arraystretch}{1.20}
+	
+	\begin{tabularx}{\textwidth}{
+			|>{\raggedright\arraybackslash}
+			p{0.18\textwidth}|
+			>{\raggedright\arraybackslash}
+			p{0.35\textwidth}|
+			>{\raggedright\arraybackslash}X|
+		}
+		\hline
+		
+		\textbf{Objetivo} &
+		\textbf{Atividade metodológica} &
+		\textbf{Evidência de cumprimento} \\
+		\hline
+		
+		1. Seleção e caracterização &
+		Inspecionar os conjuntos de dados
+		candidatos e caracterizar o
+		MIND-small selecionado. &
+		Estatísticas descritivas, análise
+		de cobertura e justificativa
+		documentada da seleção. \\
+		\hline
+		
+		2. Representação contextual &
+		Identificar e codificar a hora
+		registrada da impressão como
+		informação contextual. &
+		Definição da variável, procedimento
+		de codificação e registros da
+		transformação aplicada. \\
+		\hline
+		
+		3. Representação
+		semântico-relacional &
+		Construir os vínculos tipados
+		entre notícias e entidades
+		presentes nos títulos e resumos. &
+		Estrutura relacional documentada,
+		estatísticas de cobertura e
+		representações utilizadas. \\
+		\hline
+		
+		4. Implementação &
+		Implementar e executar as
+		configurações experimentais
+		A, B, C e D. &
+		Código-fonte, arquivos de
+		configuração, parâmetros e
+		registros das execuções. \\
+		\hline
+		
+		5. Avaliação comparativa &
+		Produzir rankings e calcular
+		NDCG@10 e Recall@10 nas mesmas
+		impressões e listas de candidatos. &
+		Resultados das métricas por
+		configuração e tabelas
+		comparativas de desempenho. \\
+		\hline
+		
+		6. Análise dos efeitos &
+		Estimar os contrastes fatoriais,
+		a interação entre as fontes
+		e a incerteza estatística. &
+		Estimativas dos efeitos,
+		intervalos de confiança
+		e interpretação dos resultados. \\
+		\hline
+		
+	\end{tabularx}
+	
+	\par\smallskip
+	{\raggedright\footnotesize
+		Fonte: elaboração própria.\par}
+\end{quadro}
+
+No TCC I, serão apresentados
+os fundamentos teóricos e
+metodológicos, os resultados
+da inspeção preliminar dos
+conjuntos de dados, a
+especificação das representações
+e o protocolo experimental proposto.
+
+A implementação definitiva do
+protótipo, a execução das quatro
+configurações experimentais
+e a obtenção dos resultados
+quantitativos de desempenho
+serão realizadas no TCC II,
+conforme o planejamento da pesquisa.
+
+Dessa forma, o
+Quadro~\ref{qua:objetivos-evidencias}
+estabelece critérios verificáveis
+para o acompanhamento dos objetivos,
+sem antecipar resultados que ainda
+dependem da execução experimental.
+
+

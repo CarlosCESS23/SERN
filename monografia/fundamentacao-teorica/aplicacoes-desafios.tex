@@ -1,0 +1,227 @@
+
+
+\section{Aplicações e Desafios da Recomendação em Diferentes Domínios}
+\label{sec:aplicacoes-desafios}
+
+Os sistemas de recomendação são utilizados em diferentes serviços digitais para selecionar e ordenar itens potencialmente relevantes. Entre suas aplicações estão plataformas de conteúdos audiovisuais, comércio eletrônico, serviços musicais, portais de notícias e redes sociais. Embora essas aplicações compartilhem a finalidade de apoiar a descoberta de itens, diferem quanto à natureza dos conteúdos e aos comportamento registrados dos usuários \cite{isinkaye2015}.
+
+Essas particularidades influenciam a escolha das informações empregadas na recomendação. O histórico pode conter avaliações explícitas, cliques, compras, reproduções ou outras interações, enquanto a disponibilidade de informações contextuais e semântico-relacionais depende do domínio e das condições de coleta. Por isso, a utilização dessas fontes deve considerar a tarefa de recomendação que se pretende avaliar \cite{adomavicius2011}.
+
+\subsection{Particularidades dos Domínios de Aplicação}
+
+Nas plataformas audiovisuais, os itens recomendados podem ser filmes, séries e programas, descritos por atributos como gênero, diretor e elenco. O contexto pode envolver o período de consumo ou as condições de visualização, desde que tais informações estejam disponíveis. Em ambiente de TV conectada, existe ainda a possibilidade de uso compartilhado do dispositivo, de modo que o perfil ativo não identifica necessariamente todos os espectadores presentes \cite{veras2015,alam2021}.
+
+A Figura~\ref{fig:tv-perfil-ativo} apresenta esse desafio por meio de uma situação hipotética. A imagem não representa um registro experimental: ilustra apenas que uma conta associada a determinado usuário pode estar ativa durante uma sessão com outras pessoas. Assim, a existência de um perfil registrado não deve ser confundida com a identificação dos participantes efetivos da sessão.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.66\textwidth]{figuras/tv_compartilhada_perfil_ativo.png}
+	\caption{Exemplo ilustrativo de compartilhamento de dispositivo em ambiente audiovisual}
+	\label{fig:tv-perfil-ativo}
+	\par\smallskip
+	{\footnotesize Fonte: elaboração própria com apoio de ferramenta de IA generativa.\par}
+\end{figure}
+
+Em aplicações de comércio eletrônico e recomendação de livros, os registros podem envolver avaliações, compras ou navegação. As relações entre livros, autores e gêneros, bem como entre produtos e suas categorias, constituem exemplos de conhecimento sobre os itens. Entretanto, uma compra e uma avaliação não expressam necessariamente a mesma preferência, o que exige cuidado ao definir a informação utilizada pelo recomendador.
+
+Nos serviços musicais, podem ser consideradas interações como reproduções e avaliações, além de relações entre faixas, artistas, álbuns e gêneros. Já em portais de notícias e redes sociais, os registros podem envolver cliques, leituras, curtidas e compartilhamento, enquanto as relações semânticas podem associar publicações a temas e entidades mencionadas. Essa possibilidade não significa que todas as plataformas registrem as mesmas variáveis nem que os sinais de interação sejam diretamente equivalentes.
+
+A diversidade de aplicações mostra que o contexto e as relações semânticas precisam ser definidos em função do domínio. Uma variável útil para recomendar notícias, por exemplo, não será necessariamente adequada à recomendação de livros. Do mesmo modo, propriedades semânticas relevantes para filmes podem diferir daquelas empregadas para produtos comerciais.
+
+\subsection{Disponibilidade e Confiabilidade das informações}
+
+Uma limitação comum aos diferentes domínios é a distinção entre informações efetivamente observadas e informações inferidas. Dados \textbf{observados} correspondem a registros disponíveis sobre uma interação como o dispositivo utilizado ou o instante em que uma ação foi registrada. Dados \textbf{inferidos} correspondem a estimativas sobre características não observadas diretamente, como a intenção de consumo ou possível presença de outras pessoas.
+
+A Figura~\ref{fig:tv-contexto-observado} exemplifica essa diferença em uma situação de TV conectada. O horário e o perfil ativo, quando registrado não comprovam por si só que a sessão foi familiar. Trata-se de uma hipótese que exigiria evidência ou um procedimento de inferência cuja incerteza fosse considerada.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.66\textwidth]{figuras/tv_contexto_observado_inferido.png}
+	\caption{Exemplo audiovisual da distinção entre contexto observado e inferido}
+	\label{fig:tv-contexto-observado}
+	\par\smallskip
+	{\footnotesize Fonte: elaboração própria com apoio de ferramenta de IA generativa.\par}
+\end{figure}
+
+Essa distinção também se aplica a outros serviços. O horário de registro de uma avaliação de livro, por exemplo, não corresponde necessariamente ao momento da leitura; da mesma forma, um clique em uma notícia não comprova que ela foi lida integralmente. Assim, a seleção de variáveis contextuais precisa considerar o significado dos registros, sua completude e sua relação funcional com a tarefa investigada \cite{odic2013,livne2022}.
+
+A representação semântico-relacional apresenta limitações próprias. A associação de itens a autores, artistas, gêneros ou entidades externas depende de identificadores corretos e de relações suficientemente consistentes. Registros incompletos ou associações incorretas podem reduzir a utilidade do conhecimento incorporado ao recomendador \cite{musto2017,chicaiza2021}.
+
+\subsection{Desafios e Implicações para a Avaliação Experimental}
+\label{subsec:desafios-avaliacao-dominios}
+
+O Quadro~\ref{qua:desafios-dominios} reúne desafios que devem ser considerados ao planejar avaliações de recomendadores em diferentes aplicações. Esses aspectos não afetam todos os domínios da mesma forma, mas ajudam a identificar condições que podem limitar a interpretação dos resultados.
+
+\begin{quadro}[H]
+	\centering
+	\caption{Desafios para a recomendação em diferentes domínios de aplicação}
+	\label{qua:desafios-dominios}
+	\small
+	\renewcommand{\arraystretch}{1.13}
+	\begin{tabularx}{\textwidth}{|
+			>{\raggedright\arraybackslash}p{0.29\textwidth}|
+			>{\raggedright\arraybackslash}X|}
+		\hline
+		\textbf{Aspecto} & \textbf{Implicação para a recomendação} \\
+		\hline
+		Natureza das interações & Avaliações, cliques, compras e reproduções podem representar comportamentos diferentes. \\
+		\hline
+		Disponibilidade do contexto & Informações relevantes sobre a situação da interação podem não ter sido registradas. \\
+		\hline
+		Contexto inferido & Estimativas sobre circunstâncias ou intenções podem conter incertezas e não equivalem a observações diretas. \\
+		\hline
+		Contas compartilhadas & Em algumas aplicações, o histórico do perfil pode não representar todos os participantes da sessão. \\
+		\hline
+		Identificação dos itens & A construção de relações semânticas exige correspondência confiável entre os itens e as entidades do domínio. \\
+		\hline
+		Cobertura e esparsidade & A falta de interações ou de relações pode limitar a aprendizagem e a comparação entre configurações. \\
+		\hline
+	\end{tabularx}
+	\par\smallskip
+	{\raggedright\footnotesize Fonte: elaboração própria, com base na discussão de contexto e representação de itens apresentada nesta seção.\par}
+\end{quadro}
+
+As diferenças entre os domínios também afetam a avaliação. Uma recomendação de livros baseada em avaliações explícitas não deve ser considerada diretamente equivalente a uma recomendação de notícias baseada em cliques. Portanto, as métricas, a definição de relevância e a separação dos dados precisam ser compatíveis com a tarefa analisada. Resultados de diferentes conjuntos de dados exigem interpretação cuidadosa, mesmo quando calculados com métricas de mesmo nome.
+
+
+No presente trabalho, a diversidade
+de aplicações demonstra a abrangência
+dos desafios relacionados à recomendação,
+mas não implica a implementação de
+sistemas para todos os domínios
+apresentados.
+
+A investigação experimental será
+delimitada ao domínio de recomendação
+de notícias, utilizando o conjunto
+de dados MIND-small.
+
+Nesse conjunto, os registros de
+impressões disponibilizam históricos
+de interação, horários registrados,
+listas de notícias candidatas
+e rótulos de clique.
+
+As informações contextuais serão
+representadas pela hora da impressão,
+enquanto a camada semântico-relacional
+será construída a partir dos vínculos
+tipados entre notícias e entidades
+identificadas nos títulos e resumos.
+
+A pesquisa comparará quatro
+configurações experimentais:
+(A) histórico de interações;
+(B) histórico e contexto temporal;
+(C) histórico e conhecimento
+semântico-relacional; e
+(D) histórico com ambas as
+fontes adicionais.
+
+Esse delineamento permitirá examinar
+a contribuição individual e combinada
+das duas fontes de informação sob
+condições de avaliação comparáveis,
+sem pressupor que sua incorporação
+produza necessariamente melhorias
+na qualidade das recomendações.
+
+As conclusões serão delimitadas
+à tarefa de reordenação das notícias
+registradas como expostas, ao
+MIND-small e às condições
+experimentais efetivamente adotadas.
+
+
+
+\section{Síntese da Fundamentação Teórica}
+
+Os conceitos discutidos evidenciam
+três fontes de informação relevantes
+para a investigação: o histórico de
+interações entre usuários e itens,
+as informações contextuais associadas
+à interação e o conhecimento
+semântico-relacional sobre os conteúdos.
+
+Essas fontes possuem funções distintas
+e podem ser incorporadas individualmente
+ou de maneira combinada a um sistema
+de recomendação.
+
+A pesquisa propõe um delineamento
+fatorial \(2 \times 2\), composto
+por quatro configurações:
+(A) histórico de interações;
+(B) histórico e contexto temporal;
+(C) histórico e conhecimento
+semântico-relacional; e
+(D) histórico, contexto temporal
+e conhecimento semântico-relacional.
+
+As duas dimensões adicionais,
+contexto e semântica, poderão
+estar presentes ou ausentes,
+permitindo examinar seus efeitos
+individuais e a possível interação
+entre elas.
+
+A investigação utilizará o
+conjunto de dados MIND-small,
+concentrando-se na tarefa de
+reordenação de notícias
+registradas como expostas
+em cada impressão.
+
+O contexto será representado
+pela hora registrada da impressão,
+enquanto o conhecimento
+semântico-relacional será
+construído a partir das entidades
+identificadas nos títulos
+e resumos das notícias.
+
+Para preservar a comparabilidade,
+as quatro configurações utilizarão
+as mesmas partições experimentais,
+impressões, listas de candidatos
+e procedimentos compatíveis
+de treinamento e avaliação.
+
+A qualidade dos rankings será
+avaliada principalmente por
+meio da NDCG@10, complementada
+pela Recall@10.
+
+Também serão utilizados
+contrastes fatoriais e
+procedimentos estatísticos
+para examinar a magnitude
+e a incerteza das diferenças
+observadas.
+
+A presença simultânea de
+contexto e conhecimento
+semântico-relacional não
+garante melhorias no desempenho.
+
+Dados incompletos, cobertura
+limitada das relações e
+maior complexidade dos modelos
+podem afetar os resultados.
+
+Dessa forma, a contribuição
+pretendida consiste em produzir
+evidências experimentais
+comparáveis sobre a utilidade
+individual e combinada dessas
+fontes de informação, sem
+pressupor a superioridade
+da configuração integrada.
+
+O detalhamento dos dados,
+das representações, dos
+modelos e dos procedimentos
+de avaliação será apresentado
+no capítulo de Metodologia.
+

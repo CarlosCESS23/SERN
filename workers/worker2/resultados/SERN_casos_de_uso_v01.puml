@@ -1,0 +1,34 @@
+@startuml
+' Base: SERN_especificacao_software_requisitos_v02.md, §§ 4, 5 e 10.
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 16
+skinparam backgroundColor white
+skinparam defaultFontColor #182739
+skinparam ActorBorderColor #24425F
+skinparam ActorFontColor #182739
+skinparam ArrowColor #52677D
+skinparam RectangleBorderColor #24425F
+skinparam RectangleBackgroundColor #F7F9FC
+skinparam UsecaseBackgroundColor #E8F0F8
+skinparam UsecaseBorderColor #365675
+
+actor "Pesquisador" as Pesquisador
+rectangle "SERN — Sistema Experimental de Recomendação de Notícias" {
+    usecase "UC01\nPreparar conjunto de dados" as UC01
+    usecase "UC02\nConfigurar experimento" as UC02
+    usecase "UC03\nTreinar modelo" as UC03
+    usecase "UC04\nAvaliar modelo" as UC04
+    usecase "UC05\nComparar configurações" as UC05
+    usecase "UC06\nConsultar/exportar resultados" as UC06
+}
+
+Pesquisador -- UC01
+Pesquisador -- UC02
+Pesquisador -- UC03
+Pesquisador -- UC04
+Pesquisador -- UC05
+Pesquisador -- UC06
+@enduml

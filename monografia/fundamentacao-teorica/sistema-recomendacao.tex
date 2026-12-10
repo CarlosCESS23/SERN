@@ -1,0 +1,77 @@
+\section{Sistema de recomendação}
+
+
+Os sistemas de recomendação são mecanismos computacionais destinados a estimar a relevância de itens para determinados usuários, a partir de informações disponíveis sobre preferências, conteúdos e interações. Sua utilização busca apoiar a descoberta de alternativas em ambientes com grande variedade de itens, como catálogos de filmes, séries, programas televisivos e notícias. Em vez de exigir que o usuário examine todo o catálogo, o recomendador seleciona ou ordena conteúdos de acordo com critérios de relevância estimada \cite{isinkaye2015,motta2011}.
+
+
+A representação das preferências pode utilizar informações explícitas, como avaliações atribuídas a filmes, ou implícitas, como registros de reprodução e seleção de conteúdos. Essas evidências não são equivalentes: uma nota expressa uma avaliação declarada, enquanto um evento de reprodução não demonstra, isoladamente, que o conteúdo agradou ao espectador. Por isso, a interpretação das interações deve respeitar o significado dos registros presentes no conjunto de dados \cite{isinkaye2015}.
+
+
+Entre as abordagens tradicionais destacam-se a filtragem colaborativa, a filtragem baseada em conteúdo e os métodos híbridos. A \textbf{filtragem colaborativa} explora padrões de interação entre usuários e itens. Nesse sentido, as preferências podem ser estimadas a partir de similaridades entre usuários, semelhanças entre itens ou modelos aprendidos com base na matriz de interações. Sua principal vantagem é utilizar o comportamento coletivo sem depender, necessariamente, de descrições detalhadas dos conteúdos. Entretanto, a escassez de avaliações, a baixa frequência de interações e o ingresso de novos usuários ou itens podem limitar o desempenho \cite{isinkaye2015}.
+
+A \textbf{filtragem baseada em conteúdo} utiliza propriedades dos itens, como gêneros, para identificar conteúdos semelhantes àqueles associados ao histórico do usuário. Já os \textbf{métodos híbridos} combinam diferentes estratégias ou fontes de informação.  Essa combinação pode ampliar a representação das preferências, mas não assegura, por si só, recomendações superiores, uma vez que os resultados dependem do algoritmo, da qualidade dos dados e das condições de avaliação \cite{motta2011,isinkaye2015}.
+
+O Quadro~\ref{qua:abordagens-recomendacao} sintetiza as fontes de informação e as limitações mais comuns das três abordagens.
+
+A comparação permite distinguir a estratégia utilizada para estimar preferências da eventual inclusão de informações contextuais ou semântico-relacionais, discutidas nas próximas seções.
+
+\begin{quadro}[htbp]
+	\centering
+	\caption{Comparação entre abordagens tradicionais de recomendação}
+	\label{qua:abordagens-recomendacao}
+	\small
+	\renewcommand{\arraystretch}{1.18}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\textbf{Abordagem} & \textbf{Informação predominante} & \textbf{Limitação frequente} \\
+		\hline
+		Filtragem colaborativa & Padrões de interação entre usuários e itens. & Esparsidade das interações e dificuldade com novos usuários ou itens. \\
+		\hline
+		Filtragem baseada em conteúdo & Características dos itens e histórico de preferências do usuário. & Dependência da qualidade e da cobertura dos atributos dos itens. \\
+		\hline
+		Métodos híbridos & Combinação de estratégias ou fontes de informação. & Maior complexidade de integração e necessidade de avaliação dos ganhos obtidos. \\
+		\hline
+	\end{tabularx}
+	\par\smallskip
+	{\footnotesize Fonte: elaboração própria, com base em \citeonline{isinkaye2015} e \citeonline{motta2011}.}
+\end{quadro}
+
+
+
+Em sistemas de recomendação, a saída pode assumir a forma de uma pontuação prevista ou de uma lista ordenada de itens. Essas duas tarefas exigem cuidados distintos na avaliação. Quando o objetivo é apresentar uma lista de recomendações, interessa verificar não apenas se os itens relevantes foram recuperados, mas também em quais posições aparecem. Assim, métricas de avaliação \textit{top-K}, como \textit{Recall@K} e \textit{NDCG@K}, podem ser empregadas em avaliações com dados separados para treinamento e teste.A escolha das métricas, dos candidatos e da estratégia de divisão dos dados deve ser explicitada na metodologia, pois afeta diretamente a interpretação dos resultados \cite{meng2023,mateos2025}.
+
+Nesta pesquisa, a avaliação será
+realizada por meio da reordenação
+das notícias registradas como expostas
+em cada impressão do MIND-small,
+utilizando NDCG@10 como métrica
+principal e Recall@10 como
+métrica complementar.
+
+
+
+A Figura~\ref{fig:fluxo-sistema-recomendacao}
+apresenta um fluxo simplificado de
+recomendação, no qual o sistema utiliza
+registros de interação e atributos
+disponíveis dos itens para estimar
+sua relevância e produzir uma lista
+ordenada de recomendações.
+
+Essa ilustração representa o
+funcionamento geral de um sistema
+de recomendação, sem determinar
+o algoritmo específico que será
+empregado nesta pesquisa.
+
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\textwidth]{figuras/fluxo_sistema_recomendacao.png}
+	\caption{Fluxo simplificado de um sistema de recomendação}
+	\label{fig:fluxo-sistema-recomendacao}
+	\par\smallskip
+	{\footnotesize Fonte: elaboração própria.}
+\end{figure}
+
+\FloatBarrier

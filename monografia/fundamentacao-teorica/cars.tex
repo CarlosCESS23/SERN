@@ -1,0 +1,171 @@
+
+\section{Sistemas de Recomendação Sensíveis ao Contexto}
+
+Nos sistemas tradicionais, a preferência
+costuma ser representada principalmente
+pela relação entre usuário e item.
+Entretanto, uma mesma pessoa pode
+manifestar interesses diferentes
+conforme as circunstâncias de interação.
+
+Os sistemas de recomendação sensíveis
+ao contexto, conhecidos pela sigla
+CARS (\textit{Context-Aware Recommender
+	Systems}), procuram incorporar
+informações que caracterizam essas
+circunstâncias ao processo de
+recomendação
+\cite{adomavicius2011,villegas2018}.
+
+O contexto pode envolver dimensões
+temporais, espaciais, sociais ou
+relacionadas ao dispositivo, desde
+que sejam pertinentes à tarefa
+investigada.
+
+Na recomendação de conteúdos digitais,
+exemplos possíveis incluem o período
+do dia, a localização e as condições
+de utilização do serviço.
+
+Contudo, a presença de uma variável
+contextual no conjunto de dados não
+comprova sua utilidade preditiva.
+
+É necessário verificar se a informação
+foi efetivamente registrada, se
+apresenta qualidade suficiente e
+se está relacionada à tarefa de
+recomendação
+\cite{odic2013,livne2022}.
+
+
+A Figura~\ref{fig:fluxo-cars} ilustra, de forma simplificada, a utilização de informações contextuais em conjunto com o histórico de interações. O esquema representa as fontes de informação e a saída do recomendador, sem estabelecer um algoritmo específico nem afirmar que todas as variáveis exemplificadas estarão disponíveis no conjunto de dados da pesquisa.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.98\textwidth]{figuras/fluxo_cars.png}
+	\caption{Fluxo simplificado de recomendação sensível ao contexto}
+	\label{fig:fluxo-cars}
+	\par\smallskip
+	{\footnotesize Fonte: elaboração própria.}
+\end{figure}
+
+A incorporação do contexto pode ocorrer por diferentes estratégias. Na \textbf{pré-filtragem contextual}, as interações utilizadas pelo recomendador são selecionadas de acordo com a situação analisada. Na \textbf{pós-filtragem contextual}, o contexto é aplicado sobre uma lista de recomendações já produzida. Na \textbf{modelagem contextual}, as variáveis contextuais participam diretamente da estimativa de preferência ou da pontuação dos itens \cite{adomavicius2011,panniello2014}.
+
+
+O Quadro~\ref{qua:estrategias-cars}
+compara essas estratégias, indicando
+em que etapa o contexto atua e
+um cuidado metodológico associado
+a cada alternativa.
+
+
+\begin{quadro}[htbp]
+	\centering
+	\caption{Estratégias de incorporação do contexto em sistemas de recomendação}
+	\label{qua:estrategias-cars}
+	\small
+	\renewcommand{\arraystretch}{1.15}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.23\textwidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+		\hline
+		\textbf{Estratégia} & \textbf{Utilização do contexto} & \textbf{Cuidado metodológico} \\
+		\hline
+		Pré-filtragem & Seleciona interações compatíveis com a situação antes de produzir recomendações. & Pode reduzir a quantidade de interações disponíveis para o modelo. \\
+		\hline
+		Pós-filtragem & Ajusta ou reordena recomendações geradas inicialmente sem contexto. & Depende da qualidade da lista inicial e da regra de ajuste. \\
+		\hline
+		Modelagem contextual & Considera variáveis situacionais diretamente na estimativa de relevância dos itens. & Pode aumentar a complexidade e a esparsidade dos dados. \\
+		\hline
+	\end{tabularx}
+	\par\smallskip
+	{\footnotesize Fonte: elaboração própria, com base em \citeonline{adomavicius2011} e \citeonline{panniello2014}.}
+\end{quadro}
+
+
+
+As estratégias de incorporação do
+contexto não são necessariamente
+equivalentes, pois apresentam
+diferentes requisitos e limitações.
+
+A pré-filtragem, por exemplo,
+pode reduzir a quantidade de
+interações disponíveis para
+treinamento, enquanto a modelagem
+contextual pode aumentar o número
+de parâmetros ou de combinações
+a serem aprendidas.
+
+Dessa forma, a escolha da estratégia
+depende do volume de dados, da
+distribuição das variáveis contextuais
+e da tarefa de recomendação.
+
+Revisões recentes também destacam
+a diversidade das definições de
+contexto, das técnicas de integração
+e dos procedimentos de avaliação
+utilizados em sistemas de recomendação
+sensíveis ao contexto
+\cite{mateos2025,meng2023}.
+
+Portanto, a incorporação de
+informações contextuais não
+garante, por si só, melhorias
+na qualidade das recomendações
+\cite{odic2013,livne2022}.
+
+A seleção dessas variáveis
+também deve considerar a
+disponibilidade e a qualidade
+dos dados, incluindo valores
+ausentes, desequilíbrios entre
+situações contextuais e
+dificuldades na obtenção de
+informações confiáveis.
+
+A incorporação de muitas variáveis
+pode aumentar a esparsidade dos
+dados e favorecer associações
+pouco representativas.
+
+Nesta pesquisa, a informação
+contextual será delimitada à
+hora registrada da impressão
+no conjunto de dados MIND-small.
+
+Essa informação será utilizada
+como aproximação do momento da
+consulta de recomendação, sem
+pressupor que corresponda a um
+registro independente do instante
+exato da solicitação.
+
+Sua incorporação ocorrerá por
+meio da modelagem contextual,
+na qual a representação temporal
+participará diretamente da
+função de pontuação das
+notícias candidatas.
+
+
+A contribuição do componente
+contextual será examinada por
+meio de comparações entre
+configurações com e sem
+contexto temporal, mantendo
+constante a presença ou
+ausência do componente
+semântico-relacional.
+
+Nesse sentido, serão considerados
+os contrastes entre as
+configurações B e A, bem como
+entre D e C, conforme o
+delineamento fatorial
+\(2 \times 2\) estabelecido
+na metodologia.
+
+
+

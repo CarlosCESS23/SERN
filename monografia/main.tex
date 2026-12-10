@@ -1,0 +1,212 @@
+	% ===============================================================
+	% TCC - Arquivo principal (abnTeX2)
+	% Compilar com XeLaTeX (ou LuaLaTeX), BibTeX e XeLaTeX duas vezes.
+	% ===============================================================
+\documentclass[
+12pt,
+a4paper,
+oneside,
+openany,
+english,
+brazilian
+]{abntex2}
+	
+
+% ======================================
+% FONTES
+% ======================================
+
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+	
+	% --------------------- PACOTES ---------------------
+	\usepackage{indentfirst}
+	\usepackage{microtype}
+	\usepackage{graphicx}
+	\usepackage{amsmath}
+	\usepackage{amssymb}
+	\usepackage{float}
+	\usepackage{longtable}
+	\usepackage{array}
+	\usepackage{ragged2e}
+	\usepackage{subcaption}
+	\usepackage[alf,abnt-cite-style=AuthorYEAR]{abntex2cite}
+	\usepackage{tikz}
+	\usepackage{placeins}
+	
+	
+\usetikzlibrary{arrows.meta,positioning}
+	
+	
+	
+	% Caso os capitulos usem \fonte{...} em tabelas e figuras:
+	\providecommand{\fonte}[1]{%
+		\begin{flushleft}\footnotesize Fonte: #1\end{flushleft}%
+	}
+	
+	% --------------------- MARGENS ---------------------
+	\setlrmarginsandblock{3cm}{2cm}{*}
+	\setulmarginsandblock{3cm}{2cm}{*}
+	\checkandfixthelayout
+	
+	% --------------------- PARAGRAFOS ---------------------
+	\setlength{\parindent}{1.25cm}
+	\setlength{\parskip}{0pt}
+	\OnehalfSpacing
+	
+	
+	% --------------------- DADOS DO TCC ---------------------
+	% TITULO PROVISORIO: substituir pela versao aprovada pelo orientador.
+	\titulo{Contribuição do Contexto e do Conhecimento Semântico-Relacional na Recomendação de Itens: uma Avaliação Experimental 2 × 2}
+	
+	\autor{Carlos Eduardo de Souza da Silva}
+	\orientador{Emmerson Santa Rita da Silva}
+	
+	\instituicao{%
+		Instituto Federal de Educação, Ciência e Tecnologia do Amazonas --
+		Campus Manaus Centro
+	}
+	
+	\tipotrabalho{Trabalho de Conclusão de Curso I}
+	\local{Manaus -- AM}
+	\data{2026}
+	
+	% Verificar a redacao exata exigida pelo curso/orientador.
+	\preambulo{%
+		Trabalho de Conclusão de Curso I apresentado ao Curso Superior de
+		Tecnologia em Análise e Desenvolvimento de Sistemas do Instituto
+		Federal de Educação, Ciência e Tecnologia do Amazonas (IFAM),
+		Campus Manaus Centro, como requisito parcial para a conclusão do curso.
+	}
+	
+	% ===============================================================
+	% DOCUMENTO
+	% ===============================================================
+	
+	
+	% ==========================================
+	% CONFIGURAÇÃO DOS QUADROS
+	% Inserir antes de \begin{document}
+		% ==========================================
+		
+		\usepackage{array}
+		\usepackage{tabularx}
+		
+		
+		% ==========================================
+		% CONFIGURAÇÃO DOS QUADROS
+		% Compatível com o pacote float
+		% ==========================================
+		
+		\usepackage{tabularx}
+		
+		% Estilo com legenda acima do quadro
+		\floatstyle{plaintop}
+		
+		% Cria o ambiente quadro
+		\newfloat{quadro}{htbp}{loq}
+		
+		% Nome exibido na legenda
+		\floatname{quadro}{Quadro}
+		
+		
+	\begin{document}
+		
+		
+		% --------------------- PRE-TEXTUAIS ---------------------
+		\pretextual
+		
+		% CAPA
+		\begin{capa}
+			\begin{center}
+				\textbf{INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO AMAZONAS}
+				
+				\vspace{0.3cm}
+				\textbf{CAMPUS MANAUS CENTRO}
+				
+				\vspace{0.3cm}
+				\textbf{CURSO SUPERIOR DE TECNOLOGIA EM ANÁLISE E DESENVOLVIMENTO DE SISTEMAS}
+				
+				\vspace{3cm}
+				\textbf{\imprimirautor}
+				
+				\vfill
+				{\bfseries\large \imprimirtitulo\par}
+				
+				\vfill
+				\imprimirlocal
+				
+				\imprimirdata
+			\end{center}
+		\end{capa}
+		
+		% FOLHA DE ROSTO (chamada informalmente de "contracapa")
+		\imprimirfolhaderosto
+		
+		% RESUMO: escrever a versao final depois de concluir pesquisa e resultados.
+		\begin{resumo}
+			A crescente disponibilidade de conteúdos digitais torna relevante investigar a contribuição de diferentes fontes de informação para a qualidade dos sistemas de recomendação. Este trabalho tem como objetivo avaliar a contribuição individual e combinada do contexto temporal e do conhecimento semântico-relacional para a qualidade da reordenação de notícias, por meio de um delineamento experimental fatorial \(2 \times 2\). Após a inspeção preliminar de conjuntos de dados candidatos, o MIND-small foi selecionado como base experimental, considerando a disponibilidade de históricos de interação, horários das impressões, listas de notícias candidatas, rótulos de clique e anotações de entidades nos títulos e resumos. A metodologia propõe quatro configurações de recomendação: uma baseada no histórico de interações, uma enriquecida com contexto temporal, uma enriquecida com informações semântico-relacionais e uma quarta que combina ambas as dimensões. O contexto será representado pela hora registrada da impressão, enquanto o componente semântico-relacional utilizará vínculos tipados de menção entre notícias e entidades. A avaliação será realizada mediante a reordenação retrospectiva das notícias expostas, com particionamento temporal dos dados em treinamento, validação e teste. A NDCG@10 será utilizada como métrica principal, complementada pela Recall@10. As diferenças entre as configurações serão examinadas por contrastes fatoriais e procedimentos de estimação da incerteza estatística. Nesta etapa do Trabalho de Conclusão de Curso I, foram definidos o escopo, a base de dados e o protocolo metodológico. A implementação e a avaliação empírica serão realizadas no TCC II. Espera-se produzir evidências comparativas sobre a utilidade dessas fontes de informação, sem pressupor que sua incorporação resulte necessariamente em melhorias de desempenho.
+		
+			
+			\vspace{\onelineskip}
+			
+			\begingroup
+			\raggedright
+			\noindent\textbf{Palavras-chave:}
+			sistemas de recomendação;
+			contexto temporal;
+			conhecimento semântico-relacional;
+			recomendação de notícias;
+			avaliação experimental.
+			\par
+			\endgroup
+		\end{resumo}
+		
+		% ABSTRACT: habilitar quando o texto em ingles estiver pronto.
+		% \begin{resumo}[Abstract]
+			%     \begin{otherlanguage*}{english}
+				%         [Insert the English abstract.]
+				%
+				%         \vspace{\onelineskip}
+				%         \noindent\textbf{Keywords}: recommender systems; context;
+				%         semantic knowledge; connected TV.
+				%     \end{otherlanguage*}
+			% \end{resumo}
+		
+		% Descomentar estas listas se exigidas pelas orientacoes do curso.
+		% \listoffigures*
+		% \listoftables*
+		
+		% SUMARIO
+		\pdfbookmark[0]{\contentsname}{toc}
+		\tableofcontents*
+		\cleardoublepage
+		
+		% --------------------- TEXTUAIS ---------------------
+		\textual
+		
+		
+		\chapter{Introdução}
+		\input{introducao/introducao.tex}
+		\input{introducao/problema-pesquisa.tex}
+		\input{introducao/justificativa.tex}
+		\input{introducao/objetivo.tex}
+		\chapter{Fundamentação Teórica}	
+		\input{fundamentacao-teorica/sistema-recomendacao.tex}
+		\input{fundamentacao-teorica/cars.tex}
+		\input{fundamentacao-teorica/recomendacao-semantica.tex}
+		\input{fundamentacao-teorica/aplicacoes-desafios.tex}
+		% Proximo capitulo, quando a metodologia estiver definida:
+		\chapter{Trabalhos Relacionados}
+		\input{trabalho/trabalho-relacionado.tex}
+		\chapter{Metodologia}
+		\input{metodologia/metodologia.tex}
+		\chapter{Resultado Esperado}
+		\input{resultado/resultado-esperado.tex}
+		\input{resultado/conclusao-esperado.tex}
+		
+		% --------------------- POS-TEXTUAIS ---------------------
+		\postextual
+		\bibliography{referencias.bib}
+		
+	\end{document}

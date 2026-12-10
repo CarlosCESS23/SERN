@@ -1,0 +1,67 @@
+
+# =====================================
+# TCC SERN — Git Ignore
+# =====================================
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Credenciais e configurações privadas
+.env
+.env.*
+!.env.example
+*.pem
+
+# Dataset MIND-small e dados processados
+datasets/
+data/raw/
+data/processed/
+MINDsmall_*.zip
+MINDsmall_train.zip
+MINDsmall_dev.zip
+
+# TensorFlow / Keras — artefatos gerados
+checkpoints/
+runs/
+models/trained/
+*.ckpt
+*.ckpt.index
+*.ckpt.data-*
+*.tfevents.*
+
+# LaTeX — arquivos auxiliares
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.xdv
+*.bcf
+*.run.xml
+
+# Logs gerados
+*.log
+
+# Relatórios internos temporários dos agentes
+.ai-review/
+
+# Arquivos temporários de edição
+*.swp
+*.swo
+*~
