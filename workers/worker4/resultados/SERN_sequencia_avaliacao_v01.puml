@@ -1,0 +1,138 @@
+' Sequência de avaliação e comparação UC04–UC06. AV1 é encadeada por TR3.
+@startuml SERN_sequencia_avaliacao_v01
+!includesub SERN_sequencia_treinamento_v01.puml!estilo
+title AV1 — Pontuação e ranking
+
+control "Gestão de\nexperimentos" as G
+participant "Persistência\nlocal" as R
+participant "Pontuação\ne ranking" as K
+participant "Preparação\nMIND-small" as D
+participant "Núcleo neural\nTensorFlow/Keras" as N
+
+G -> G : Encadear via TR3
+G -> R : Ler artefato
+R --> G : Modelo e config.
+break Modelo ou escolhas inelegíveis
+    G -> R : Gravar bloqueio
+end
+G -> K : Rankear com modelo congelado
+K -> D : dev 15/11\nsem rótulos
+D --> K : Projeção ou erro
+opt Teste íntegro
+    loop Por impressão, enquanto válido
+        K -> N : Pontuar a lista exposta
+        N --> K : Escores ou erro
+        opt Escores válidos
+            K -> K : Ordenar por escore\ne desempatar por ID
+        end
+    end
+end
+K --> G : Rankings integrais ou falha
+alt Teste inválido ou falha
+    G -> R : Gravar falha
+else Rankings concluídos
+    ref over G, R : AV2 — Medir após a ordenação
+end
+@enduml
+
+@startuml SERN_sequencia_avaliacao_metricas_v01
+!includesub SERN_sequencia_treinamento_v01.puml!estilo
+title AV2 — Métricas do teste
+
+control "Gestão de\nexperimentos" as G
+participant "Cálculo de\nmétricas" as M
+participant "Preparação\nMIND-small" as D
+participant "Persistência\nlocal" as R
+
+G -> M : Medir rankings de AV1
+M -> D : Ler rótulos do teste
+D --> M : Cliques ou erro
+opt Rótulos disponíveis
+    M -> M : Formar Q\ne anotar exclusões
+    loop Por impressão avaliável
+        M -> M : NDCG@10 e Recall@10
+    end
+    M -> M : Média em Q\nse Q não vazio
+end
+M --> G : Métricas, Q vazio ou falha
+break Falha de cálculo ou leitura
+    G -> R : Registrar diagnóstico
+end
+alt Q vazio
+    G -> R : Gravar rankings e métricas indisponíveis
+else Métricas válidas
+    G -> R : Gravar rankings, métricas e denominador
+end
+R --> G : Gravação ou erro
+alt Falha ao gravar
+    G -> G : Indicar falha\ne preservar saídas
+else Q não vazio e gravação válida
+    ref over G, R : AV3 — Verificar comparabilidade
+end
+@enduml
+
+@startuml SERN_sequencia_avaliacao_comparacao_v01
+!includesub SERN_sequencia_treinamento_v01.puml!estilo
+title AV3 — Comparação fatorial
+
+control "Gestão de\nexperimentos" as G
+participant "Persistência\nlocal" as R
+participant "Comparação\nfatorial" as C
+participant "Preparação\nMIND-small" as D
+
+G -> R : Ler A–D por semente
+R --> G : Avaliações ou erro
+break Lote incompleto ou consulta falhou
+    G -> R : Gravar impedimento
+end
+G -> C : Comparar A–D
+C -> D : Grupos por usuário
+D --> C : Grupos ou erro
+C -> C : Validar metadados\ne pareamento
+opt Entradas pareáveis
+    C -> C : Efeitos simples, médios\ne interação
+    loop 1.000 sorteios iniciais
+        C -> C : Reamostrar usuários com\nreposição e preservar A–D
+        C -> C : Recalcular médias por\nimpressão com multiplicidade
+    end
+    C -> C : ICs percentílicos de 95%
+end
+C --> G : Análise ou diagnóstico
+alt Incompatibilidade ou falha
+    G -> R : Preservar avaliações\ne registrar causa
+else Análise válida
+    G -> R : Gravar análise e sementes
+    R --> G : Gravação ou erro
+end
+@enduml
+
+@startuml SERN_sequencia_avaliacao_consulta_v01
+!includesub SERN_sequencia_treinamento_v01.puml!estilo
+title AV4 — Consulta e exportação
+
+actor Pesquisador as P
+boundary "Painel do\nPesquisador" as UI
+control "Gestão de\nexperimentos" as G
+participant "Exportação" as E
+participant "Persistência\nlocal" as R
+
+P -> UI : Consultar\nT01/T03/T04
+UI -> G : Ler por ID\nou impressão
+G -> R : Ler estado e resultados
+R --> G : Saídas válidas ou erro
+G --> UI : Dados ou erro
+UI --> P : Exibir resultado
+opt Exportação solicitada
+    P -> UI : Exportar T04\npara destino local
+    UI -> G : Pedir pacote
+    G -> E : Exportar por ID
+    E -> R : Ler evidências
+    R --> E : Registros\nou erro
+    opt Conteúdo permitido
+        E -> E : Aplicar RNF08\ne gravar pacote
+    end
+    E --> G : Pacote ou falha
+    G --> UI : Pacote ou falha
+    UI --> P : Pacote ou erro
+end
+@enduml
