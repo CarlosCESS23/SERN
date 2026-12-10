@@ -1,0 +1,163 @@
+' Sequência de treino UC03, decomposta em TR1–TR4 por uso de interação.
+@startuml SERN_sequencia_treinamento_v01
+!startsub estilo
+hide footbox
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #142337
+skinparam SequenceArrowColor #365671
+skinparam ParticipantBorderColor #365671
+skinparam ParticipantBackgroundColor #EAF2F7
+skinparam ActorBorderColor #365671
+skinparam SequenceGroupBorderColor #58758F
+skinparam SequenceGroupHeaderBackgroundColor #EAF2F7
+skinparam ParticipantPadding 0
+<style>
+sequenceDiagram {
+    lifeLine {
+        LineColor #A2ADBB
+    }
+}
+</style>
+!endsub
+title TR1 — Disparo do treinamento
+
+actor Pesquisador as P
+boundary "Painel do\nPesquisador" as UI
+control "Gestão de\nexperimentos" as G
+participant "Preparação\nMIND-small" as D
+participant "Persistência\nlocal" as R
+
+P -> UI : Iniciar em T03
+UI -> G : Iniciar pelo ID
+G -> R : Ler configuração
+R --> G : Registro de UC02
+G -> G : Validar A–D, modo,\nsementes e regras
+opt Configuração válida
+    G -> D : Ler manifesto
+    D --> G : Partições ou erro
+end
+break Entradas inválidas
+    G --> UI : Diagnóstico
+    UI --> P : Disparo bloqueado
+end
+G -> R : Gravar lote e IDs
+R --> G : Confirmação ou erro
+alt Falha de gravação
+    G --> UI : Erro de gravação
+    UI --> P : Disparo bloqueado
+else Lote gravado
+    G --> UI : Lote aceito
+    UI --> P : ID e Aguardando
+    G ->> G : Despachar lote local
+    loop Por semente e condição
+        ref over G, R : TR2 — Ajuste e validação
+    end
+end
+note over P, UI : Consultas em TR4
+@enduml
+
+@startuml SERN_sequencia_treinamento_ajuste_v01
+!includesub SERN_sequencia_treinamento_v01.puml!estilo
+title TR2 — Ajuste e validação
+
+control "Gestão de\nexperimentos" as G
+participant "Treino, validação\ne reajuste" as T
+participant "Preparação\nMIND-small" as D
+participant "Núcleo neural\nTensorFlow/Keras" as N
+participant "Persistência\nlocal" as R
+
+G -> T : Ajustar condição\ne semente
+T -> D : Pedir pares e\nvalidação
+D --> T : train 09–13/11\nlistas de 14/11
+T -> N : Inicializar pesos da condição
+N --> T : Modelo ou falha
+break Falha de ambiente ou GPU
+    T --> G : Diagnóstico
+    G -> R : Registrar falha da tentativa
+end
+loop Busca e épocas válidas
+    T -> N : Usar pares fixos
+    N --> T : Estado do ajuste
+    opt Ajuste válido
+        T -> T : Validar em 14/11
+        T -> G : Progresso
+        G -> R : Gravar eventos e checkpoints
+        R --> G : Gravação ou erro
+        G --> T : Seguir ou parar
+    end
+end
+T --> G : Validação ou erro
+alt Processamento falhou
+    G -> R : Registrar diagnóstico se gravável
+else Piloto válido
+    G -> R : Persistir evidências do piloto
+else Execução final válida
+    ref over G, R : TR3 — Seleção e reajuste
+end
+@enduml
+
+@startuml SERN_sequencia_treinamento_reajuste_v01
+!includesub SERN_sequencia_treinamento_v01.puml!estilo
+title TR3 — Seleção e reajuste final
+
+control "Gestão de\nexperimentos" as G
+participant "Treino, validação\ne reajuste" as T
+participant "Preparação\nMIND-small" as D
+participant "Núcleo neural\nTensorFlow/Keras" as N
+participant "Persistência\nlocal" as R
+
+G -> T : Escolher pela\nNDCG@10
+T --> G : Escolhas\nda validação
+G -> R : Congelar e gravar escolhas
+R --> G : Gravado ou erro
+break Escolhas indisponíveis
+    G -> G : Bloquear reajuste
+end
+G -> T : Reajustar
+T -> D : Refazer pares\ntrain 09–14/11
+D --> T : Mesmo protocolo,\netapa e semente
+T -> N : Reiniciar pesos
+loop Épocas enquanto válido
+    T -> N : Reajustar com pares fixos
+    N --> T : Estado do reajuste
+end
+T --> G : Modelo ou erro
+alt Falha ou interrupção
+    G -> R : Registrar estado, se gravável
+else Reajuste válido
+    G -> R : Gravar modelo congelado e escolhas
+    R --> G : Gravado ou erro
+    alt Artefato válido registrado
+        ref over G, R : AV1 — Avaliação automática
+    else Falha de escrita
+        G -> G : Indicar falha\ne proteger saídas
+    end
+end
+@enduml
+
+@startuml SERN_sequencia_treinamento_acompanhamento_v01
+!includesub SERN_sequencia_treinamento_v01.puml!estilo
+title TR4 — Acompanhamento e nova tentativa
+
+actor Pesquisador as P
+boundary "Painel do\nPesquisador" as UI
+control "Gestão de\nexperimentos" as G
+participant "Persistência\nlocal" as R
+
+loop A cada consulta
+    P -> UI : Ler T03 ou T01
+    UI -> G : Consultar lote
+    G -> R : Ler estados e eventos
+    R --> G : Etapa e diagnóstico
+    G --> UI : Estado por tentativa
+    UI --> P : Estado e progresso
+end
+opt Nova tentativa após correção
+    P -> UI : Tentar novamente
+    UI -> G : Solicitar nova tentativa
+    ref over G, R : TR1 — Revalidar disparo\nNovo ID vinculado ao anterior
+end
+@enduml
