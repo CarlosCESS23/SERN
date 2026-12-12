@@ -27,6 +27,12 @@
 
 A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaTeX](../monografia/metodologia/metodologia.tex), com os trechos de [preparação e partições](../monografia/metodologia/metodologia.tex#L387), [configurações experimentais](../monografia/metodologia/metodologia.tex#L991), [avaliação e análise estatística](../monografia/metodologia/metodologia.tex#L1538) e [planejamento do TCC II](../monografia/metodologia/metodologia.tex#L2157).
 
+## Riscos, rastreabilidade e lacunas
+
+- [Matriz de riscos](../workers/worker6/resultados/SERN_matriz_riscos_v01.md). Critérios de prioridade, sinais de ativação e respostas propostas para o TCC II.
+- [Matriz consolidada de rastreabilidade](../workers/worker6/resultados/SERN_matriz_rastreabilidade_final_v01.md). Vínculos entre requisitos, casos de uso, UML, telas e evidências.
+- [Relatório de lacunas](../workers/worker6/resultados/SERN_relatorio_lacunas_v01.md). Limites de cobertura, divergências e dependências da integração editorial.
+
 ## Processos
 
 - [Inventário documental](processos/inventario_documental.md). Registra a origem, finalidade, situação e destino dos Markdown na reorganização.
@@ -35,4 +41,4 @@ A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaT
 
 ## Relatórios dos Workers
 
-[Requisitos (01)](../workers/worker1/resultados/relatorio-worker-01.md) · [Casos de uso (02)](../workers/worker2/resultados/relatorio-worker-02.md) · [Modelagem estrutural (03)](../workers/worker3/resultados/relatorio-worker-03.md) · [Sequências (04)](../workers/worker4/resultados/relatorio-worker-04.md) · [Auditoria de interface (05)](../workers/worker5/resultados/relatorio-validacao-ui.md) · [Reajustes dos mockups (05)](../workers/worker5/resultados/SERN_relatorio_reajustes_mockups_v01.md)
+[Requisitos (01)](../workers/worker1/resultados/relatorio-worker-01.md) · [Casos de uso (02)](../workers/worker2/resultados/relatorio-worker-02.md) · [Modelagem estrutural (03)](../workers/worker3/resultados/relatorio-worker-03.md) · [Sequências (04)](../workers/worker4/resultados/relatorio-worker-04.md) · [Auditoria de interface (05)](../workers/worker5/resultados/relatorio-validacao-ui.md) · [Reajustes dos mockups (05)](../workers/worker5/resultados/SERN_relatorio_reajustes_mockups_v01.md) · [Riscos e rastreabilidade (06)](../workers/worker6/resultados/relatorio-worker-06.md)
