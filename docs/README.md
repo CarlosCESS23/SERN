@@ -35,6 +35,8 @@ A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaT
 
 ## Processos
 
+- [Compilação da monografia](processos/compilacao_monografia.md). Dependências, comando com XeLaTeX e contorno local para a colisão de chaves do abnTeX2.
+- [Relatório de saneamento da Issue #16](processos/relatorio-saneamento-ressalvas-sern.md). Registra as revisões da rastreabilidade, os testes de compilação e a conferência do protótipo.
 - [Inventário documental](processos/inventario_documental.md). Registra a origem, finalidade, situação e destino dos Markdown na reorganização.
 - [Relatório da reorganização](processos/relatorio_reorganizacao_v01.md). Documenta as mudanças nos links, as verificações e as referências históricas.
 - [Orientações do projeto](../.agents/AGENTS.md), [guia GitFlow](../.agents/Skill/GUIA_GITFLOW_AGENTES.md) e [procedimento de revisão independente](../.agents/Skill/PROMPT_AGENTE_VERIFICADOR_ISSUE.md).
