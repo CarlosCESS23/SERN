@@ -1123,7 +1123,20 @@ módulos adicionais serão
 registradas e consideradas
 na interpretação dos resultados.
 
+A configuração A é a referência interna do experimento. A agregação do
+histórico e o produto interno dão às quatro condições uma estrutura comum
+para pontuar e reordenar as notícias expostas em cada impressão. A perda
+logística pareada segue o princípio de ordenar itens a partir de sinais
+implícitos de preferência \cite{rendle2009bpr}. Manter a função de pontuação,
+a perda e o protocolo de dados permite estimar as contribuições do contexto
+temporal e das relações notícia--entidade com menos fontes de variação
+arquitetural. A estrutura tem custo esperado compatível com a execução
+local, a ser verificado no piloto (Seção~\ref{subsec:met-recursos}).
 
+Propõe-se manter o experimento restrito às quatro condições, que respondem
+à pergunta sobre a contribuição dos dois fatores. Um comparador de
+popularidade responderia a uma comparação adicional. Sua inclusão depende
+de confirmação do orientador (D07) e, se aprovada, ficará fora do fatorial.
 
 \subsection{Delineamento fatorial das quatro configurações}
 \label{subsec:met-fatorial}
@@ -1454,22 +1467,8 @@ de otimização, seleção de
 hiperparâmetros e controle
 da aleatoriedade.
 
-A busca de hiperparâmetros utilizará
-um orçamento computacional comparável,
-com registro das configurações
-avaliadas e dos recursos empregados.
-
-A NDCG@10 será adotada como
-critério principal para a seleção
-dos hiperparâmetros e do número
-de épocas durante a validação interna.
-
-Para cada configuração experimental,
-o número de épocas do reajuste final
-será definido com base no melhor
-desempenho observado na validação,
-considerando os critérios de parada
-estabelecidos no experimento piloto.
+A busca e a escolha do número de épocas seguem a Seção~\ref{subsec:met-execucao}.
+A NDCG@10 da validação interna e o orçamento de busca serão comuns a A--D.
 
 A validação utilizará as listas
 completas de notícias candidatas,
@@ -1487,7 +1486,10 @@ reiniciado, utilizando os parâmetros
 operacionais previamente selecionados
 e incluindo os rótulos de clique
 do dia 14 de novembro nos exemplos
-de aprendizagem.
+de aprendizagem. Cada condição e semente
+usará o número de épocas selecionado
+na validação interna, sem nova validação
+ou parada antecipada no reajuste.
 
 A geração dos pares de treinamento
 incluirá os registros desse período,
@@ -1762,11 +1764,16 @@ Para investigar a possível interação entre contexto e conhecimento semântico
 	= D-C-B+A.
 \end{equation}
 
-Nessas expressões, as letras \(A\), \(B\), \(C\) e \(D\) representam os valores agregados de uma mesma métrica obtidos nas respectivas configurações. 
-
-Um valor positivo de \(I\) indicará que a contribuição do contexto foi maior na presença da semântica, na escala da métrica considerada.
-
-Um valor negativo indicará o comportamento inverso, enquanto valores próximos de zero sugerirão uma interação de pequena magnitude nessa escala.
+Nessas expressões, \(A\), \(B\), \(C\) e \(D\) são as médias
+populacionais por impressão avaliável de uma mesma métrica nas respectivas
+condições. As médias observadas no conjunto comum \(Q\)
+(Equação~\eqref{eq:met-media-metrica}) fornecem as estimativas dos contrastes.
+Para a hipótese nula específica da interação (Seção~\ref{subsec:hipoteses-pesquisa}),
+\(I=0\) corresponde a efeitos incrementais iguais na escala da métrica.
+Se \(I>0\), o incremento do contexto é maior na presença da semântica.
+Se \(I<0\), é menor. O sinal descreve a diferença entre incrementos.
+A posição de D em relação às demais condições depende dos seus
+desempenhos agregados.
 
 Para estimar a incerteza dos resultados, será utilizado o procedimento de reamostragem \textit{bootstrap} pareada por agrupamentos de usuários.
 
@@ -1795,8 +1802,8 @@ estabelecida anteriormente.
 
 
 Inicialmente, serão realizadas
-1.000 reamostragens, com semente
-de aleatoriedade registrada,
+1.000 reamostragens, com a semente
+registrada no Quadro~\ref{qua:met-hiperparametros},
 para estimar intervalos de
 confiança de 95\% por meio
 dos percentis da distribuição
@@ -1830,13 +1837,12 @@ estatística de diferença
 não será interpretada
 como comprovação de equivalência.
 
-Quando forem realizados
-testes de hipóteses para
-múltiplos contrastes,
-será adotado um procedimento
-de correção para comparações
-múltiplas, como o método
-de Holm.
+Os intervalos percentílicos quantificam a incerteza das estimativas.
+Se o intervalo da interação incluir zero, os dados serão considerados
+compatíveis com interação nula nas condições da análise. Testes formais
+são uma decisão separada (D07). Se forem adotados para múltiplos
+contrastes, mantém-se a previsão de correção para comparações múltiplas,
+como o método de Holm.
 
 Resultados favoráveis, desfavoráveis ou inconclusivos serão apresentados e discutidos, sem pressupor superioridade da configuração integrada.
 
@@ -1897,64 +1903,58 @@ Python, com TensorFlow e Keras para definir, treinar e avaliar os modelos
 neurais. As bibliotecas empregadas e suas versões serão documentadas.
 
 
-O experimento piloto será utilizado
-para verificar a viabilidade
-computacional do treinamento e
-identificar configurações operacionais
-compatíveis com os recursos disponíveis.
+O Quadro~\ref{qua:met-hiperparametros} apresenta os candidatos iniciais
+para A--D. O piloto do TCC II verificará a viabilidade desses valores
+antes de fixar o protocolo de execução (Seção~\ref{subsec:met-recursos}).
+Para cada dimensão serão avaliadas três combinações: os valores iniciais,
+a redução da taxa ou o aumento de \(\lambda\), uma mudança por vez.
 
-Nessa etapa, serão examinados
-aspectos como o otimizador,
-a dimensão das representações
-vetoriais, o tamanho dos lotes,
-a taxa de aprendizado,
-o coeficiente de regularização
-e o número máximo de épocas.
+\begin{quadro}[!htbp]
+	\caption{Controles e hiperparâmetros preliminares do experimento}
+	\label{qua:met-hiperparametros}
+	\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{6cm}|>{\raggedright\arraybackslash}X|}
+		\hline
+		\textbf{Parâmetro} & \textbf{Valor inicial ou candidatos} & \textbf{Justificativa} \\ \hline
+		Dimensão dos vetores & 32 (inicial) ou 64, comum a A--D & Verificar capacidade representacional e custo. \\ \hline
+		Otimizador & Adam, fixo & Ajustar os parâmetros com passos adaptativos na perda pareada. \\ \hline
+		Taxa de aprendizado & \(10^{-3}\) (inicial) ou \(3 \times 10^{-4}\) & Verificar se um passo menor favorece a estabilidade. \\ \hline
+		Regularização \(\lambda\) & \(10^{-5}\) (inicial) ou \(10^{-4}\) & Avaliar a sensibilidade à penalização dos pesos. \\ \hline
+		Tamanho do lote & 128 pares. Alternativa no piloto: 64 para A--D. & Ajustar o pico de memória ao ambiente local. \\ \hline
+		Épocas máximas & 12 por ajuste inicial & Limitar o custo de cada treinamento. \\ \hline
+		Parada antecipada & Maximizar NDCG@10. Paciência de 3 épocas e ganho mínimo de \(10^{-4}\). & Limitar ajustes sem progresso na validação. \\ \hline
+		Sementes & Inicialização: 11, 23, 47. Pares: 1011, 1023, 1047. Embaralhamento: 2011, 2023, 2047. \textit{Bootstrap}: 3079. & Parear A--D e reproduzir os sorteios. \\ \hline
+		Orçamento de busca & 6 candidatos com a primeira semente e 2 execuções com o candidato escolhido, por condição & Restringir a busca a 32 ajustes iniciais no total. \\ \hline
+	\end{tabularx}
+	\fonte{Elaboração própria.}
+\end{quadro}
+\FloatBarrier
 
-O espaço de busca e o orçamento
-de ajuste dos hiperparâmetros
-serão documentados previamente.
+Com a primeira semente, será selecionada a dimensão cujo melhor
+resultado por condição obtiver a maior média de NDCG@10 entre A--D.
+Empates favorecem a menor dimensão e, na seleção do candidato por
+condição, a primeira combinação na ordem apresentada. Com os valores
+assim fixados, as outras duas sementes serão usadas para definir as
+épocas de reajuste e examinar a estabilidade.
 
-A seleção dos valores efetivamente
-utilizados será realizada por meio
-da validação interna, adotando
-a NDCG@10 como critério principal,
-sem consultar os resultados
-do conjunto de teste.
+A NDCG@10 média por impressão será calculada ao final de cada época na
+validação interna de 14/11/2019. A primeira época estabelece a referência
+da parada. O contador é reiniciado quando o ganho sobre essa referência
+atinge pelo menos \(10^{-4}\), e a referência passa a ser o novo valor.
+O ajuste termina após três épocas consecutivas sem esse ganho ou ao
+completar 12 épocas. Para a seleção e o reajuste usa-se a maior NDCG@10
+observada, com preferência pela primeira época em caso de empate.
+O reajuste segue a Seção~\ref{subsec:met-treinamento}. O teste final
+permanece isolado durante o piloto, a busca e o reajuste.
 
-Para cada configuração e semente
-de execução, o número de épocas
-utilizado no reajuste final será
-determinado pelo melhor desempenho
-obtido na validação interna,
-conforme os critérios de seleção
-estabelecidos previamente.
-
-Após a seleção, o treinamento será
-reiniciado com os registros de
-9 a 14 de novembro de 2019,
-utilizando os parâmetros operacionais
-definidos, sem consultar os
-resultados do conjunto de teste.
-
-As decisões operacionais e os
-valores efetivamente utilizados
-serão registrados, permitindo
-reproduzir as condições de cada
-execução experimental.
-
-Antes da execução definitiva, será realizado
-um experimento piloto com uma amostra dos
-registros destinados ao treinamento e à
-validação, buscando verificar a integridade
-do fluxo de preparação, treinamento,
-pontuação e avaliação.
-
-O conjunto de teste final permanecerá
-isolado durante o desenvolvimento e
-a seleção de hiperparâmetros, evitando
-que seus resultados orientem decisões
-de modelagem.
+As sementes de inicialização, amostragem dos pares e embaralhamento são
+combinadas pela ordem em que aparecem no quadro, formando três execuções
+pareadas entre A--D. Os pares são gerados por etapa e semente e permanecem
+fixos entre épocas. O manifesto registrará essas sementes, a semente de
+\textit{bootstrap}, os candidatos, o dispositivo, as métricas por época,
+os motivos de parada e os resultados da seleção. A sequência de sorteios
+de usuários será reutilizada nas análises por semente. A reprodução será
+verificada no ambiente registrado. Os resultados numéricos podem variar
+entre dispositivos e versões de software.
 
 Os programas de preparação, treinamento
 e avaliação serão mantidos sob controle
@@ -2375,36 +2375,22 @@ que poderá ser utilizada para acelerar
 o treinamento das configurações
 experimentais.
 
-A viabilidade da utilização da GPU
-será verificada durante o experimento
-piloto, considerando as limitações
-de memória, o tempo de processamento
-e a compatibilidade com as
-bibliotecas de aprendizado de máquina.
+O piloto usará uma amostra inicial fixa de 10\% das impressões de
+cada dia de treino e de validação interna, sorteada com a semente 3149
+após ordenar as impressões pela chave composta. A mesma amostra servirá
+às quatro condições, com seus históricos e listas de candidatos completos.
+Serão verificados o fluxo de preparação, treinamento, pontuação e
+avaliação, o funcionamento com as dimensões candidatas e a estabilidade
+da execução. Por condição e dispositivo, serão registrados a RAM
+disponível, o tempo por etapa, os picos de RAM e de VRAM (quando
+aplicável), o número de parâmetros treináveis e as falhas.
 
-Caso a memória de vídeo disponível
-seja insuficiente para determinadas
-operações, serão consideradas
-estratégias como a redução do
-tamanho dos lotes e a execução
-de operações em CPU, preservando
-o protocolo experimental e
-a comparabilidade entre as
-quatro configurações.
-
-
-
-A viabilidade computacional será
-acompanhada por medições de tempo
-de execução, consumo de memória
-e utilização dos recursos disponíveis.
-
-Os ajustes operacionais necessários
-serão documentados e aplicados
-segundo critérios compatíveis com
-as quatro configurações, preservando
-o protocolo experimental e as
-condições de comparação.
+Se o lote inicial exceder os recursos da GPU, será ensaiado o lote
+reduzido do Quadro~\ref{qua:met-hiperparametros} ou a execução em CPU.
+Antes da busca, o piloto subsidiará a escolha de lote e dispositivo
+comuns, a estimativa de custo do orçamento e a definição dos limites
+operacionais e da tolerância de reprodução (D06). As medições serão
+realizadas no TCC II.
 
 
 Também será necessário espaço
