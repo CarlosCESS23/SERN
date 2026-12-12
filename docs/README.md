@@ -25,7 +25,7 @@
 
 ## Metodologia experimental
 
-A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaTeX](../monografia/metodologia/metodologia.tex), com os trechos de [preparação e partições](../monografia/metodologia/metodologia.tex#L387), [configurações experimentais](../monografia/metodologia/metodologia.tex#L991), [avaliação e análise estatística](../monografia/metodologia/metodologia.tex#L1538) e [planejamento do TCC II](../monografia/metodologia/metodologia.tex#L2157).
+A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaTeX](../monografia/metodologia/metodologia.tex), com os trechos de [preparação e partições](../monografia/metodologia/metodologia.tex#L387), [configurações experimentais](../monografia/metodologia/metodologia.tex#L991), [avaliação e análise estatística](../monografia/metodologia/metodologia.tex#L1540) e [planejamento do TCC II](../monografia/metodologia/metodologia.tex#L2155).
 
 ## Riscos, rastreabilidade e lacunas
 
@@ -38,6 +38,7 @@ A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaT
 - [Compilação da monografia](processos/compilacao_monografia.md). Dependências, comando com XeLaTeX e contorno local para a colisão de chaves do abnTeX2.
 - [Relatório de saneamento da Issue #16](processos/relatorio-saneamento-ressalvas-sern.md). Registra as revisões da rastreabilidade, os testes de compilação e a conferência do protótipo.
 - [Relatório de integração à monografia](processos/relatorio-integracao-monografia-sern.md). Localiza os artefatos no PDF e documenta o atendimento ao Parecer V6.
+- [Relatório de adequações científicas da Issue #20](processos/relatorio-adequacoes-cientificas-sern.md). Registra a hipótese de interação, a justificativa da baseline e os controles preliminares do piloto.
 - [Inventário documental](processos/inventario_documental.md). Registra a origem, finalidade, situação e destino dos Markdown na reorganização.
 - [Relatório da reorganização](processos/relatorio_reorganizacao_v01.md). Documenta as mudanças nos links, as verificações e as referências históricas.
 - [Orientações do projeto](../.agents/AGENTS.md), [guia GitFlow](../.agents/Skill/GUIA_GITFLOW_AGENTES.md) e [procedimento de revisão independente](../.agents/Skill/PROMPT_AGENTE_VERIFICADOR_ISSUE.md).
