@@ -25,7 +25,7 @@
 
 ## Metodologia experimental
 
-A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaTeX](../monografia/metodologia/metodologia.tex), com os trechos de [preparação e partições](../monografia/metodologia/metodologia.tex#L387), [configurações experimentais](../monografia/metodologia/metodologia.tex#L991), [avaliação e análise estatística](../monografia/metodologia/metodologia.tex#L1540) e [planejamento do TCC II](../monografia/metodologia/metodologia.tex#L2155).
+A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaTeX](../monografia/metodologia/metodologia.tex), com os trechos de [preparação e partições](../monografia/metodologia/metodologia.tex#L100), [configurações experimentais](../monografia/metodologia/metodologia.tex#L414), [avaliação e análise estatística](../monografia/metodologia/metodologia.tex#L873) e [planejamento do TCC II](../monografia/metodologia/metodologia.tex#L1259).
 
 ## Riscos, rastreabilidade e lacunas
 
@@ -39,6 +39,7 @@ A fonte do protocolo fica na monografia. Veja o [capítulo de metodologia em LaT
 - [Relatório de saneamento da Issue #16](processos/relatorio-saneamento-ressalvas-sern.md). Registra as revisões da rastreabilidade, os testes de compilação e a conferência do protótipo.
 - [Relatório de integração à monografia](processos/relatorio-integracao-monografia-sern.md). Localiza os artefatos no PDF e documenta o atendimento ao Parecer V6.
 - [Relatório de adequações científicas da Issue #20](processos/relatorio-adequacoes-cientificas-sern.md). Registra a hipótese de interação, a justificativa da baseline e os controles preliminares do piloto.
+- [Relatório de revisão e concisão da Issue #22](processos/relatorio-revisao-concisao-monografia.md) e [tabela de atendimento ao orientador](processos/tabela-atendimento-orientador.md). Localizam as correções e os materiais na edição candidata.
 - [Inventário documental](processos/inventario_documental.md). Registra a origem, finalidade, situação e destino dos Markdown na reorganização.
 - [Relatório da reorganização](processos/relatorio_reorganizacao_v01.md). Documenta as mudanças nos links, as verificações e as referências históricas.
 - [Orientações do projeto](../.agents/AGENTS.md), [guia GitFlow](../.agents/Skill/GUIA_GITFLOW_AGENTES.md) e [procedimento de revisão independente](../.agents/Skill/PROMPT_AGENTE_VERIFICADOR_ISSUE.md).
