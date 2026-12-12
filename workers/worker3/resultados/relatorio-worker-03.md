@@ -10,8 +10,8 @@
 
 | Fonte consultada | Trecho aplicado |
 | --- | --- |
-| [Especificação v0.2 do Worker 01](../../worker1/resultados/SERN_especificacao_software_requisitos_v02.md) | §§ 4–10 e § 13. SHA-256 `489a4d86e01fbb673085d0244e8ffcf24e02a0c46ec0198e57755f03cc8a1bbd`, igual ao registrado nos relatórios dos Workers 01 e 02. |
-| [Especificações UC01–UC06](../../worker2/resultados/SERN_casos_de_uso_especificacoes_v01.md) e [diagrama de casos de uso](../../worker2/resultados/SERN_casos_de_uso_v01.puml) | Atores, escopo, fluxos, diagnósticos, telas e correspondência com RF/RNF. |
+| [Especificação v0.2 do Worker 01](https://github.com/CarlosCESS23/SERN/blob/6ac95a047e3ec2b1a60fca4c77fbf379961f3561/workers/worker1/resultados/SERN_especificacao_software_requisitos_v02.md) | §§ 4–10 e § 13. SHA-256 `489a4d86e01fbb673085d0244e8ffcf24e02a0c46ec0198e57755f03cc8a1bbd`, igual ao registrado nos relatórios dos Workers 01 e 02. |
+| [Especificações UC01–UC06](../../../docs/uml/SERN_casos_de_uso_especificacoes_v01.md) e [diagrama de casos de uso](../../worker2/resultados/SERN_casos_de_uso_v01.puml) | Atores, escopo, fluxos, diagnósticos, telas e correspondência com RF/RNF. |
 | [Parecer V6](../../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx) | § 5.3, classes coerentes com os módulos do projeto, com atributos, operações e relações relevantes. |
 | [TalentHire](../../../referencias/TCC_TalentHire_FASE1_rev1.docx) | §§ 3.3.2 e 3.3.4, referência de apresentação de classes e interfaces providas e requeridas. |
 | [Metodologia](../../../monografia/metodologia/metodologia.tex) e [página da monografia](../../../monografia/main.tex#L48) | Particionamento, fatores, treino, avaliação, comparação, painel local e margens A4. |
@@ -38,7 +38,7 @@
 | [SERN_diagrama_classes_avaliacao_v01.svg](SERN_diagrama_classes_avaliacao_v01.svg) | Métricas e comparação. |
 | [SERN_diagrama_componentes_v01.puml](SERN_diagrama_componentes_v01.puml) | Fonte do diagrama de componentes. |
 | [SERN_diagrama_componentes_v01.svg](SERN_diagrama_componentes_v01.svg) | Componentes e contratos. |
-| [SERN_modelagem_estrutural_v01.md](SERN_modelagem_estrutural_v01.md) | Decisões, restrições, orientação para inserção e matriz de rastreabilidade. |
+| [SERN_modelagem_estrutural_v01.md](../../../docs/arquitetura/SERN_modelagem_estrutural_v01.md) | Decisões, restrições, orientação para inserção e matriz de rastreabilidade. |
 | [relatorio-worker-03.md](relatorio-worker-03.md) | Evidências, verificações e pendências. |
 
 O `PR.md` de apresentação está em `.ai-review/issue-3/PR.md`, caminho local ignorado pelo Git conforme o guia.

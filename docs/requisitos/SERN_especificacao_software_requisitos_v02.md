@@ -6,20 +6,20 @@
 - **Produto proposto** — SERN, Sistema Experimental de Recomendação de Notícias. Worker 01.
 - **Versão** — v0.2, atualização pontual de 10 de dezembro de 2026.
 - **Estado** — documento-base oficial para o Worker 02, conforme autorização do estudante de 10 de dezembro de 2026. Os critérios descrevem verificações a executar no TCC II.
-- **Histórico** — atualização da [v0.1, revisão tecnológica](SERN_especificacao_software_requisitos_v01.md). A v0.2 explicita o escopo do painel na modelagem, os gatilhos do fluxo e a referência de rastreabilidade.
-- **Relatório de execução** — [relatorio-worker-01.md](relatorio-worker-01.md).
+- **Histórico** — atualização da [v0.1, revisão tecnológica](../../workers/worker1/resultados/SERN_especificacao_software_requisitos_v01.md). A v0.2 explicita o escopo do painel na modelagem, os gatilhos do fluxo e a referência de rastreabilidade.
+- **Relatório de execução** — [relatorio-worker-01.md](../../workers/worker1/resultados/relatorio-worker-01.md).
 
 ## 2. Fontes e versões
 
 | Ref. | Fonte efetivamente consultada | Uso nesta especificação |
 | --- | --- | --- |
-| O | [Ordem de Trabalho do Worker 01](/home/carloscess/INSTRUCOES_WORKER_01_SERN.md), leitura integral | Escopo, IDs, entregáveis e critérios desta etapa. |
-| V | [Parecer V6 do orientador](/home/carloscess/Downloads/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx), de 09/12/2026, especialmente §§ 3, 4, 5.1–5.4, 6, 8 e 9 | Exigências de projeto de software e continuidade do TCC I. |
-| M | [TCC I, compilação local main.pdf](/home/carloscess/Documentos/TCC/TCCLat/main.pdf), 66 páginas, 09/12/2026 às 18h43 em Manaus. §§ 1.1.1, 1.3, 4.2–4.8 e caps. 5–6, com conferência no [LaTeX da metodologia](/home/carloscess/Documentos/TCC/TCCLat/metodologia/metodologia.tex) | Referência do protocolo científico e localizadores das alterações propostas. A numeração citada é a impressa. |
-| M0 | [Exportação local com o nome-base citado no parecer](/home/carloscess/Documentos/TCC/TCC_6_Carlos_Souza_2612091820), PDF de 66 páginas, às 18h23 | Contraprova de versão. A cópia local está sem extensão. A comparação textual com M revelou diferenças de composição em fórmulas e na Figura 9, sem divergência identificada nas regras do protocolo ou na exclusão da interface gráfica. |
-| T | TalentHire FASE 1 rev. 1, §§ 3.1–3.4 e Apêndice A, anexo da [conversa de origem](chatgpt-conversation://6b12177b-3ff4-83e8-b7b7-724f522b2b00) | Referência de organização, nível de detalhe e vínculos entre requisitos e artefatos. |
-| D | [Inspeção do MIND-small](analise-mind-small/relatorio-mind-small.md), §§ 1–5, e inspeção estrutural dos ZIPs locais `MINDsmall_train.zip` e `MINDsmall_dev.zip` | Campos, distribuições, contagens e cobertura. O teste do TCC corresponde à distribuição oficial `dev`. |
-| P | [Briefing visual](proposta-visual-tcc/briefing-interface-tcc-i.md) e [proposta de texto e planejamento](proposta-visual-tcc/texto-e-planejamento-tcc-i.docx), de dezembro de 2026 | Antecedentes da interface, do motor por linha de comando e do planejamento, sujeitos à conciliação das propostas nas §§ 12–13. |
+| O | [Ordem de Trabalho do Worker 01](../../workers/worker1/INSTRUCOES_WORKER_01_SERN.md), leitura integral | Escopo, IDs, entregáveis e critérios desta etapa. |
+| V | [Parecer V6 do orientador](../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx), de 09/12/2026, especialmente §§ 3, 4, 5.1–5.4, 6, 8 e 9 | Exigências de projeto de software e continuidade do TCC I. |
+| M | [TCC I, compilação local main.pdf](../../monografia/main.pdf), 66 páginas, 09/12/2026 às 18h43 em Manaus. §§ 1.1.1, 1.3, 4.2–4.8 e caps. 5–6, com conferência no [LaTeX da metodologia](https://github.com/CarlosCESS23/SERN/blob/047683c4c20eefc428d3051fba02f1441d31c8a5/monografia/metodologia/metodologia.tex) | Referência do protocolo científico e localizadores das alterações propostas. A numeração citada é a impressa. |
+| M0 | Exportação local com o nome-base citado no parecer, PDF de 66 páginas, às 18h23 | Contraprova de versão. A cópia local está sem extensão. A comparação textual com M revelou diferenças de composição em fórmulas e na Figura 9, sem divergência identificada nas regras do protocolo ou na exclusão da interface gráfica. |
+| T | TalentHire FASE 1 rev. 1, §§ 3.1–3.4 e Apêndice A, anexo da conversa de origem ([cópia versionada](../../referencias/TCC_TalentHire_FASE1_rev1.docx)) | Referência de organização, nível de detalhe e vínculos entre requisitos e artefatos. |
+| D | Inspeção do MIND-small, §§ 1–5, e inspeção estrutural dos ZIPs locais `MINDsmall_train.zip` e `MINDsmall_dev.zip` | Campos, distribuições, contagens e cobertura. O teste do TCC corresponde à distribuição oficial `dev`. |
+| P | Briefing visual e proposta de texto e planejamento, de dezembro de 2026 | Antecedentes da interface, do motor por linha de comando e do planejamento, sujeitos à conciliação das propostas nas §§ 12–13. |
 | MS | [Distribuição oficial e acesso aos termos do MIND](https://msnews.github.io/#download) e [referência de campos da Microsoft](https://learn.microsoft.com/en-us/azure/open-datasets/dataset-microsoft-news#newstsv) | Origem, finalidade de pesquisa e descrição dos campos. A listagem oficial enumera oito campos de notícias, confirmados nos ZIPs locais. |
 | U | Definição tecnológica informada pelo estudante nesta conversa, em 10/12/2026 | Python com TensorFlow e Keras no núcleo experimental. Streamlit como tecnologia preferencial da interface local. |
 

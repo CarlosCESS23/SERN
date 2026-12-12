@@ -28,7 +28,7 @@ A pendência 14 foi conferida pelo título do quadro, ID de origem e nome do arq
 
 ## Decisões e limites
 
-- EX-001 é o lote em andamento. EX-002 é um exemplo separado e concluído, usado em Resultados e Rankings. IDs de tentativas e manifesto, semente SIM-01, Q e exclusões são ilustrativos. Faixas, sementes definitivas, dimensão e orçamento oficiais seguem a definição prevista no piloto. [Especificação v0.2](../../worker1/resultados/SERN_especificacao_software_requisitos_v02.md)
+- EX-001 é o lote em andamento. EX-002 é um exemplo separado e concluído, usado em Resultados e Rankings. IDs de tentativas e manifesto, semente SIM-01, Q e exclusões são ilustrativos. Faixas, sementes definitivas, dimensão e orçamento oficiais seguem a definição prevista no piloto. [Especificação v0.2](../../../docs/requisitos/SERN_especificacao_software_requisitos_v02.md)
 - Três botões de navegação foram destacados de suas instâncias somente nas cópias para isolar destinos que poderiam ser herdados dos componentes originais. Eles preservam o estilo e o clique, com estados de hover próprios do componente compartilhado ausentes nessas três cópias.
 - A ação de exportação abre a demonstração do destino e dos estados. A persistência, o treino, o cálculo de métricas, a exportação efetiva e os ensaios de aceite do software pertencem ao TCC II.
 - O navegador da sessão estava indisponível. O encadeamento foi conferido na API do Figma. O teste de cliques em modo Apresentar, incluindo digitação na busca e navegação pelas variantes, permanece pendente.

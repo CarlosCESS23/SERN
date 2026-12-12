@@ -10,9 +10,9 @@
 
 | Fonte consultada | Aplicação |
 | --- | --- |
-| [Especificação v0.2 do Worker 01](../../worker1/resultados/SERN_especificacao_software_requisitos_v02.md) | §§ 4–10 e § 13, protocolo, arquitetura, requisitos e critérios. SHA-256 `489a4d86e01fbb673085d0244e8ffcf24e02a0c46ec0198e57755f03cc8a1bbd`, igual ao registrado nos relatórios anteriores. |
-| [Casos de uso do Worker 02](../../worker2/resultados/SERN_casos_de_uso_especificacoes_v01.md) | UC01–UC06, pontos de disparo, retornos, exceções e telas. |
-| [Modelagem do Worker 03](../../worker3/resultados/SERN_modelagem_estrutural_v01.md) | Classes, componentes, interfaces e responsabilidades incorporados à base. |
+| [Especificação v0.2 do Worker 01](https://github.com/CarlosCESS23/SERN/blob/6ac95a047e3ec2b1a60fca4c77fbf379961f3561/workers/worker1/resultados/SERN_especificacao_software_requisitos_v02.md) | §§ 4–10 e § 13, protocolo, arquitetura, requisitos e critérios. SHA-256 `489a4d86e01fbb673085d0244e8ffcf24e02a0c46ec0198e57755f03cc8a1bbd`, igual ao registrado nos relatórios anteriores. |
+| [Casos de uso do Worker 02](../../../docs/uml/SERN_casos_de_uso_especificacoes_v01.md) | UC01–UC06, pontos de disparo, retornos, exceções e telas. |
+| [Modelagem do Worker 03](../../../docs/arquitetura/SERN_modelagem_estrutural_v01.md) | Classes, componentes, interfaces e responsabilidades incorporados à base. |
 | [Metodologia da monografia](../../../monografia/metodologia/metodologia.tex) | Particionamento, ajuste e seleção, protocolo de avaliação e comparações fatoriais. |
 | [Parecer V6](../../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx) | § 5.3, que solicita os dois diagramas com participantes, mensagens, retornos e falhas. |
 | [TalentHire](../../../referencias/TCC_TalentHire_FASE1_rev1.docx) | § 3.3.3, referência de apresentação dos participantes e mensagens UML. |
@@ -40,7 +40,7 @@
 | [SERN_sequencia_avaliacao_metricas_v01.svg](SERN_sequencia_avaliacao_metricas_v01.svg) | AV2, rótulos de teste e métricas. |
 | [SERN_sequencia_avaliacao_comparacao_v01.svg](SERN_sequencia_avaliacao_comparacao_v01.svg) | AV3, pareamento, contrastes e intervalos. |
 | [SERN_sequencia_avaliacao_consulta_v01.svg](SERN_sequencia_avaliacao_consulta_v01.svg) | AV4, consulta e exportação. |
-| [SERN_especificacao_sequencias_v01.md](SERN_especificacao_sequencias_v01.md) | Fluxos, participantes, rastreabilidade e inserção na monografia. |
+| [SERN_especificacao_sequencias_v01.md](../../../docs/uml/SERN_especificacao_sequencias_v01.md) | Fluxos, participantes, rastreabilidade e inserção na monografia. |
 | [relatorio-worker-04.md](relatorio-worker-04.md) | Evidências, critérios e pendências. |
 
 O `PR.md` de apresentação ao verificador está em `.ai-review/issue-5/PR.md`, caminho local ignorado pelo Git conforme o guia.
