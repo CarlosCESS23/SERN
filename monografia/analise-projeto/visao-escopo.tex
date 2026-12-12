@@ -1,0 +1,38 @@
+\section{Visão e escopo do SERN}
+\label{sec:sern-visao}
+
+O Sistema Experimental de Recomendação de Notícias (SERN) é o software local
+projetado para que o pesquisador conduza e documente o experimento descrito no
+Capítulo~\ref{cap:metodologia}. Seu objetivo operacional é preparar os insumos
+do MIND-small, registrar configurações e tentativas, gerar rankings e métricas,
+comparar as condições e permitir a consulta e a exportação de evidências. O
+pesquisador opera o sistema, interpreta os contrastes e delimita as conclusões
+conforme o protocolo científico. A análise e o projeto integram o TCC~I. A
+implementação, o piloto e a avaliação experimental pertencem ao TCC~II.
+
+A unidade de processamento é a impressão registrada, identificada pela origem
+e pelo identificador original. A tarefa consiste em reordenar retrospectivamente
+todos os candidatos expostos naquela impressão com os históricos de interação
+disponíveis. A condição A utiliza o histórico. B acrescenta a hora registrada da
+impressão. C acrescenta os vínculos tipados de menção entre notícias e entidades
+nos títulos e resumos. D reúne os dois fatores adicionais. A matriz fatorial
+está definida no Quadro~\ref{qua:met-fatorial}. A hora é uma aproximação temporal
+do contexto, e a representação relacional se restringe às menções anotadas no
+MIND-small.
+
+O motor usará a origem \texttt{train} de 9 a 13 de novembro de 2019 para o treino
+inicial e o dia 14 para a validação interna. Após congelar as escolhas, reiniciará
+o treino para reajuste com os registros de 9 a 14 de novembro. O teste final
+usará 15 de novembro da origem \texttt{dev}. Os rótulos dessa última partição
+serão liberados exclusivamente para o cálculo das métricas, após a geração do
+ranking. O cálculo seguirá a Seção~\ref{sec:met-avaliacao}, com NDCG@10 como
+métrica principal, Recall@10 como complementar, população avaliável comum $Q$
+e contrastes fatoriais com intervalos de confiança.
+
+O escopo é restrito à operação acadêmica local. Portal comercial, atendimento
+direto a leitores, recomendação em tempo real e exploração integral do Wikidata
+ficam fora da fronteira do SERN. Os registros de treino, validação e teste serão
+utilizados conforme as condições de uso da base, e a exportação se limita aos
+artefatos autorizados. O painel organiza essa operação e apresenta evidências.
+A validade da comparação depende da aplicação do delineamento e da interpretação
+dos resultados dentro dos limites da pesquisa.

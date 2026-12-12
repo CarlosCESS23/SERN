@@ -1,0 +1,166 @@
+\section{Requisitos do sistema}
+\label{sec:sern-requisitos}
+
+Os requisitos descrevem o comportamento previsto e suas restrições.
+A prioridade crítica indica risco à validade experimental, ao uso autorizado
+dos dados ou à conclusão rastreável da execução. A prioridade alta identifica
+uma capacidade obrigatória de operação ou entrega. Os ensaios associados aos
+20 requisitos estão especificados no Apêndice~\ref{ap:sern-rastreabilidade} para
+execução no TCC~II.
+
+\subsection{Requisitos funcionais}
+A Tabela~\ref{tab:sern-rf} especifica a preparação dos insumos, o registro da
+configuração, a execução e a produção de rankings, métricas, comparações e
+evidências. Essa ordem permite associar as saídas ao manifesto e às escolhas
+que originaram cada tentativa.
+
+\begingroup
+\small
+\SingleSpacing
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.09\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.60\textwidth}@{}}
+\caption{Requisitos funcionais do SERN}\label{tab:sern-rf}\\
+\hline
+\textbf{ID} & \textbf{Nome e prioridade} & \textbf{Descrição} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize Tabela~\thetable\space (continuação)} \\[2pt]
+\hline
+\textbf{ID} & \textbf{Nome e prioridade} & \textbf{Descrição} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{3}{@{}l}{\footnotesize Fonte: Elaboração própria (2026).} \\
+\endlastfoot
+\textbf{RF01} &
+Indicar as fontes locais\newline Alta &
+Permitir indicar as pastas locais com os arquivos de \texttt{train} e \texttt{dev}, preservando origem e
+referências dos arquivos. \\[3pt]
+\textbf{RF02} &
+Validar estrutura, integridade e campos\newline Crítica &
+Verificar presença e legibilidade, estrutura TSV, campos obrigatórios, formato de horário, chaves, rótulos
+binários e correspondência entre os IDs de histórico/candidatos e os metadados. Distinguir histórico vazio
+ou conjunto vazio de anotações, que são válidos, de campos corrompidos ou faltantes. \\[3pt]
+\textbf{RF03} &
+Preparar partições temporais e dados da impressão\newline Crítica &
+Aplicar os períodos do protocolo, preservar chave, histórico e candidatos e registrar as contagens e regras
+no manifesto. Segregar dados disponíveis para aprendizagem, validação, reajuste e teste. \\[3pt]
+\textbf{RF04} &
+Configurar A, B, C e D\newline Crítica &
+Apresentar e selecionar as condições com os dois fatores fixados pela matriz do protocolo. Identificar a
+execução de uma condição individual e o lote de comparação A--D. \\[3pt]
+\textbf{RF05} &
+Registrar hiperparâmetros, sementes e orçamento\newline Crítica &
+Registrar sementes, valores iniciais, espaço e orçamento de busca, dimensão comum, otimizador, taxa de
+aprendizado, regularização, lote e critérios de épocas/parada. Registrar valores selecionados, épocas por
+condição e semente, recursos e número de parâmetros treináveis. Fixar os controles comuns antes do teste e
+permitir valores selecionados de modo compatível com o protocolo de validação. \\[3pt]
+\textbf{RF06} &
+Iniciar e acompanhar a execução\newline Crítica &
+Iniciar o processamento com entradas válidas, registrar a transição de estados por etapa, condição e
+semente, mostrar mensagens de andamento e falha e associar checkpoints aos seus estágios. Executar treino
+inicial, validação e reajuste na ordem definida. \\[3pt]
+\textbf{RF07} &
+Persistir e recuperar histórico e artefatos\newline Crítica &
+Registrar experimentos, lotes, execuções e tentativas com IDs únicos e vínculos aos registros conceituais do
+projeto. Permitir a consulta dos estados, configurações e artefatos, inclusive depois de encerrar e reabrir
+a interface. \\[3pt]
+\textbf{RF08} &
+Gerar rankings nas listas completas do teste\newline Crítica &
+Pontuar, com o modelo reajustado e congelado, todos os candidatos registrados do teste e ordenar por escore,
+com desempate determinístico por ID, independente de clique e posição original. Usar metadados e históricos
+admitidos, mantendo candidatos já presentes no histórico, com ID novo ou sem menções válidas. Entregar os
+rankings à etapa de cálculo de métricas. \\[3pt]
+\textbf{RF09} &
+Calcular NDCG@10 e Recall@10\newline Crítica &
+Calcular NDCG@10 principal e Recall@10 complementar por impressão com relevância binária, usando até dez
+posições e o ideal da mesma lista. Formar o conjunto comum Q com impressões com candidatos e pelo menos um
+clique, registrar exclusões e agregar por média aritmética das impressões de Q. \\[3pt]
+\textbf{RF10} &
+Comparar A--D e estimar incerteza\newline Crítica &
+Parear os resultados pela mesma métrica, semente e chave de impressão em A--D no mesmo protocolo, mantendo
+as mesmas listas, rótulos, Q e regras. Produzir contrastes simples B-A, D-C, C-A e D-B. Produzir o efeito
+médio da hora \texttt{((B-A)+(D-C))/2}, o efeito médio da semântica \texttt{((C-A)+(D-B))/2} e a interação
+\texttt{D-C-B+A}. Estimar IC percentílico de 95\% para métricas e contrastes com bootstrap pareado por
+agrupamento de usuário, inicialmente com 1.000 reamostragens com reposição e semente registrada. Preservar a
+multiplicidade de usuários sorteados e recalcular médias por impressão em cada reamostragem. Apresentar
+resultados por semente. \\[3pt]
+\textbf{RF11} &
+Consultar e visualizar resultados e rankings\newline Alta &
+Exibir tabelas e gráficos com a origem do resultado, condição, semente e tamanho de Q. Dar destaque à
+NDCG@10, apresentar a Recall@10 como complementar e mostrar contrastes e intervalos quando a comparação
+estiver concluída. Permitir a inspeção de rankings por impressão no âmbito de T04, com posições lado a lado
+quando A--D estiverem disponíveis. \\[3pt]
+\textbf{RF12} &
+Exportar parâmetros, métricas e relatórios\newline Alta &
+Exportar artefatos reabríveis com configuração, métricas disponíveis e relatório, vinculados ao ID da
+execução ou do lote, ao protocolo, à semente e ao estado da avaliação. Incluir contrastes e intervalos
+quando finalizados e aplicar as restrições de RNF08. \\[3pt]
+\end{longtable}
+\endgroup
+
+\subsection{Requisitos não funcionais}
+A Tabela~\ref{tab:sern-rnf} especifica as propriedades necessárias à
+reprodutibilidade, ao isolamento dos dados, à operação local e à proteção
+das evidências. O piloto deverá caracterizar o custo observado na infraestrutura
+disponível, com registro das versões e dos dispositivos utilizados.
+
+\begingroup
+\small
+\SingleSpacing
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.09\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.60\textwidth}@{}}
+\caption{Requisitos não funcionais do SERN}\label{tab:sern-rnf}\\
+\hline
+\textbf{ID} & \textbf{Nome e prioridade} & \textbf{Descrição} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize Tabela~\thetable\space (continuação)} \\[2pt]
+\hline
+\textbf{ID} & \textbf{Nome e prioridade} & \textbf{Descrição} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{3}{@{}l}{\footnotesize Fonte: Elaboração própria (2026).} \\
+\endlastfoot
+\textbf{RNF01} &
+Reprodutibilidade\newline Crítica &
+Tornar reconstituível cada execução por configuração congelada, partições e insumos identificados, sementes,
+regras de preparação e empates, versão do código e ambiente, dispositivo, parâmetros e artefatos do modelo.
+\\[3pt]
+\textbf{RNF02} &
+Integridade metodológica\newline Crítica &
+Isolar as interfaces de dados de treino, validação, pontuação e cálculo de métricas do teste, limitando o
+ajuste de parâmetros e transformações ao período autorizado. Proteger a escolha dos parâmetros contra
+consulta aos resultados de teste. \\[3pt]
+\textbf{RNF03} &
+Rastreabilidade de ponta a ponta\newline Crítica &
+Associar dados, configuração, versão do protocolo, eventos, escolhas, rankings, métricas, comparações e
+exportações aos identificadores corretos, com histórico de mudanças de estado e tentativas. \\[3pt]
+\textbf{RNF04} &
+Robustez e diagnóstico\newline Crítica &
+Tratar entradas inválidas, falta de memória, interrupção e falhas de escrita com estado durável, mensagens
+acionáveis e preservação de evidências válidas. \\[3pt]
+\textbf{RNF05} &
+Viabilidade computacional\newline Alta &
+Permitir piloto local nas quatro condições, registrar dispositivo, recursos e custo observados e prever
+ajuste de lote ou execução em CPU com critérios comparáveis e documentados. \\[3pt]
+\textbf{RNF06} &
+Usabilidade do fluxo local\newline Alta &
+Organizar a navegação pelas operações de histórico, configuração, acompanhamento e resultados, com rótulos
+de estados, erros e dados ilustrativos. Permitir ao pesquisador identificar a execução em que está e a ação
+disponível. \\[3pt]
+\textbf{RNF07} &
+Manutenibilidade e separação de responsabilidades\newline Alta &
+Manter a lógica experimental nos módulos da arquitetura lógica, com contratos explícitos para chamar o motor
+e consultar seus estados e resultados. \\[3pt]
+\textbf{RNF08} &
+Governança dos dados do MIND-small\newline Crítica &
+Usar os registros localmente para a pesquisa acadêmica conforme os termos de utilização do MIND-small.
+Controlar o conteúdo dos pacotes de resultados e qualquer compartilhamento de artefatos derivados. \\[3pt]
+\end{longtable}
+\endgroup
