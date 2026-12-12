@@ -1,59 +1,29 @@
 \section{Critérios de Seleção dos Trabalhos}
 \label{sec:criterios-trabalhos-relacionados}
 
-O levantamento dos trabalhos relacionados foi orientado pela questão de pesquisa e por duas dimensões principais: o uso de informações contextuais e a incorporação de conhecimento semântico-relacional em sistemas de recomendação. Consideraram-se ainda os procedimentos de avaliação empregados para estimar a contribuição dessas fontes de informação. Em razão da ampliação do escopo da presente pesquisa, a análise não se restringe ao consumo audiovisual, contemplando também recomendações de livros, músicas, estabelecimentos, notícias, vídeos e aplicações especializadas.
+A comparação priorizou estudos revisados por pares de 2021 a 2026 e antecedentes relevantes. O levantamento tem caráter narrativo. Considerou domínio, dados, significado do contexto, representação de relações, referências de comparação, métricas e ablações. As revisões de \citeonline{meng2023} e \citeonline{mateos2025} mostram por que diferenças de tarefa e protocolo limitam comparações entre estudos.
 
-Foram priorizadas publicações revisadas por pares situadas no período de 2021 a 2026, sem excluir contribuições anteriores relevantes para compreender a evolução das abordagens estudadas. O conjunto de referências foi constituído a partir de trabalhos previamente identificados no projeto e complementado pela consulta a artigos científicos e páginas de publicação. Não se trata de uma revisão sistemática exaustiva, com protocolo formal de busca e seleção; consequentemente, o capítulo não pretende enumerar todas as propostas existentes nem demonstrar a inexistência de abordagens equivalentes.
-
-A comparação considera o domínio de aplicação, as características dos conjuntos de dados, o significado atribuído às variáveis contextuais, a forma de representação das relações semânticas, os modelos de referência, as métricas e a presença de experimentos de ablação. Essa organização permite distinguir estudos que apenas utilizam fontes adicionais daqueles que procuram medir a contribuição de seus componentes.
-
-As revisões de \citeonline{meng2023} e \citeonline{mateos2025} oferecem um panorama da diversidade de técnicas e critérios de avaliação empregados em recomendação sensível ao contexto. Em particular, \citeonline{mateos2025} analisam 90 estudos publicados entre 2014 e 2024, considerando, entre outros aspectos, domínios de aplicação, formas de caracterizar e incorporar o contexto e procedimentos de avaliação. Para a presente pesquisa, esses trabalhos reforçam a importância de explicitar o significado das informações contextuais e de evitar comparações entre resultados produzidos por tarefas ou protocolos distintos.
-
-\section{Estudos sobre Recomendação Contextual em Diferentes Domínios}
+\section{Estudos sobre Recomendação Contextual}
 \label{sec:trabalhos-contexto}
 
-\citeonline{odic2013} investigam a relevância das informações contextuais para a predição de avaliações de filmes. Os autores utilizam procedimentos estatísticos para identificar variáveis capazes de explicar diferenças nas avaliações e examinam seu efeito sobre modelos de recomendação. Os resultados indicam que variáveis consideradas relevantes podem contribuir para a qualidade da predição, enquanto a introdução de fatores irrelevantes pode prejudicá-la. Embora o estudo esteja associado ao domínio cinematográfico e à predição de notas, sua contribuição metodológica ultrapassa esse cenário: a seleção do contexto deve ser justificada pelos dados e pela tarefa, e não apenas pela disponibilidade dos atributos.
-
-No domínio televisivo, \citeonline{kristoffersen2020} apresentam um conjunto de dados de consumo autodeclarado de TV acompanhado de informações sobre as situações de visualização. O estudo examina a predição de gêneros de programação em diferentes condições contextuais, com destaque para a contribuição de fatores temporais e sociais. Entretanto, prever o gênero escolhido não equivale necessariamente a produzir uma lista ordenada de obras individualmente identificadas. A distinção evidencia que os registros contextuais devem ser interpretados juntamente com o tipo de item e a tarefa efetivamente avaliados.
-
-Em aplicações de notícias, \citeonline{wu2020mind} introduzem o conjunto de dados MIND, composto por registros de cliques em notícias e informações sobre o conteúdo dos artigos. A publicação discute a recomendação de notícias como uma tarefa na qual os interesses dos usuários e os itens disponíveis podem mudar rapidamente. O conjunto oferece uma referência para compreender a importância de históricos de interação, impressões e identificação de conteúdos; entretanto, a presença de um horário de impressão não demonstra, por si só, uma situação de leitura ou uma preferência circunstancial.
-
-A discussão sobre a confiabilidade das avaliações também aparece na pesquisa de \citeonline{gao2022kuairec}, que apresenta o KuaiRec, um conjunto de dados de vídeos curtos com uma matriz de interações quase integralmente observada em uma de suas partes. Os autores examinam como a densidade dos registros e o viés de exposição podem modificar a avaliação e até a ordenação relativa dos métodos comparados. O estudo não se concentra especificamente em integrar contexto e grafos de conhecimento, mas é relevante para a definição de um protocolo experimental comum: diferenças entre configurações não devem decorrer de conjuntos distintos de candidatos ou de tratamento desigual dos registros observados.
-
-Em conjunto, esses estudos evidenciam que as interações registradas variam conforme o domínio. Avaliações explícitas, cliques, reproduções e escolhas de gêneros descrevem comportamentos diferentes, assim como o horário de uma avaliação não possui necessariamente o mesmo significado que o horário de exibição de uma recomendação. Essa heterogeneidade exige delimitar o que será considerado contexto e como a relevância dos itens será definida antes da comparação dos modelos.
+\citeonline{odic2013} examinam variáveis contextuais na predição de avaliações de filmes e mostram a importância de selecionar fatores pertinentes à tarefa. \citeonline{kristoffersen2020} empregam registros de situações de consumo para prever gêneros de programas. Essas tarefas diferem da reordenação por impressão. No MIND, cliques e históricos são observáveis, e o horário representa o momento da exposição \cite{wu2020mind}. Experimentos com KuaiRec mostram que a densidade e o viés de exposição podem alterar a avaliação relativa dos métodos \cite{gao2022kuairec}. Isso motiva o uso da mesma lista original de candidatos em todas as condições.
 
 \section{Estudos sobre Representação Semântico-Relacional}
 \label{sec:trabalhos-semantica}
 
-O enriquecimento das representações de usuários e itens por meio de grafos de conhecimento constitui outra linha de investigação. Nessa abordagem, os itens podem ser associados a entidades e relações do domínio, permitindo que o recomendador considere conexões que não aparecem diretamente nas interações entre usuários e itens.
-
-\citeonline{wang2019kgat} propõem o \textit{Knowledge Graph Attention Network} (KGAT), que combina o grafo de interações com um grafo de conhecimento e utiliza mecanismos de propagação e atenção para explorar conexões entre entidades. O método é avaliado em tarefas de recomendação e constitui um antecedente importante para o uso de relações de ordem superior na representação dos itens. Entretanto, a exploração de um grafo de conhecimento não implica, por si só, a consideração de informações situacionais referentes a cada interação.
-
-No domínio cinematográfico, \citeonline{chen2023temporal} apresentam um modelo que combina convoluções em grafos, fatoração de matrizes e ponderação temporal das interações. A avaliação inclui MovieLens 100K, MovieLens 1M e Douban, com métricas de erro de predição, como RMSE e MAE. O estudo mostra uma forma de incorporar relações e dinâmica temporal, mas a atribuição de maior peso a eventos recentes não equivale necessariamente à observação das circunstâncias em que um conteúdo foi consumido. Além disso, valores de erro de predição não são diretamente comparáveis a métricas de ordenação, como Recall@10 e NDCG@10, previstas para esta pesquisa.
-
-Esses trabalhos indicam que o conhecimento semântico-relacional pode ser incorporado de diferentes maneiras: por meio de propriedades dos itens, conexões com entidades ou mecanismos de propagação em grafos. Para a presente pesquisa, a comparação entre representações deverá considerar a cobertura dos itens, a consistência das associações e a possibilidade de utilizar o mesmo histórico de interações nas condições com e sem enriquecimento semântico-relacional.
+O KGAT propaga informação entre o grafo de interações e o grafo de conhecimento com mecanismos de atenção \cite{wang2019kgat}. Em recomendação de filmes, \citeonline{chen2023temporal} combinam convolução em grafos, fatoração de matrizes e ponderação temporal, avaliadas com RMSE e MAE. A recência de uma interação e a hora em que os candidatos são expostos informam aspectos diferentes. \citeonline{zhang2025kg4receval} mostram que a redução de informação relacional pode manter a qualidade da recomendação, o que reforça a necessidade de estimar seu efeito no cenário específico do estudo.
 
 \section{Estudos que Integram Contexto e Conhecimento Semântico}
 \label{sec:trabalhos-integracao}
 
-A integração de informações contextuais e semânticas possui antecedentes anteriores aos modelos recentes baseados em grafos. \citeonline{aroyo2008} propõem uma estrutura de metadados semânticos para personalização de mídias em ambientes domésticos conectados, considerando preferências, características dos usuários e contexto. O trabalho demonstra que a combinação dessas dimensões já era investigada em aplicações audiovisuais, embora sua finalidade e seu protocolo não correspondam necessariamente a um experimento de isolamento de efeitos como o proposto neste TCC.
+\citeonline{aroyo2008} e \citeonline{khan2018} apresentam antecedentes da combinação de contexto e semântica na personalização de mídia. \citeonline{moens2025viscars} usam ontologia e contexto da tarefa para recomendar painéis de monitoramento. Esses trabalhos mostram a variedade de aplicações da integração.
 
-Em IPTV, \citeonline{khan2018} apresentam o sistema \textit{Context-aware Ontological Hybrid Recommender System} (COHRS), no qual informações contextuais e perfis apoiados por ontologias são utilizados para personalizar a recomendação de programação. A proposta constitui outro antecedente da integração. Contudo, sua aplicação em um domínio específico não permite concluir, sem avaliação adicional, que os resultados se reproduziriam em bases de livros, música ou notícias.
-
-Um dos trabalhos mais diretamente relacionados ao problema desta pesquisa é o de \citeonline{liu2025ping}, que propõem o modelo \textit{Pairwise Intent Graph Embedding Learning} (PING). A abordagem integra informações de usuários, itens, entidades, contexto e intenções em uma estrutura de grafo, buscando explorar conjuntamente componentes relacionais e contextuais. Os experimentos utilizam três conjuntos de dados: Amazon-Book, Yelp2018 e Last-FM, correspondentes, respectivamente, aos domínios de livros, estabelecimentos e música.
-
-Na versão publicada em 2025, os autores utilizam Recall@20 e NDCG@20 e comparam a proposta com métodos de referência de recomendação convencional, contextual e baseada em grafos. Também realizam estudos de ablação que removem o componente de intenção relacional, o componente de intenção contextual ou ambos. No Amazon-Book, por exemplo, o NDCG@20 relatado para o PING completo é de 0,1759, enquanto as variantes sem a intenção relacional, sem a intenção contextual e sem ambas apresentam, respectivamente, 0,1546, 0,1254 e 0,0919. Esses valores descrevem as condições específicas avaliadas pelos autores, não estimativas de desempenho para o presente estudo.
-
-O PING demonstra que a contribuição de componentes relacionais e contextuais já foi investigada por ablação. Entretanto, retirar um componente de intenção de uma arquitetura que continua organizada como recomendador contextual não é necessariamente idêntico a desligar integralmente uma fonte de informações, mantendo o restante do protocolo tão constante quanto possível. Na presente proposta, a comparação será explicitamente estruturada em quatro condições: histórico; histórico e contexto; histórico e conhecimento semântico-relacional; e integração dessas fontes. As diferenças arquiteturais que não puderem ser controladas deverão ser reconhecidas como limitações da interpretação fatorial.
-
-Outra aplicação da integração é apresentada por \citeonline{moens2025viscars}, que desenvolvem o \textit{VisCARS}, um recomendador de painéis de visualização para monitoramento. Os autores utilizam uma ontologia e um grafo de conhecimento para representar elementos do domínio e combinam essas informações com o contexto da tarefa e o estado do sistema monitorado. A proposta é avaliada em um caso de monitoramento na área da saúde, com análises quantitativas de desempenho e escalabilidade, além de um estudo qualitativo com usuários. A relevância para o TCC está em demonstrar que a combinação de contexto e semântica também se aplica a tarefas distintas da recomendação de conteúdos digitais de entretenimento.
-
-Dessa forma, os estudos de integração não sustentam uma alegação de ineditismo da combinação entre contexto e conhecimento semântico. Eles evidenciam, ao contrário, a necessidade de delimitar de maneira mais precisa a contribuição desta pesquisa: uma avaliação comparativa das quatro condições experimentais em um conjunto de dados selecionado, com explicitação das variáveis, dos critérios de relevância e do protocolo de avaliação.
+O PING, proposto por \citeonline{liu2025ping}, representa usuários, itens, entidades, contexto e intenções em grafo. A avaliação no Amazon-Book, Yelp2018 e Last-FM usa NDCG@20 e Recall@20. As ablações retiram o componente de intenção relacional, o contextual ou ambos. No Amazon-Book, os valores de NDCG@20 reportados para o PING completo e para essas três variantes são, respectivamente, \(0{,}1759\), \(0{,}1546\), \(0{,}1254\) e \(0{,}0919\). Esses resultados caracterizam a ablação no protocolo dos autores.
 
 \section{Síntese Comparativa e Posicionamento da Pesquisa}
 \label{sec:sintese-trabalhos}
 
-O Quadro~\ref{qua:comparacao-trabalhos} sintetiza as diferenças mais relevantes entre trabalhos representativos. A coluna sobre avaliação registra a tarefa ou as métricas relatadas e, quando pertinente, a presença de ablação. As categorias foram resumidas para permitir uma comparação qualitativa; a ausência de uma informação no quadro não implica, por si só, que ela não tenha sido considerada no artigo original.
+O Quadro~\ref{qua:comparacao-trabalhos} sintetiza tarefas, fontes de informação e protocolos representativos.
 
 \begin{quadro}[htbp]
 	\centering
@@ -86,7 +56,7 @@ O Quadro~\ref{qua:comparacao-trabalhos} sintetiza as diferenças mais relevantes
 		Interações e exposição dos itens & Examina densidade e viés de exposição; orienta o protocolo. \\
 		\hline
 		\citeonline{liu2025ping} & Livros, estabelecimentos e música &
-		Contexto, conhecimento relacional e intenções & Recall@20 e NDCG@20; apresenta ablação dos subcomponentes. \\
+		Contexto, conhecimento relacional e intenções & NDCG@20 e Recall@20; apresenta ablação dos subcomponentes. \\
 		\hline
 		\citeonline{moens2025viscars} & Painéis de monitoramento &
 		Contexto da tarefa, ontologia e grafo & Avaliações quantitativa e qualitativa; integração em outro domínio. \\
@@ -96,155 +66,6 @@ O Quadro~\ref{qua:comparacao-trabalhos} sintetiza as diferenças mais relevantes
 	{\raggedright\footnotesize Fonte: elaboração própria com base nos estudos citados.\par}
 \end{quadro}
 
-A análise permite identificar três cuidados metodológicos para a pesquisa. O primeiro é a necessidade de justificar a seleção do contexto, distinguindo informações registradas no evento de inferências ou atributos cujo significado seja apenas temporal. O segundo é verificar se o conhecimento semântico-relacional possui cobertura e correspondência suficientes com os itens recomendados. O terceiro é preservar condições de avaliação comparáveis, com divisão dos dados, definição de relevância, conjuntos de candidatos e métricas equivalentes entre as configurações.
-
-
-Esses cuidados orientaram a inspeção
-preliminar dos conjuntos de dados
-considerados para a pesquisa, incluindo
-Amazon-Book, Last-FM, LDOS-CoMoDa
-e MIND-small.
-
-A partir dessa análise, o MIND-small
-foi selecionado como base experimental
-principal, por reunir históricos de
-interação, horários das impressões,
-listas de notícias candidatas e
-anotações de entidades associadas
-aos títulos e resumos.
-
-A investigação experimental será
-delimitada a esse conjunto de dados,
-permitindo comparar as quatro
-configurações sobre uma mesma
-tarefa de reordenação de notícias,
-com condições controladas de
-treinamento e avaliação.
-
-
 \subsection{Posicionamento e Contribuição Pretendida da Pesquisa}
 
-A análise dos trabalhos relacionados
-demonstra que a integração entre
-informações contextuais e conhecimento
-semântico-relacional não constitui,
-isoladamente, uma abordagem inédita
-na literatura de sistemas de recomendação.
-
-O modelo PING, proposto por
-\citeonline{liu2025ping}, constitui
-um antecedente relevante, por combinar
-informações contextuais e relacionais
-e apresentar estudos de ablação
-de seus componentes.
-
-De maneira complementar,
-\citeonline{zhang2025kg4receval}
-questionam a contribuição efetiva
-dos grafos de conhecimento para
-a qualidade das recomendações,
-indicando que a redução ou remoção
-de informações relacionais nem
-sempre resulta em perda de desempenho.
-
-
-
-Portanto, o diferencial desta
-pesquisa não reside simplesmente
-na integração de contexto e
-conhecimento semântico-relacional,
-nem na utilização de procedimentos
-de ablação já conhecidos.
-
-A contribuição pretendida consiste
-em investigar, por meio de uma
-comparação experimental controlada,
-a contribuição individual e combinada
-do contexto temporal e das informações
-semântico-relacionais para a qualidade
-da reordenação de notícias.
-
-A análise considerará especificamente
-a hora registrada da impressão como
-informação contextual, os vínculos
-tipados entre notícias e entidades
-como fonte semântico-relacional e
-as condições de cobertura dessas
-representações, sem pressupor
-ganhos de desempenho pela simples
-incorporação de informações adicionais.
-
-Para isso, será utilizado um
-delineamento fatorial \(2 \times 2\),
-composto por quatro configurações
-experimentais que compartilham
-uma arquitetura de referência
-e o histórico de interações
-como fonte comum de informação.
-
-A configuração A utilizará apenas
-o histórico de interações.
-A configuração B incorporará
-o contexto temporal representado
-pela hora da impressão.
-
-A configuração C acrescentará
-representações semântico-relacionais
-obtidas dos vínculos tipados de
-menção entre notícias e entidades.
-A configuração D combinará
-os componentes contextual
-e semântico-relacional.
-
-
-A investigação utilizará o
-MIND-small como conjunto de dados
-experimental, concentrando-se
-na tarefa de reordenação das
-notícias registradas como expostas
-em cada impressão.
-
-
-
-As configurações serão comparadas
-sobre as mesmas impressões e
-listas de candidatos, utilizando
-a NDCG@10 como métrica principal
-e a Recall@10 como métrica
-complementar.
-
-Além dos resultados agregados,
-serão examinados os contrastes
-entre as configurações, a interação
-entre os fatores e a incerteza
-estatística associada às diferenças
-observadas.
-
-Também serão consideradas condições
-específicas, como a ausência de
-histórico de interações e a
-disponibilidade de representações
-para notícias não observadas
-durante o treinamento.
-
-Dessa forma, pretende-se produzir
-evidências experimentais comparáveis
-e reproduzíveis sobre a utilidade
-das informações contextuais e
-semântico-relacionais no domínio
-de recomendação de notícias.
-
-A contribuição será interpretada
-à luz dos trabalhos anteriores,
-sem pressupor o ineditismo da
-integração dessas fontes ou dos
-procedimentos de comparação.
-
-As conclusões serão delimitadas
-ao conjunto de dados MIND-small,
-à arquitetura investigada,
-à tarefa de reordenação e às
-condições experimentais adotadas,
-sem pressupor generalização
-automática para outros domínios
-ou sistemas de recomendação.
+A contribuição está em estimar efeitos condicionais, efeitos médios e interação, com incerteza, em um desenho que mantém o histórico e a pontuação comuns. O PING altera componentes de intenção em um grafo. Neste trabalho, A--D alternam as fontes de informação para reordenar as listas expostas no MIND-small, com NDCG@10 principal e Recall@10 complementar. A análise considerará a cobertura, a capacidade de cada condição e os limites da evidência fornecida pelas impressões.

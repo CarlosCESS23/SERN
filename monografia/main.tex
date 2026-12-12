@@ -56,7 +56,6 @@ brazilian
 	
 	
 	% --------------------- DADOS DO TCC ---------------------
-	% TITULO PROVISORIO: substituir pela versao aprovada pelo orientador.
 	\titulo{Contribuição do Contexto e do Conhecimento Semântico-Relacional na Recomendação de Itens: uma Avaliação Experimental 2 × 2}
 	
 	\autor{Carlos Eduardo de Souza da Silva}
@@ -71,7 +70,6 @@ brazilian
 	\local{Manaus -- AM}
 	\data{2026}
 	
-	% Verificar a redacao exata exigida pelo curso/orientador.
 	\preambulo{%
 		Trabalho de Conclusão de Curso I apresentado ao Curso Superior de
 		Tecnologia em Análise e Desenvolvimento de Sistemas do Instituto
@@ -146,35 +144,21 @@ brazilian
 		% FOLHA DE ROSTO (chamada informalmente de "contracapa")
 		\imprimirfolhaderosto
 		
-		% RESUMO: escrever a versao final depois de concluir pesquisa e resultados.
 		\begin{resumo}
-			A crescente disponibilidade de conteúdos digitais torna relevante investigar a contribuição de diferentes fontes de informação para a qualidade dos sistemas de recomendação. Este trabalho tem como objetivo avaliar a contribuição individual e combinada do contexto temporal e do conhecimento semântico-relacional para a qualidade da reordenação de notícias, por meio de um delineamento experimental fatorial \(2 \times 2\). Após a inspeção preliminar de conjuntos de dados candidatos, o MIND-small foi selecionado como base experimental, considerando a disponibilidade de históricos de interação, horários das impressões, listas de notícias candidatas, rótulos de clique e anotações de entidades nos títulos e resumos. A metodologia propõe quatro configurações de recomendação: uma baseada no histórico de interações, uma enriquecida com contexto temporal, uma enriquecida com informações semântico-relacionais e uma quarta que combina ambas as dimensões. O contexto será representado pela hora registrada da impressão, enquanto o componente semântico-relacional utilizará vínculos tipados de menção entre notícias e entidades. A avaliação será realizada mediante a reordenação retrospectiva das notícias expostas, com particionamento temporal dos dados em treinamento, validação e teste. A NDCG@10 será utilizada como métrica principal, complementada pela Recall@10. As diferenças entre as configurações serão examinadas por contrastes fatoriais e procedimentos de estimação da incerteza estatística. Nesta etapa do Trabalho de Conclusão de Curso I, foram definidos o escopo, a base de dados e o protocolo metodológico. A implementação e a avaliação empírica serão realizadas no TCC II. Espera-se produzir evidências comparativas sobre a utilidade dessas fontes de informação, sem pressupor que sua incorporação resulte necessariamente em melhorias de desempenho.
-		
-			
-			\vspace{\onelineskip}
-			
-			\begingroup
-			\raggedright
-			\noindent\textbf{Palavras-chave:}
-			sistemas de recomendação;
-			contexto temporal;
-			conhecimento semântico-relacional;
-			recomendação de notícias;
-			avaliação experimental.
-			\par
-			\endgroup
+			A incorporação de novas fontes de informação em recomendadores de notícias pode alterar a qualidade dos rankings e aumentar o custo dos modelos. Este trabalho propõe avaliar a contribuição individual e combinada do contexto temporal e do conhecimento semântico-relacional para a reordenação retrospectiva de notícias originalmente expostas em cada impressão do MIND-small. O delineamento fatorial \(2 \times 2\) compara quatro configurações com histórico de interações comum, variando a presença da hora da impressão e dos vínculos tipados de menção entre notícias e entidades. O protocolo separa cronologicamente treino, validação e teste e utiliza NDCG@10 como métrica principal e Recall@10 como complementar. A magnitude e a incerteza das diferenças serão estimadas por contrastes fatoriais e reamostragem pareada por usuário. O TCC I apresenta a seleção da base, o protocolo experimental e o projeto do Sistema Experimental de Recomendação de Notícias (SERN). A implementação e a avaliação empírica ocorrerão no TCC II. Espera-se produzir evidências reproduzíveis sobre os efeitos dos dois fatores e de sua interação nas condições estudadas.
+
+			\medskip
+			\noindent\raggedright\textbf{Palavras-chave:} recomendação de notícias; contexto temporal; conhecimento semântico-relacional; experimento fatorial.
 		\end{resumo}
-		
-		% ABSTRACT: habilitar quando o texto em ingles estiver pronto.
-		% \begin{resumo}[Abstract]
-			%     \begin{otherlanguage*}{english}
-				%         [Insert the English abstract.]
-				%
-				%         \vspace{\onelineskip}
-				%         \noindent\textbf{Keywords}: recommender systems; context;
-				%         semantic knowledge; connected TV.
-				%     \end{otherlanguage*}
-			% \end{resumo}
+
+		\begin{resumo}[Abstract]
+			\begin{otherlanguage*}{english}
+				Adding information sources to news recommenders can affect ranking quality and increase model cost. This study proposes to evaluate the individual and combined contributions of temporal context and semantic-relational knowledge to the retrospective reranking of the news articles originally displayed in each MIND-small impression. A \(2 \times 2\) factorial design compares four configurations that share the interaction history and vary the inclusion of the impression hour and typed mention links between news articles and entities. The protocol uses chronological training, validation, and test splits. NDCG@10 is the primary metric, and Recall@10 is complementary. Factorial contrasts and paired user-level resampling will estimate the magnitude and uncertainty of the differences. This first stage presents the dataset selection, experimental protocol, and design of the Experimental News Recommendation System (SERN). Implementation and empirical evaluation are planned for the second stage. The expected contribution is reproducible evidence about the two factors and their interaction under the conditions studied.
+
+				\medskip
+				\noindent\raggedright\textbf{Keywords:} news recommendation; temporal context; semantic-relational knowledge; factorial experiment.
+			\end{otherlanguage*}
+		\end{resumo}
 		
 		\listoffigures*
 		\clearpage
@@ -202,20 +186,20 @@ brazilian
 		\input{fundamentacao-teorica/cars.tex}
 		\input{fundamentacao-teorica/recomendacao-semantica.tex}
 		\input{fundamentacao-teorica/aplicacoes-desafios.tex}
-		% Proximo capitulo, quando a metodologia estiver definida:
 		\chapter{Trabalhos Relacionados}
 		\input{trabalho/trabalho-relacionado.tex}
 		\chapter{Metodologia}
 		\label{cap:metodologia}
 		\input{metodologia/metodologia.tex}
 		\input{analise-projeto/analise-projeto.tex}
-		\chapter{Resultado Esperado}
+		\chapter{Resultados Esperados}
+		\label{cap:resultados-esperados}
 		\input{resultado/resultado-esperado.tex}
 		\input{resultado/conclusao-esperado.tex}
 		
 		% --------------------- POS-TEXTUAIS ---------------------
 		\postextual
-		\bibliography{referencias.bib}
+		\bibliography{referencias}
 		\begin{apendicesenv}
 			\input{analise-projeto/apendices/casos-de-uso.tex}
 			\input{analise-projeto/apendices/vistas-uml.tex}
