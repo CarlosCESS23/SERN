@@ -1,6 +1,6 @@
 # SERN — Pendências e alinhamentos dos mockups
 
-**Versão** — v0.1, 10 de dezembro de 2026. As propostas abaixo descrevem ajustes localizados para a próxima revisão visual. O registro documental corrige a classificação das capturas e fixa sua correspondência com T01–T04. A edição do Figma e a validação interativa dependem de acesso ao protótipo e autorização específica. [Inventário de evidências](SERN_auditoria_mockups_v01.md) · [Matriz de rastreabilidade](SERN_matriz_rastreabilidade_ui_v01.md)
+**Versão** — v0.1, 10 de dezembro de 2026. As propostas abaixo descrevem ajustes localizados para a próxima revisão visual. O registro documental corrige a classificação das capturas e fixa sua correspondência com T01–T04. A edição do Figma e a validação interativa dependem de acesso ao protótipo e autorização específica. [Inventário de evidências](SERN_auditoria_mockups_v01.md) · [Matriz de rastreabilidade](../../../docs/interfaces/SERN_matriz_rastreabilidade_ui_v01.md)
 
 ## 1. Divergências e encaminhamentos
 
@@ -27,7 +27,7 @@
 
 O grupo **Fontes MIND-small** deve mostrar as duas referências locais, a origem de cada uma, os TSVs que o motor identificou, o resultado da validação e o manifesto vinculado. O diagnóstico deve indicar qual arquivo, campo, data ou referência precisa de correção conforme a inconsistência detectada. Se o manifesto não estiver válido, o estado deve explicar por que a confirmação está bloqueada. A leitura e a validação pertencem à preparação do motor, de acordo com UC01.
 
-O grupo **Controles do experimento** distingue os fatores, datas, método de amostragem, ordenação de candidatos e métricas fixos das escolhas permitidas, como condições participantes, modo, sementes, hiperparâmetros, dimensão comum e orçamento de busca. Os valores aprovados para a tentativa ficam associados ao ID da configuração. A validação interna determina escolhas a congelar antes do reajuste no fluxo final. As decisões D04–D06 preservam os formatos e limites ainda em aberto. [v0.2, §§ 4–5 e RF01–RF05](../../worker1/resultados/SERN_especificacao_software_requisitos_v02.md)
+O grupo **Controles do experimento** distingue os fatores, datas, método de amostragem, ordenação de candidatos e métricas fixos das escolhas permitidas, como condições participantes, modo, sementes, hiperparâmetros, dimensão comum e orçamento de busca. Os valores aprovados para a tentativa ficam associados ao ID da configuração. A validação interna determina escolhas a congelar antes do reajuste no fluxo final. As decisões D04–D06 preservam os formatos e limites ainda em aberto. [v0.2, §§ 4–5 e RF01–RF05](../../../docs/requisitos/SERN_especificacao_software_requisitos_v02.md)
 
 ### Estado e falhas em T03
 
@@ -42,7 +42,7 @@ Exemplo de apresentação para o mesmo instante fictício da captura 03.
 | Condição D | **Aguardando** |
 | Resultado comparativo do lote | **Indisponível — aguardando avaliações compatíveis de A–D** |
 
-O painel pode mostrar um caso ilustrativo separado, com ID de tentativa, condição, semente, etapa, **Falhou** e “A memória disponível foi insuficiente durante o reajuste”. As ações adequadas são consultar o diagnóstico, conferir a configuração e solicitar nova tentativa depois de corrigir a causa. O ID anterior continua disponível para rastrear a falha. A sequência final permanece automática após reajuste válido e registrado. [Captura 03](../mockups/03-execucao.png) · [Sequências TR3, TR4 e AV1](../../worker4/resultados/SERN_especificacao_sequencias_v01.md)
+O painel pode mostrar um caso ilustrativo separado, com ID de tentativa, condição, semente, etapa, **Falhou** e “A memória disponível foi insuficiente durante o reajuste”. As ações adequadas são consultar o diagnóstico, conferir a configuração e solicitar nova tentativa depois de corrigir a causa. O ID anterior continua disponível para rastrear a falha. A sequência final permanece automática após reajuste válido e registrado. [Captura 03](../mockups/03-execucao.png) · [Sequências TR3, TR4 e AV1](../../../docs/uml/SERN_especificacao_sequencias_v01.md)
 
 ### Resultados e exportação em T04
 
