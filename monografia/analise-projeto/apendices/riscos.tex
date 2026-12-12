@@ -1,0 +1,446 @@
+\chapter{Matriz de riscos e respostas}
+\label{ap:sern-riscos}
+
+A Tabela~\ref{tab:sern-escalas} define a escala de probabilidade ($P$) e impacto
+($I$). A Tabela~\ref{tab:sern-matriz-riscos} contém os 34 registros e suas
+respostas, conforme as faixas do Quadro~\ref{qua:sern-prioridades}. A classificação
+inerente foi estimada antes dos controles. Os responsáveis são propostos para
+o TCC~II. O planejamento prevê revisão na preparação dos insumos, após o
+piloto, antes do teste final e da divulgação, e na integração editorial.
+
+\begingroup
+\small
+\SingleSpacing
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.08\textwidth}>{\raggedright\arraybackslash}p{.42\textwidth}>{\raggedright\arraybackslash}p{.42\textwidth}@{}}
+\caption{Escalas qualitativas de probabilidade e impacto}\label{tab:sern-escalas}\\
+\hline
+\textbf{Valor} & \textbf{Probabilidade} & \textbf{Impacto} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize Tabela~\thetable\space (continuação)} \\[2pt]
+\hline
+\textbf{Valor} & \textbf{Probabilidade} & \textbf{Impacto} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{3}{@{}l}{\footnotesize Fonte: Elaboração própria (2026).} \\
+\endlastfoot
+1 &
+Muito baixa. Exige várias condições excepcionais independentes. &
+Insignificante. Ajuste localizado, sem perda de evidência nem efeito no protocolo. \\[3pt]
+2 &
+Baixa. Exige uma condição específica com exposição limitada. &
+Pequeno. Retrabalho em um registro ou trecho, com recuperação simples. \\[3pt]
+3 &
+Média. Cenário plausível em um fluxo de uso ou dependência prevista. &
+Moderado. Afeta uma etapa ou peça de evidência e exige repetição localizada. \\[3pt]
+4 &
+Alta. Exposição recorrente ou condicionante importante já descrito. &
+Alto. Compromete uma entrega, um lote ou a interpretação de parte relevante da análise. \\[3pt]
+5 &
+Muito alta. A exposição ocorre no fluxo normal e o gatilho é esperado com as condições atuais. &
+Crítico. Invalida a comparação, ameaça a governança dos dados ou impede a entrega central. \\[3pt]
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\SingleSpacing
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.77\textwidth}@{}}
+\caption{Registro de riscos inerentes e respostas propostas}\label{tab:sern-matriz-riscos}\\
+\hline
+\textbf{Risco e escore} & \textbf{Descrição e resposta} \\
+\hline
+\endfirsthead
+\multicolumn{2}{@{}l}{\footnotesize Tabela~\thetable\space (continuação)} \\[2pt]
+\hline
+\textbf{Risco e escore} & \textbf{Descrição e resposta} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{2}{@{}l}{\footnotesize Fonte: Elaboração própria (2026).} \\
+\endlastfoot
+\textbf{DAT-01}\newline Dados\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Distribuições ausentes, invertidas ou ilegíveis impedem o manifesto e atrasam
+a preparação.
+\newline\textbf{Justificativa.} Duas pastas locais dependem de disponibilidade e leitura. Sem uma delas, a
+preparação fica bloqueada.
+\newline\textbf{Prevenção ou mitigação.} Inventariar origens, caminhos e arquivos com manifesto de leitura.
+\newline\textbf{Sinal de ativação.} Dois TSV legíveis por origem, quatro ao todo.
+\newline\textbf{Contingência.} Bloquear preparação e obter ou indicar a distribuição correta.
+\newline\textbf{Responsável e residual.} Pesquisador, preparação. Acesso e disponibilidade externos podem
+variar. \\[3pt]
+\textbf{DAT-02}\newline Dados\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} TSV truncado, campo obrigatório inválido ou menções malformadas comprometem
+validação e processamento.
+\newline\textbf{Justificativa.} Há formatos e campos distintos nos dois arquivos. Uma entrada inválida pode
+impedir a etapa.
+\newline\textbf{Prevenção ou mitigação.} Validar esquema, campos, timestamp e JSON de menções. Separar vazio
+válido de corrupção.
+\newline\textbf{Sinal de ativação.} Contadores por origem, arquivo, linha e motivo. Zero erro impeditivo
+para liberar.
+\newline\textbf{Contingência.} Registrar diagnóstico, conferir a cópia autorizada e revalidar.
+\newline\textbf{Responsável e residual.} Pesquisador, preparação. Casos incomuns exigem conferência
+adicional. \\[3pt]
+\textbf{DAT-03}\newline Dados\newline \(3\times 5=15\)\newline Alta &
+\textbf{Causa e consequência.} Chave simples, duplicidade na mesma origem ou referência de notícia órfã
+mistura impressões, históricos ou metadados.
+\newline\textbf{Justificativa.} Os joins são recorrentes e o mesmo ID em origens distintas é válido. Uma
+associação incorreta altera a unidade experimental.
+\newline\textbf{Prevenção ou mitigação.} Unir pela chave origem + ID e verificar histórico, candidatos e metadados.
+\newline\textbf{Sinal de ativação.} Contagem de chaves duplicadas na origem e referências órfãs.
+\newline\textbf{Contingência.} Bloquear a partição afetada e reconstruir a união.
+\newline\textbf{Responsável e residual.} Pesquisador, preparação. Chaves sintaticamente válidas ainda exigem
+consistência semântica. \\[3pt]
+\textbf{DAT-04}\newline Dados\newline \(4\times 4=16\)\newline Alta &
+\textbf{Causa e consequência.} Horário inválido ou cobertura semântica esparsa enfraquece a caracterização
+dos fatores ou induz descarte indevido.
+\newline\textbf{Justificativa.} A metodologia já prevê itens sem menções válidas e usa a hora registrada
+como aproximação. O descarte pode enviesar a comparação.
+\newline\textbf{Prevenção ou mitigação.} Medir horários inválidos e cobertura de menções por tipo em ajuste
+e teste. Aplicar as regras de vetor neutro/nulo cabíveis.
+\newline\textbf{Sinal de ativação.} Contagens de timestamp inválido, itens sem entidade e entidades fora do
+vocabulário.
+\newline\textbf{Contingência.} Corrigir inconsistência impeditiva. Em ausência válida, manter item,
+registrar cobertura e qualificar conclusões.
+\newline\textbf{Responsável e residual.} Pesquisador, análise de dados. Esparsidade e aproximação temporal
+permanecem. \\[3pt]
+\textbf{DAT-05}\newline Dados\newline \(3\times 5=15\)\newline Alta &
+\textbf{Causa e consequência.} Filtros, deduplicação ou amostragem alteram a lista original de candidatos na
+avaliação.
+\newline\textbf{Justificativa.} A preparação e o ranking transformam listas. Divergências entre condições
+invalidam a tarefa comparável.
+\newline\textbf{Prevenção ou mitigação.} Comparar chave, contagem e composição da lista fonte e ranqueada em
+A--D, inclusive itens novos ou sem menções válidas.
+\newline\textbf{Sinal de ativação.} Zero diferença de candidatos por impressão, respeitadas ocorrências e
+regras da lista.
+\newline\textbf{Contingência.} Bloquear avaliação ou comparação, recompor rankings a partir das listas originais.
+\newline\textbf{Responsável e residual.} Pesquisador, avaliação. Entrada inconsistente exige nova validação.
+\\[3pt]
+\textbf{MET-01}\newline Metodologia\newline \(4\times 5=20\)\newline Crítica &
+\textbf{Causa e consequência.} Derivar transformações, históricos ou hiperparâmetros com informações futuras
+vaza dados entre treino, validação e teste.
+\newline\textbf{Justificativa.} O histórico, o vocabulário e a seleção passam por várias etapas.
+Contaminação invalida a evidência de generalização.
+\newline\textbf{Prevenção ou mitigação.} Auditar janelas, origem de atributos, histórico, vocabulário e
+congelamento antes do teste.
+\newline\textbf{Sinal de ativação.} Zero registro fora da janela autorizada e trilha temporal da
+configuração registrada.
+\newline\textbf{Contingência.} Invalidar lote contaminado e reconstruir a execução com o manifesto correto.
+\newline\textbf{Responsável e residual.} Pesquisador, método. Histórico fornecido pela base limita auditoria
+de origem. \\[3pt]
+\textbf{MET-02}\newline Metodologia\newline \(3\times 5=15\)\newline Alta &
+\textbf{Causa e consequência.} A interface de pontuação recebe cliques do teste e permite escores ou posição
+dependentes do rótulo.
+\newline\textbf{Justificativa.} O arquivo registra candidatos e cliques juntos. A leitura precoce compromete
+o ranking final.
+\newline\textbf{Prevenção ou mitigação.} Entregar projeção sem rótulos à pontuação e juntar relevância no
+calculador após o ranking.
+\newline\textbf{Sinal de ativação.} Interface de AV1 sem campo de clique. Ensaiar permutação de rótulos e
+confirmar escores/posições invariantes.
+\newline\textbf{Contingência.} Descartar rankings contaminados, corrigir contrato e repontuar modelo elegível.
+\newline\textbf{Responsável e residual.} Pesquisador, avaliação. Implementação do contrato depende de teste
+de integração. \\[3pt]
+\textbf{MET-03}\newline Metodologia\newline \(4\times 5=20\)\newline Crítica &
+\textbf{Causa e consequência.} Mudam capacidade, orçamento ou controles entre A/B/C/D além dos fatores definidos.
+\newline\textbf{Justificativa.} As quatro configurações exigem escolhas comparáveis. Diferenças confundem os
+efeitos atribuídos aos fatores.
+\newline\textbf{Prevenção ou mitigação.} Fixar matriz, função objetivo, dimensão, critérios de seleção e
+orçamento comum. Registrar parâmetros e custo por condição.
+\newline\textbf{Sinal de ativação.} Diferenças de configuração fora dos fatores ou orçamento incompatível.
+\newline\textbf{Contingência.} Suspender contrastes, alinhar controles e repetir lote ou qualificar análise
+separada mediante decisão.
+\newline\textbf{Responsável e residual.} Pesquisador, método. Parâmetros treináveis podem variar pelo fator
+e precisam ser reportados. \\[3pt]
+\textbf{MET-04}\newline Metodologia\newline \(3\times 5=15\)\newline Alta &
+\textbf{Causa e consequência.} Pares são sorteados por condição ou época, ou o negativo vem de outra impressão.
+\newline\textbf{Justificativa.} O amostrador participa de dois ajustes e usa sementes. Pares diferentes
+quebram a comparabilidade planejada.
+\newline\textbf{Prevenção ou mitigação.} Gerar pares compartilhados por etapa e semente, com negativo
+exposto sem clique da própria impressão.
+\newline\textbf{Sinal de ativação.} Hash dos pares igual entre A--D por etapa e semente. Par alterado entre
+épocas sinaliza erro.
+\newline\textbf{Contingência.} Regenerar pares para a etapa autorizada e reexecutar tentativas afetadas.
+\newline\textbf{Responsável e residual.} Pesquisador, treino. Política para falta de par válido depende de
+D06. \\[3pt]
+\textbf{MET-05}\newline Metodologia\newline \(3\times 5=15\)\newline Alta &
+\textbf{Causa e consequência.} Conjuntos avaliáveis distintos, filtros incorretos ou tratamento de Q vazio
+distorcem o denominador.
+\newline\textbf{Justificativa.} Exclusões e junção por impressão são plausíveis focos de erro. Q
+incompatível invalida a comparação.
+\newline\textbf{Prevenção ou mitigação.} Registrar Q comum com candidatos e ao menos um clique, exclusões e
+denominador por semente.
+\newline\textbf{Sinal de ativação.} Igualdade das chaves em Q. Q vazio ou divergente aciona bloqueio das
+métricas ou da comparação.
+\newline\textbf{Contingência.} Preservar rankings, registrar métricas indisponíveis e reconciliar exclusões.
+\newline\textbf{Responsável e residual.} Pesquisador, métricas. Impressões inelegíveis limitam o universo
+analisado. \\[3pt]
+\textbf{MET-06}\newline Metodologia\newline \(3\times 5=15\)\newline Alta &
+\textbf{Causa e consequência.} Implementar corte, ideal, relevância binária ou agregação incorretamente
+produz NDCG@10 e Recall@10 errados.
+\newline\textbf{Justificativa.} Listas curtas e cliques múltiplos exigem regras próprias. Valores errados
+afetam resultados e contrastes.
+\newline\textbf{Prevenção ou mitigação.} Comparar com cálculo manual em dados controlados, com lista curta,
+cliques múltiplos e exclusões.
+\newline\textbf{Sinal de ativação.} Concordância com o oráculo de AC-RF09 e com a média por impressão.
+\newline\textbf{Contingência.} Corrigir o cálculo e refazer métricas e contrastes sobre rankings válidos.
+\newline\textbf{Responsável e residual.} Pesquisador, métricas. Casos numéricos precisam de teste de
+regressão no TCC II. \\[3pt]
+\textbf{MET-07}\newline Metodologia\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Reamostrar impressões isoladamente, perder pareamento ou ignorar
+multiplicidade produz ICs inadequados.
+\newline\textbf{Justificativa.} Agrupamentos têm tamanhos diferentes. O erro compromete a avaliação de incerteza.
+\newline\textbf{Prevenção ou mitigação.} Aplicar bootstrap percentílico de 95\% pareado por usuário,
+inicialmente com 1.000 sorteios com reposição, semente e multiplicidade preservadas.
+\newline\textbf{Sinal de ativação.} Reprodução dos ICs com a mesma semente e ensaio com usuários de tamanhos
+diferentes.
+\newline\textbf{Contingência.} Recalcular ICs e registrar indisponibilidade se faltar agrupamento compatível.
+\newline\textbf{Responsável e residual.} Pesquisador, análise. ICs refletem o conjunto e o desenho
+observados. \\[3pt]
+\textbf{MET-08}\newline Metodologia\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Interpretar efeito médio como interação, inverter sinais ou generalizar
+testes formais sem plano distorce conclusões.
+\newline\textbf{Justificativa.} Há sete contrastes e a decisão D07 permanece aberta. A inversão muda a
+interpretação científica.
+\newline\textbf{Prevenção ou mitigação.} Conferir os sete contrastes e explicitar sinais, escala e hipótese
+de interação. Submeter testes adicionais a D07.
+\newline\textbf{Sinal de ativação.} Concordância com tabela de referência e revisão das interpretações.
+\newline\textbf{Contingência.} Retificar texto, tabelas e relatório. Recalcular se a fórmula estiver incorreta.
+\newline\textbf{Responsável e residual.} Pesquisador e orientador. Decisões sobre inferência formal
+permanecem em aberto. \\[3pt]
+\textbf{MET-09}\newline Metodologia\newline \(4\times 4=16\)\newline Alta &
+\textbf{Causa e consequência.} Cliques refletem exposição e posição, e podem ser interpretados como
+satisfação ou ampliados a outros domínios.
+\newline\textbf{Justificativa.} Clique observado é a referência disponível. O viés limita as inferências
+mesmo com execução correta.
+\newline\textbf{Prevenção ou mitigação.} Conservar as mesmas impressões e candidatos, interpretar clique
+como relevância observada e delimitar conclusões.
+\newline\textbf{Sinal de ativação.} Manuscrito distingue clique, exposição e posição. Listas conferidas em DAT-05.
+\newline\textbf{Contingência.} Revisar conclusões e declarar viés quando a comparação permanecer válida.
+\newline\textbf{Responsável e residual.} Pesquisador e orientador. Viés de exposição e posição persiste. \\[3pt]
+\textbf{MET-10}\newline Metodologia\newline \(3\times 3=9\)\newline Moderada &
+\textbf{Causa e consequência.} A hora registrada pode ter pouco sinal para a tarefa ou ser interpretada como
+intenção do usuário.
+\newline\textbf{Justificativa.} A hora é uma aproximação contextual. Ausência de ganho é um resultado
+interpretável se o protocolo for mantido.
+\newline\textbf{Prevenção ou mitigação.} Descrever distribuição da hora registrada e analisar estimativas e
+ICs dos contrastes temporais previstos.
+\newline\textbf{Sinal de ativação.} Cobertura por hora e relatório de efeitos com incerteza.
+\newline\textbf{Contingência.} Relatar resultado nulo ou incerto conforme os dados e discutir o limite da
+aproximação.
+\newline\textbf{Responsável e residual.} Pesquisador, análise. O horário segue uma aproximação do contexto. \\[3pt]
+\textbf{COM-01}\newline Computacional\newline \(4\times 4=16\)\newline Alta &
+\textbf{Causa e consequência.} A VRAM da GTX 1650 pode ser insuficiente em uma ou mais condições e
+interromper ajuste ou pontuação.
+\newline\textbf{Justificativa.} A infraestrutura prevista tem 4 GB de VRAM, e as quatro configurações
+precisam de piloto.
+\newline\textbf{Prevenção ou mitigação.} Rodar piloto reduzido em A--D e medir VRAM por etapa e condição.
+\newline\textbf{Sinal de ativação.} Falha de alocação ou pico acima do limite a definir no piloto.
+\newline\textbf{Contingência.} Avaliar lote menor ou CPU com controles comparáveis e nova configuração registrada.
+\newline\textbf{Responsável e residual.} Pesquisador, infraestrutura. CPU pode aumentar tempo. \\[3pt]
+\textbf{COM-02}\newline Computacional\newline \(4\times 4=16\)\newline Alta &
+\textbf{Causa e consequência.} O tempo de treino, reajuste ou bootstrap ultrapassa o orçamento disponível.
+\newline\textbf{Justificativa.} Há múltiplas condições e sementes, além de reamostragem. Um lote pode ficar
+incompleto no prazo.
+\newline\textbf{Prevenção ou mitigação.} Medir duração no piloto, projetar custo do lote e reservar margem
+no cronograma.
+\newline\textbf{Sinal de ativação.} Tempo por etapa excede orçamento registrado.
+\newline\textbf{Contingência.} Replanejar recursos e repetir somente sob decisão documentada, preservando
+comparabilidade.
+\newline\textbf{Responsável e residual.} Pesquisador, execução. Estimativa do piloto pode variar na escala
+final. \\[3pt]
+\textbf{COM-03}\newline Computacional\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Manter dados, pares e rankings simultaneamente em RAM leva a pressão de
+memória ou encerramento.
+\newline\textbf{Justificativa.} Várias estruturas coexistem no fluxo local. O processo pode encerrar antes
+de persistir a etapa.
+\newline\textbf{Prevenção ou mitigação.} Medir RAM e avaliar leitura por lotes quando preservar listas e protocolo.
+\newline\textbf{Sinal de ativação.} Pico de RAM ou encerramento por falta de memória.
+\newline\textbf{Contingência.} Reexecutar com configuração de recursos validada e preservar os artefatos íntegros.
+\newline\textbf{Responsável e residual.} Pesquisador, infraestrutura. O sistema operacional também consome
+RAM. \\[3pt]
+\textbf{COM-04}\newline Computacional\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Versões incompatíveis de Python, TensorFlow/Keras ou do dispositivo impedem
+inicialização.
+\newline\textbf{Justificativa.} O ambiente ainda será validado no TCC II. Uma falha de inicialização
+bloqueia o piloto.
+\newline\textbf{Prevenção ou mitigação.} Fixar versões e validar inicialização e execução mínima no ambiente
+previsto.
+\newline\textbf{Sinal de ativação.} Versões registradas e ensaio mínimo bem-sucedido ou mensagem de
+incompatibilidade.
+\newline\textbf{Contingência.} Restaurar ambiente verificado e documentar dispositivo alternativo se necessário.
+\newline\textbf{Responsável e residual.} Pesquisador, infraestrutura. Atualizações futuras exigem novo
+ensaio. \\[3pt]
+\textbf{COM-05}\newline Computacional\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Kernels e dispositivos produzem variação apesar das mesmas sementes.
+\newline\textbf{Justificativa.} GPU e CPU são alternativas previstas. A divergência pode impedir reprodução
+dentro da tolerância proposta.
+\newline\textbf{Prevenção ou mitigação.} Registrar sementes, versões, dispositivo e regras de determinismo e
+tolerância do piloto.
+\newline\textbf{Sinal de ativação.} Desvio numérico acima da tolerância definida em D06 ou mudança não
+registrada de dispositivo.
+\newline\textbf{Contingência.} Reproduzir no ambiente de referência e reportar desvios por cenário.
+\newline\textbf{Responsável e residual.} Pesquisador, reprodução. Pode restar variação numérica dentro da
+tolerância. \\[3pt]
+\textbf{COM-06}\newline Computacional\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Interrupção ou erro durante treino, reajuste ou avaliação deixa uma tentativa
+incompleta.
+\newline\textbf{Justificativa.} O fluxo tem etapas longas e dependentes. Uma interrupção impede a publicação
+da saída final.
+\newline\textbf{Prevenção ou mitigação.} Registrar estado e artefatos completos por etapa. Validar
+compatibilidade de checkpoints conforme D05.
+\newline\textbf{Sinal de ativação.} Tentativa interrompida, artefato ausente ou modelo final inelegível.
+\newline\textbf{Contingência.} Diagnosticar, preservar artefatos válidos e disparar nova tentativa. Retomada
+depende da política aprovada.
+\newline\textbf{Responsável e residual.} Pesquisador, execução. Uma etapa que falha antes de persistir pode
+exigir repetição. \\[3pt]
+\textbf{SW-01}\newline Software\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} O painel passa a executar lógica experimental ou a depender do formato físico
+interno do motor.
+\newline\textbf{Justificativa.} O adaptador ainda será definido em D02. O acoplamento pode romper execução
+por CLI e manutenção.
+\newline\textbf{Prevenção ou mitigação.} Usar o contrato Operação local e manter o protocolo no motor independente.
+\newline\textbf{Sinal de ativação.} Execução pelo CLI sem painel e revisão de dependências.
+\newline\textbf{Contingência.} Isolar adaptador e restaurar acesso por CLI antes de integrar o painel.
+\newline\textbf{Responsável e residual.} Pesquisador, arquitetura. Escolha do adaptador em D02. \\[3pt]
+\textbf{SW-02}\newline Software\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Parâmetro inválido, condição inconsistente ou configuração editada após
+registro chega ao motor.
+\newline\textbf{Justificativa.} A configuração reúne vários campos dependentes. Pode bloquear a execução ou
+comprometer a seleção.
+\newline\textbf{Prevenção ou mitigação.} Validar, registrar e congelar configuração por ID antes de disparar.
+\newline\textbf{Sinal de ativação.} Campos inválidos, semente ausente ou ID de configuração divergente.
+\newline\textbf{Contingência.} Recusar o disparo e registrar nova configuração corrigida.
+\newline\textbf{Responsável e residual.} Pesquisador, configuração. Faixas oficiais dependem do piloto. \\[3pt]
+\textbf{SW-03}\newline Software\newline \(3\times 5=15\)\newline Alta &
+\textbf{Causa e consequência.} Reaproveitar identificadores ou gravar sobre histórico rompe a origem de
+resultados e tentativas.
+\newline\textbf{Justificativa.} Novos disparos e reabertura são operações centrais. A perda da trilha pode
+impedir a auditoria.
+\newline\textbf{Prevenção ou mitigação.} Usar IDs únicos e vínculo à tentativa anterior. Verificar trilha de
+saída até os insumos.
+\newline\textbf{Sinal de ativação.} ID duplicado, referência quebrada ou histórico anterior sobrescrito.
+\newline\textbf{Contingência.} Isolar registro afetado, restaurar a última evidência válida e registrar a
+nova tentativa.
+\newline\textbf{Responsável e residual.} Pesquisador, persistência. Resta dependência da retenção e do meio
+local. \\[3pt]
+\textbf{SW-04}\newline Software\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Disco cheio, destino ilegível ou escrita interrompida publica arquivo
+incompleto ou causa falha de leitura.
+\newline\textbf{Justificativa.} A persistência local é compartilhada por várias etapas. O último resultado
+válido pode ficar indisponível.
+\newline\textbf{Prevenção ou mitigação.} Ensaiar falha de escrita e reabertura. Publicar somente artefatos
+completos.
+\newline\textbf{Sinal de ativação.} Arquivo ilegível, gravação parcial ou destino sem espaço/permissão.
+\newline\textbf{Contingência.} Impedir uso do parcial e voltar ao último conjunto íntegro após corrigir o destino.
+\newline\textbf{Responsável e residual.} Pesquisador, persistência. Falha física pode exigir reconstrução a
+partir do manifesto. \\[3pt]
+\textbf{SW-05}\newline Software\newline \(3\times 5=15\)\newline Alta &
+\textbf{Causa e consequência.} Exportação omite vínculo de origem ou inclui ZIPs, TSVs, texto, históricos ou
+identificadores brutos.
+\newline\textbf{Justificativa.} O pacote combina fontes e resultados. Uma divulgação incorreta compromete
+governança e verificabilidade.
+\newline\textbf{Prevenção ou mitigação.} Conferir manifesto, conteúdo autorizado e reabertura de pacote
+conforme RF12 e RNF08.
+\newline\textbf{Sinal de ativação.} Item restrito ou falta de ID, parâmetro, métrica ou vínculo no pacote.
+\newline\textbf{Contingência.} Bloquear divulgação, conservar o pacote anterior e regenerar saída autorizada.
+\newline\textbf{Responsável e residual.} Pesquisador, exportação. Compartilhamento de derivados depende da
+verificação específica. \\[3pt]
+\textbf{SW-06}\newline Software\newline \(3\times 3=9\)\newline Moderada &
+\textbf{Causa e consequência.} Mensagens omitem etapa, tentativa ou causa e levam a repetição ineficaz após falha.
+\newline\textbf{Justificativa.} Existem falhas distintas com diagnósticos diferentes. O retrabalho tende a
+ser localizado se o histórico for íntegro.
+\newline\textbf{Prevenção ou mitigação.} Registrar ID, etapa, origem do problema e ação possível em cada
+exceção prevista.
+\newline\textbf{Sinal de ativação.} Diagnóstico sem um desses campos ou percurso de correção inconclusivo.
+\newline\textbf{Contingência.} Consultar registro técnico e complementar diagnóstico antes de nova tentativa.
+\newline\textbf{Responsável e residual.} Pesquisador, operação. Incidentes novos podem exigir investigação
+manual. \\[3pt]
+\textbf{SW-07}\newline Software\newline \(4\times 4=16\)\newline Alta &
+\textbf{Causa e consequência.} A interface apresenta disparo, estados ou controles divergentes dos casos de uso.
+\newline\textbf{Justificativa.} A auditoria v0.1 documentou divergências que podem comprometer a operação. A
+conferência documental confirmou a representação corrigida nos mockups v0.2. A nota inerente preserva a
+exposição antes dos controles.
+\newline\textbf{Prevenção ou mitigação.} Conferir controles, estado do lote e fluxo de configuração contra
+UC e sequências.
+\newline\textbf{Sinal de ativação.} Ação sem RF/UC, comparação final em lote incompleto ou divergência T02/T03.
+\newline\textbf{Contingência.} Sinalizar divergência, manter referência validada e submeter a cópia revisada
+à revisão.
+\newline\textbf{Responsável e residual.} Pesquisador, interface. A correção visual e as conexões estão
+documentadas. O clique em modo Apresentar aguarda conferência. O ensaio de uso do painel implementado
+pertence ao TCC II. \\[3pt]
+\textbf{PRJ-01}\newline Projeto\newline \(4\times 4=16\)\newline Alta &
+\textbf{Causa e consequência.} A implementação e a avaliação do TCC II se atrasam por dependências ou
+esforço maior que o previsto.
+\newline\textbf{Justificativa.} O cronograma reúne motor, piloto, integração e análise em sequência. Atraso
+pode comprometer a entrega final.
+\newline\textbf{Prevenção ou mitigação.} Planejar marcos incrementais e executar o piloto da baseline e das
+quatro condições antes do teste final.
+\newline\textbf{Sinal de ativação.} Marco vencido ou dependência com atraso registrado.
+\newline\textbf{Contingência.} Replanejar entregas com orientador e priorizar caminho crítico sem alterar
+protocolo sem decisão.
+\newline\textbf{Responsável e residual.} Pesquisador e orientador. Dependências do calendário acadêmico
+permanecem. \\[3pt]
+\textbf{PRJ-02}\newline Projeto\newline \(4\times 3=12\)\newline Alta &
+\textbf{Causa e consequência.} Versões antigas, links ou rótulos conflitantes são reutilizados como se
+fossem vigentes.
+\newline\textbf{Justificativa.} Há versões históricas e documentos integrados em caminhos diferentes. A
+divergência demanda revisão editorial.
+\newline\textbf{Prevenção ou mitigação.} Usar versões e caminhos do índice, com commits de referência e
+rótulos oficiais.
+\newline\textbf{Sinal de ativação.} Mesmo ID com significado divergente, referência histórica tratada como
+vigente ou link ausente.
+\newline\textbf{Contingência.} Registrar a mudança da remissão e guardar a referência anterior como
+histórica.
+\newline\textbf{Responsável e residual.} Pesquisador, documentação. Revisões futuras exigem nova
+conferência. \\[3pt]
+\textbf{PRJ-03}\newline Projeto\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Controle, métrica ou comparador entra no escopo sem decisão registrada.
+\newline\textbf{Justificativa.} Existem propostas e decisões em aberto. Entradas indevidas podem alterar
+cronograma ou desenho científico.
+\newline\textbf{Prevenção ou mitigação.} Vincular solicitação a requisito ou decisão D01--D08 antes de mudar
+escopo.
+\newline\textbf{Sinal de ativação.} Função, contraste alternativo ou alteração de protocolo sem decisão.
+\newline\textbf{Contingência.} Retirar da entrega corrente e submeter a proposta à coordenação.
+\newline\textbf{Responsável e residual.} Pesquisador e orientador. A decisão pode alterar prazo e
+prioridades. \\[3pt]
+\textbf{PRJ-04}\newline Projeto\newline \(4\times 4=16\)\newline Alta &
+\textbf{Causa e consequência.} Integração depende de mockup ou artefato sem parecer do commit efetivamente usado.
+\newline\textbf{Justificativa.} A exposição inerente decorre da dependência de evidência do mesmo artefato e
+versão para o aceite editorial. A revisão documental verificou as dependências da versão usada como
+referência.
+\newline\textbf{Prevenção ou mitigação.} Conferir integração, evidência e parecer para o mesmo commit.
+\newline\textbf{Sinal de ativação.} Ausência de parecer específico ou commit de revisão diferente.
+\newline\textbf{Contingência.} Manter evidência como aguardando revisão e planejar a integração com a base
+validada.
+\newline\textbf{Responsável e residual.} Pesquisador e verificador independente. Prazo de revisão permanece
+externo à equipe de elaboração. \\[3pt]
+\textbf{PRJ-05}\newline Projeto\newline \(3\times 4=12\)\newline Alta &
+\textbf{Causa e consequência.} Insumos ou instruções são insuficientes para outra pessoa reconstruir uma execução.
+\newline\textbf{Justificativa.} A reprodução depende de manifestos, ambiente e permissões locais. A ausência
+de um deles pode bloquear a réplica.
+\newline\textbf{Prevenção ou mitigação.} Registrar manifesto, ambientes, sementes, comandos e artefatos
+autorizados. Ensaiar reconstrução em outro diretório.
+\newline\textbf{Sinal de ativação.} Reexecução piloto sem insumo recuperável ou fora da tolerância registrada.
+\newline\textbf{Contingência.} Reconstituir a trilha, corrigir instruções e repetir ensaio autorizado.
+\newline\textbf{Responsável e residual.} Pesquisador, reprodução. Acesso local aos insumos continua
+necessário. \\[3pt]
+\textbf{PRJ-06}\newline Projeto\newline \(3\times 3=9\)\newline Moderada &
+\textbf{Causa e consequência.} Diagramas ou matrizes entram na monografia com escala ilegível, IDs
+divergentes ou referências quebradas.
+\newline\textbf{Justificativa.} A integração ainda está prevista e reúne formatos e fontes diferentes. A
+consequência é retrabalho editorial.
+\newline\textbf{Prevenção ou mitigação.} Mapear artefato a capítulo, seção, legenda e ID. Conferir diagramas
+vetoriais em escala de leitura.
+\newline\textbf{Sinal de ativação.} Ref cruzada ausente, figura cortada ou texto ilegível no PDF editorial.
+\newline\textbf{Contingência.} Corrigir composição e remissões na etapa de integração e recompilar.
+\newline\textbf{Responsável e residual.} Pesquisador, redação. Paginação final depende da estrutura
+editorial. \\[3pt]
+\end{longtable}
+\endgroup

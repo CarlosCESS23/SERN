@@ -1,0 +1,66 @@
+\chapter{Vistas dos diagramas UML}
+\label{ap:sern-uml}
+
+\section{Detalhamento do diagrama de classes}
+
+As Figuras~\ref{fig:sern-classes-dados}, \ref{fig:sern-classes-execucao},
+\ref{fig:sern-classes-treino} e~\ref{fig:sern-classes-avaliacao} detalham
+a visão geral da Figura~\ref{fig:sern-classes}. As vistas preservam a divisão
+por responsabilidade, a identificação das classes e as relações do modelo.
+
+\figuraSern{analise-projeto/figuras/SERN_diagrama_classes_dados_v01.pdf}
+    {Diagrama de classes, dados e partições do MIND-small}{fig:sern-classes-dados}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_diagrama_classes_execucao_v01.pdf}
+    {Diagrama de classes, execução e registros}{fig:sern-classes-execucao}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_diagrama_classes_treino_v01.pdf}
+    {Diagrama de classes, treino, reajuste e ranking}{fig:sern-classes-treino}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_diagrama_classes_avaliacao_v01.pdf}
+    {Diagrama de classes, avaliação e comparação}{fig:sern-classes-avaliacao}
+
+\clearpage
+\section{Sequência de configuração e treinamento}
+
+As vistas TR1 a TR4 detalham o fluxo da Subseção~\ref{subsec:sern-treino}.
+
+\figuraSern{analise-projeto/figuras/SERN_sequencia_treinamento_v01.pdf}
+    {TR1 --- Validação para disparo e registro da execução}{fig:sern-tr1}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_sequencia_treinamento_ajuste_v01.pdf}
+    {TR2 --- Treino inicial e validação interna}{fig:sern-tr2}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_sequencia_treinamento_reajuste_v01.pdf}
+    {TR3 --- Seleção, congelamento e reajuste final}{fig:sern-tr3}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_sequencia_treinamento_acompanhamento_v01.pdf}
+    {TR4 --- Acompanhamento e nova tentativa}{fig:sern-tr4}
+
+\clearpage
+\section{Sequência de avaliação e comparação}
+
+As vistas AV1 a AV4 compõem o segundo diagrama de sequência e detalham o
+fluxo da Subseção~\ref{subsec:sern-avaliacao}. A passagem de AV1 a AV2 delimita
+o acesso à relevância depois do ranking.
+
+\figuraSern{analise-projeto/figuras/SERN_sequencia_avaliacao_v01.pdf}
+    {AV1 --- Pontuação de teste e geração do ranking}{fig:sern-av1}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_sequencia_avaliacao_metricas_v01.pdf}
+    {AV2 --- Cálculo das métricas com rótulos segregados}{fig:sern-av2}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_sequencia_avaliacao_comparacao_v01.pdf}
+    {AV3 --- Pareamento, comparação fatorial e intervalos}{fig:sern-av3}
+
+\clearpage
+\figuraSern{analise-projeto/figuras/SERN_sequencia_avaliacao_consulta_v01.pdf}
+    {AV4 --- Consulta de resultados e exportação}{fig:sern-av4}

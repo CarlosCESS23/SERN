@@ -1,0 +1,37 @@
+\section{Casos de uso}
+\label{sec:sern-casos}
+
+A Figura~\ref{fig:sern-casos} delimita o sistema e identifica o Pesquisador
+como ator. As associações indicam sua participação. Os fluxos determinam a
+ordem e as condições em que as ações são realizadas. A preparação e a
+configuração antecedem o disparo. Na execução final, o motor inicia a avaliação
+após um reajuste válido e habilita a comparação ao reunir as quatro avaliações
+compatíveis por semente.
+
+\figuraSern{analise-projeto/figuras/SERN_casos_de_uso_v01.pdf}
+    {Diagrama de casos de uso do SERN}{fig:sern-casos}
+
+O Quadro~\ref{qua:sern-casos} identifica os objetivos e as associações
+funcionais de cada caso. O Apêndice~\ref{ap:sern-casos} especifica as entradas,
+os fluxos principais, alternativos e de exceção, as condições de sucesso e falha
+e os requisitos transversais.
+
+\begin{quadro}[H]
+    \centering
+    \caption{Finalidade dos casos de uso e vínculos funcionais}
+    \label{qua:sern-casos}
+    \small
+    \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+        \hline
+        \textbf{Caso} & \textbf{Finalidade} & \textbf{Vínculo} \\
+        \hline
+        UC01 & Preparar conjunto de dados. Validar origens, registrar o manifesto e segregar partições e rótulos. & RF01--RF03 \\
+        UC02 & Configurar experimento. Validar e registrar fatores, parâmetros, sementes e modo de execução. & RF04, RF05 \\
+        UC03 & Treinar modelo. Executar ajuste e validação e, no modo final, reajustar com escolhas congeladas. & RF05--RF07 \\
+        UC04 & Avaliar modelo. Ordenar listas completas e calcular métricas com os rótulos segregados. & RF08, RF09 \\
+        UC05 & Comparar configurações. Parear avaliações A--D e estimar contrastes e incerteza. & RF10, RF11 \\
+        UC06 & Consultar/exportar resultados. Recuperar histórico, rankings, métricas e evidências autorizadas. & RF07, RF11, RF12 \\
+        \hline
+    \end{tabularx}
+    \fonte{Elaboração própria (2026).}
+\end{quadro}

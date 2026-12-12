@@ -1,0 +1,69 @@
+\section{Protótipo do painel local}
+\label{sec:sern-interfaces}
+
+As seis visões apresentam a proposta de interface para o pesquisador. Os
+identificadores, valores, gráficos e estados são fictícios e servem para
+demonstrar como o sistema comunicaria o protocolo, o andamento e os resultados.
+A versão apresentada foi conferida quanto à estrutura e aos destinos
+configurados. O ensaio de cliques em modo de apresentação permanece pendente,
+sem impedir o uso das imagens como evidência do projeto visual.
+
+\clearpage
+\textbf{T01 --- Visão geral.} A Figura~\ref{fig:sern-t01} reúne as condições,
+as janelas temporais e as duas métricas previstas. O histórico vincula lotes,
+tentativas, sementes, estados e resultados disponíveis. A visão representa a
+consulta prevista em RF07 e RF11, com origem em UC03 e UC06.
+
+\figuraSern{../workers/worker5/mockups/revisados/01-visao-geral.png}
+    {T01 --- Visão geral e histórico experimental}{fig:sern-t01}
+
+\clearpage
+\textbf{T02 --- Configuração.} A Figura~\ref{fig:sern-t02} apresenta as origens
+\texttt{train} e \texttt{dev}, a validação dos quatro arquivos TSV e o
+manifesto de UC01 (RF01--RF03). Em UC02, o pesquisador seleciona modo e
+condições, informa parâmetros e confirma a configuração (RF04 e RF05).
+Fontes inválidas bloqueiam a confirmação, e o disparo fica em T03.
+
+\figuraSern{../workers/worker5/mockups/revisados/02-configuracao.png}
+    {T02 --- Fontes e configuração do experimento}{fig:sern-t02}
+
+\clearpage
+\textbf{T03 --- Execução.} A Figura~\ref{fig:sern-t03} demonstra o disparo de
+UC03 com configuração registrada, o progresso por condição, o registro da
+tentativa e o diagnóstico de falha, conforme RF06, RF07 e RNF04. UC04 mantém
+o acompanhamento enquanto o motor avalia os modelos. O exemplo em andamento
+mantém indisponível a comparação final do lote.
+
+\figuraSern{../workers/worker5/mockups/revisados/03-execucao.png}
+    {T03 --- Execução, registros e diagnóstico}{fig:sern-t03}
+
+\clearpage
+\textbf{T04 --- Resultados.} A Figura~\ref{fig:sern-t04} mostra um exemplo
+de lote concluído, com NDCG@10, Recall@10, sete contrastes, população $Q$,
+exclusões e denominadores (UC04 e UC05, RF09 e RF10). A faixa de incerteza
+indica o cálculo previsto de intervalos de confiança. Em UC06, a consulta
+preserva o vínculo com a execução e permite solicitar a exportação local de
+evidências autorizadas (RF11, RF12 e RNF08).
+
+\figuraSern{../workers/worker5/mockups/revisados/04-resultados.png}
+    {T04 --- Resultados comparativos e exportação de evidências}{fig:sern-t04}
+
+\clearpage
+\textbf{Rankings por impressão.} A subvisão de T04, na
+Figura~\ref{fig:sern-rankings}, permite inspecionar as posições dos mesmos
+candidatos em A--D, pela chave composta da impressão (RF11 e UC06). A captura
+ilustra cinco linhas de uma lista demonstrativa. RF08 determina que o motor
+gere a ordenação completa, cuja integridade será verificada no TCC~II.
+
+\figuraSern{../workers/worker5/mockups/revisados/05-rankings.png}
+    {Rankings por impressão, subvisão de T04}{fig:sern-rankings}
+
+\clearpage
+\textbf{Arquitetura proposta.} A representação complementar na
+Figura~\ref{fig:sern-interface-arquitetura} explica ao pesquisador como
+as entradas do painel e da linha de comando chegam ao motor e como a
+relevância entra somente após o ranking. Os contratos e as dependências
+formais são apresentados no diagrama da Figura~\ref{fig:sern-componentes}.
+
+\figuraSern{../workers/worker5/mockups/revisados/06-arquitetura.png}
+    {Visão complementar da arquitetura proposta para o painel}{fig:sern-interface-arquitetura}

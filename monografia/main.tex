@@ -108,6 +108,9 @@ brazilian
 		
 		% Nome exibido na legenda
 		\floatname{quadro}{Quadro}
+		\setpnumwidth{2.2em}
+		\setrmarg{3.2em}
+		\hypersetup{hidelinks}
 		
 		
 	\begin{document}
@@ -173,9 +176,12 @@ brazilian
 				%     \end{otherlanguage*}
 			% \end{resumo}
 		
-		% Descomentar estas listas se exigidas pelas orientacoes do curso.
-		% \listoffigures*
-		% \listoftables*
+		\listoffigures*
+		\clearpage
+		\listof{quadro}{Lista de quadros}
+		\clearpage
+		\listoftables*
+		\clearpage
 		
 		% SUMARIO
 		\pdfbookmark[0]{\contentsname}{toc}
@@ -200,7 +206,9 @@ brazilian
 		\chapter{Trabalhos Relacionados}
 		\input{trabalho/trabalho-relacionado.tex}
 		\chapter{Metodologia}
+		\label{cap:metodologia}
 		\input{metodologia/metodologia.tex}
+		\input{analise-projeto/analise-projeto.tex}
 		\chapter{Resultado Esperado}
 		\input{resultado/resultado-esperado.tex}
 		\input{resultado/conclusao-esperado.tex}
@@ -208,5 +216,11 @@ brazilian
 		% --------------------- POS-TEXTUAIS ---------------------
 		\postextual
 		\bibliography{referencias.bib}
-		
+		\begin{apendicesenv}
+			\input{analise-projeto/apendices/casos-de-uso.tex}
+			\input{analise-projeto/apendices/vistas-uml.tex}
+			\input{analise-projeto/apendices/riscos.tex}
+			\input{analise-projeto/apendices/rastreabilidade.tex}
+		\end{apendicesenv}
+
 	\end{document}

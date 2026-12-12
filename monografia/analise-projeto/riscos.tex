@@ -1,0 +1,56 @@
+\section{Riscos e mitigação}
+\label{sec:sern-riscos}
+
+A análise partiu dos cenários de falha do projeto, das dependências de
+implementação e das limitações científicas da metodologia. Foram registrados
+34 riscos inerentes distribuídos em dados, metodologia, recursos
+computacionais, software e projeto. A probabilidade $P$ varia de 1 (muito
+baixa) a 5 (muito alta), e o impacto $I$ varia de 1 (insignificante) a 5
+(crítico). O Quadro~\ref{qua:sern-prioridades} explicita as faixas de $P\times I$.
+Empates são ordenados por impacto decrescente e, depois, pelo identificador.
+A exposição inerente orienta a priorização antes dos controles. O risco
+residual descreve a exposição que pode persistir após a resposta e será
+reavaliado à luz das evidências obtidas.
+
+\begin{quadro}[H]
+    \centering
+    \caption{Faixas de prioridade da matriz de riscos}
+    \label{qua:sern-prioridades}
+    \begin{tabularx}{\linewidth}{@{}ll >{\raggedright\arraybackslash}X@{}}
+        \hline
+        \textbf{$P\times I$} & \textbf{Prioridade} & \textbf{Resposta de planejamento} \\
+        \hline
+        1--4 & Baixa & Monitorar nas revisões de fase. \\
+        5--9 & Moderada & Programar a verificação na etapa responsável. \\
+        10--16 & Alta & Planejar o controle antes da etapa exposta e atribuir responsável. \\
+        17--25 & Crítica & Verificar a barreira ou acionar a contingência antes de prosseguir com o resultado afetado. \\
+        \hline
+    \end{tabularx}
+    \fonte{Elaboração própria (2026).}
+\end{quadro}
+
+O vazamento temporal (MET-01) e a perda de comparabilidade (MET-03) são os
+dois riscos críticos, ambos com escore 20. A prevenção exige auditar janelas,
+origem dos atributos, histórico, vocabulário e congelamento antes do teste,
+além de manter objetivo, dimensão, critérios de seleção e orçamento
+comparáveis entre A--D. O uso indevido de rótulos (MET-02) é controlado pela
+projeção sem cliques em AV1 e pelo acesso segregado em AV2. Violações de
+isolamento, integridade das listas (DAT-05) ou governança (SW-05) bloqueiam
+o resultado afetado independentemente do escore preliminar.
+
+No piloto, medições de tempo, RAM e VRAM por etapa subsidiam o planejamento
+do lote, a avaliação de recursos e a eventual execução em CPU (COM-01 a COM-05).
+Sementes, versões, manifesto e registros por tentativa permitem reconstituir
+as condições de execução (COM-05, SW-03 e PRJ-05). O plano prevê replanejar
+marcos com o orientador em caso de atraso, preservando os controles do
+experimento (PRJ-01). A interface e seus vínculos com os casos de uso são
+acompanhados em SW-07. A adequação das evidências à versão usada na integração
+é acompanhada em PRJ-04.
+
+A esparsidade de menções tipadas (DAT-04), a exposição e a posição das notícias
+(MET-09) e o uso da hora registrada como aproximação (MET-10) limitam a
+interpretação mesmo quando o software seguir o protocolo. Conservar as listas,
+medir cobertura e explicitar o alcance das conclusões reduzem erros de
+interpretação. O Apêndice~\ref{ap:sern-riscos} apresenta as notas, os indicadores
+de ativação, a prevenção, a contingência, os responsáveis e o risco residual.
+Os controles operacionais serão verificados durante a implementação e o piloto.

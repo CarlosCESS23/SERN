@@ -1,0 +1,51 @@
+\section{Modelagem comportamental}
+\label{sec:sern-sequencias}
+
+As sequências UML mostram como o painel, a gestão de experimentos e os módulos
+do motor cooperam ao longo de dois fluxos. As interações síncronas retornam
+resultados ao chamador. O despacho da execução é assíncrono, permitindo ao
+pesquisador acompanhar o estado. Os fragmentos condicionais e os desvios
+documentam validações, falhas e a recuperação dos registros. As oito vistas
+integram os dois diagramas apresentados no Apêndice~\ref{ap:sern-uml}.
+
+\subsection{Configuração e treinamento}
+\label{subsec:sern-treino}
+
+Em TR1 (Figura~\ref{fig:sern-tr1}), o pesquisador aciona a execução em T03
+com um manifesto válido e uma configuração registrada em T02. UC01 e UC02
+descrevem a preparação dos insumos e a confirmação da configuração. A sequência
+usa esses registros como pré-condições, verifica seu vínculo e identifica o
+lote e a tentativa antes de iniciar o processamento.
+
+Em TR2 (Figura~\ref{fig:sern-tr2}), o treino inicial utiliza os pares da janela
+autorizada. A validação interna em listas completas orienta a seleção de
+hiperparâmetros e épocas pela NDCG@10. Os pares são fixos nas épocas e
+compartilhados entre condições por etapa e semente. O piloto se encerra após
+treino e validação. Na execução final, TR3 (Figura~\ref{fig:sern-tr3}) reinicia
+o treino na janela de reajuste com as escolhas congeladas, registra o modelo e
+encadeia a avaliação. TR4 (Figura~\ref{fig:sern-tr4}) informa estados e
+diagnósticos e permite identificar uma nova tentativa. A retomada por
+checkpoint depende da política D05. Os limites de recursos e a contingência
+CPU/GPU serão verificados no piloto previsto em D06.
+
+\subsection{Avaliação e comparação}
+\label{subsec:sern-avaliacao}
+
+AV1 (Figura~\ref{fig:sern-av1}) pontua a lista completa de candidatos com o
+modelo reajustado e congelado, ordenando-a por escore com desempate por ID.
+A projeção usada nessa etapa omite a relevância. AV2
+(Figura~\ref{fig:sern-av2}) reúne o ranking completo e os rótulos autorizados
+para calcular NDCG@10 e Recall@10. São registradas as exclusões e a média por
+impressão em $Q$, que requer candidatos e ao menos um clique. Se $Q$ estiver
+vazio, os rankings válidos permanecem disponíveis e as métricas são registradas
+como indisponíveis.
+
+AV3 (Figura~\ref{fig:sern-av3}) verifica se há avaliações A--D compatíveis
+quanto a semente, população, listas, relevância e protocolo. Produz os quatro
+contrastes simples, os dois efeitos médios e o contraste de interação previstos
+na Seção~\ref{sec:met-avaliacao}. Os intervalos percentílicos de 95\% usam
+bootstrap pareado por usuário, com reposição e preservação da multiplicidade
+dos sorteios. Uma condição faltante ou um pareamento inválido impede a
+comparação final. AV4 (Figura~\ref{fig:sern-av4}) recupera resultados e estados
+por ID, indica saídas parciais e trata a exportação local segundo as restrições
+de uso e compartilhamento do MIND-small.

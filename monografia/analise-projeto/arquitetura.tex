@@ -1,0 +1,51 @@
+\section{Arquitetura lógica e modelo estrutural}
+\label{sec:sern-arquitetura}
+
+O projeto prevê duas entradas para o mesmo motor experimental. O painel local
+do pesquisador tem Streamlit como tecnologia preferencial, e a linha de comando
+oferece acesso independente do painel. Ambas usam o contrato de \emph{Operação
+local}, provido pela gestão de experimentos, para validar origens, confirmar
+configurações, solicitar execução, consultar estados e pedir exportações.
+O motor será implementado em Python, com o núcleo neural em TensorFlow/Keras.
+
+A preparação valida os arquivos locais, produz o manifesto e oferece as
+projeções autorizadas em cada etapa. A gestão de experimentos coordena os
+módulos e registra seus estados. Treino, validação e reajuste usam o núcleo
+neural para aprender os parâmetros e registrar as escolhas. A pontuação usa
+o modelo congelado e candidatos sem rótulos. A preparação fornece os
+\emph{Rótulos do teste} separadamente ao cálculo de métricas. A comparação
+fatorial confere o pareamento antes de calcular efeitos e intervalos.
+
+A persistência local oferece o contrato de \emph{Registros e artefatos} para
+armazenar e recuperar configurações, estados e produtos de uma tentativa ou
+lote. A exportação lê desse contrato as saídas autorizadas. Na
+Figura~\ref{fig:sern-componentes}, a seta tracejada com triângulo vazado indica
+a realização de um contrato. As demais setas tracejadas partem do consumidor
+em direção à sua dependência. A forma física do adaptador entre painel e motor
+e o formato de armazenamento e exportação dependem de D02 e D04.
+
+\figuraSern{analise-projeto/figuras/SERN_diagrama_componentes_v01.pdf}
+    {Diagrama de componentes e contratos do SERN}{fig:sern-componentes}
+
+\subsection{Vistas do diagrama de classes}
+\label{subsec:sern-classes}
+
+A Figura~\ref{fig:sern-classes} apresenta a visão geral da estrutura. Cada lote
+referencia uma configuração registrada, vinculada ao manifesto de preparação.
+O lote reúne tentativas, e uma tentativa pode referenciar uma anterior sem
+reutilizar seu identificador. As avaliações preservam os rankings do teste e a
+comparação por semente referencia quatro avaliações compatíveis.
+
+\figuraSern{analise-projeto/figuras/SERN_diagrama_classes_v01.pdf}
+    {Diagrama de classes do SERN em visão geral}{fig:sern-classes}
+
+As quatro vistas de detalhe do Apêndice~\ref{ap:sern-uml} completam a mesma
+modelagem. A de dados (Figura~\ref{fig:sern-classes-dados}) trata de impressões,
+notícias, partições e relevância segregada. A de execução
+(Figura~\ref{fig:sern-classes-execucao}) relaciona configuração, condições,
+lotes, tentativas e os serviços de persistência e exportação. A de treino e
+ranking (Figura~\ref{fig:sern-classes-treino}) detalha modelos, seleção,
+reajuste e ordenação. A de avaliação (Figura~\ref{fig:sern-classes-avaliacao})
+mostra cálculo, população avaliável e análise fatorial. Nomes repetidos nessas
+vistas identificam a mesma classe. Atributos, operações, multiplicidades e
+relacionamentos estão representados nas vistas originais.
