@@ -27,15 +27,17 @@ O **TCC II** prevê a implementação e avaliação do motor em Python com Tenso
 - [Especificação v0.2 e requisitos RF/RNF](docs/requisitos/SERN_especificacao_software_requisitos_v02.md)
 - [Casos de uso e diagramas UML](docs/README.md#uml-e-casos-de-uso)
 - [Interfaces e mockups revisados](docs/README.md#interfaces-e-mockups)
+- [Riscos, rastreabilidade e lacunas](docs/README.md#riscos-rastreabilidade-e-lacunas)
+- [Relatórios das issues](docs/Relatorio/issues/)
+- [Fonte LaTeX da monografia](monografia/main.tex) e [guia de compilação](docs/processos/compilacao_monografia.md)
 - [Processos e inventário documental](docs/README.md#processos)
 
 ## Estrutura do repositório
 
 | Caminho | Conteúdo |
 | --- | --- |
-| [`docs/`](docs/) | Referências técnicas e índice por assunto. |
+| [`docs/`](docs/) | Requisitos, arquitetura, UML, interfaces, mockups, qualidade, relatórios e processos. |
 | [`monografia/`](monografia/) | Fonte LaTeX, figuras, bibliografia e versões em PDF do TCC. |
-| [`workers/`](workers/) | Instruções, relatórios, fontes UML, mockups e evidências de cada etapa. |
 | [`referencias/`](referencias/) | Parecer V6 do orientador e trabalho usado como referência de organização. |
 | [`.agents/`](.agents/) | Orientações aos agentes e procedimento de revisão independente. |
 

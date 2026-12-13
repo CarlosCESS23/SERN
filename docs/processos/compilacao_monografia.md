@@ -41,4 +41,4 @@ grep -Ei 'Repeated entry|There (was|were).*error message' main.blg
 grep -Ei 'undefined|Label\(s\) may have changed|^!' main.log
 ```
 
-O PDF deve existir, `main.blg` deve registrar o processamento de `referencias.bib` e a busca por erros, citações ou referências indefinidas deve ficar vazia. Na validação da Issue #16, o procedimento gerou 66 páginas e 25 referências bibliográficas. Os detalhes da execução constam no [relatório de saneamento](relatorio-saneamento-ressalvas-sern.md#compilação-latex).
+O PDF deve existir, `main.blg` deve registrar o processamento de `referencias.bib` e a busca por erros, citações ou referências indefinidas deve ficar vazia. Na validação da Issue #16, o procedimento gerou 66 páginas e 25 referências bibliográficas. Os detalhes da execução constam no [relatório de saneamento](../Relatorio/issues/relatorio-saneamento-ressalvas-sern.md#compilação-latex).
