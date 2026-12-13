@@ -8,18 +8,18 @@ As cinco vistas de classes descrevem um único modelo. A visão geral apresenta 
 
 | Figura | Conteúdo |
 | --- | --- |
-| [Classes — visão geral](../../workers/worker3/resultados/SERN_diagrama_classes_v01.svg) | Registro de configuração, lote, tentativa, modelo, avaliação e comparação. |
-| [Classes — dados do MIND-small](../../workers/worker3/resultados/SERN_diagrama_classes_dados_v01.svg) | Validação, manifesto, impressões, referências a notícias, menções tipadas e rótulos segregados. |
-| [Classes — execução e registros](../../workers/worker3/resultados/SERN_diagrama_classes_execucao_v01.svg) | Configuração, condições, lote, rastreio das tentativas, persistência e exportação. |
-| [Classes — treino e ranking](../../workers/worker3/resultados/SERN_diagrama_classes_treino_v01.svg) | Treino, seleção, reajuste, modelo TensorFlow/Keras e ordenação da lista completa. |
-| [Classes — avaliação e comparação](../../workers/worker3/resultados/SERN_diagrama_classes_avaliacao_v01.svg) | Métricas, população avaliável, pareamento e análise fatorial. |
-| [Componentes](../../workers/worker3/resultados/SERN_diagrama_componentes_v01.svg) | Entradas locais, responsabilidades do motor e contratos de dependência. |
+| [Classes — visão geral](../uml/DiagramClasse/SERN_diagrama_classes_v01.svg) | Registro de configuração, lote, tentativa, modelo, avaliação e comparação. |
+| [Classes — dados do MIND-small](../uml/DiagramClasse/SERN_diagrama_classes_dados_v01.svg) | Validação, manifesto, impressões, referências a notícias, menções tipadas e rótulos segregados. |
+| [Classes — execução e registros](../uml/DiagramClasse/SERN_diagrama_classes_execucao_v01.svg) | Configuração, condições, lote, rastreio das tentativas, persistência e exportação. |
+| [Classes — treino e ranking](../uml/DiagramClasse/SERN_diagrama_classes_treino_v01.svg) | Treino, seleção, reajuste, modelo TensorFlow/Keras e ordenação da lista completa. |
+| [Classes — avaliação e comparação](../uml/DiagramClasse/SERN_diagrama_classes_avaliacao_v01.svg) | Métricas, população avaliável, pareamento e análise fatorial. |
+| [Componentes](SERN_diagrama_componentes_v01.svg) | Entradas locais, responsabilidades do motor e contratos de dependência. |
 
 As figuras foram dimensionadas individualmente para A4 em retrato. A monografia usa margem esquerda de 30 mm e direita de 20 mm, dando 160 mm de largura de texto. Para inserir as figuras, use a visão geral no capítulo de projeto e coloque os detalhes na sequência ou no apêndice, conforme o espaço disponível. A figura de execução e registros ocupa cerca de 207 mm de altura a `\textwidth` e pode ficar em uma página de figuras. Para modelos maiores, a divisão por responsabilidade conserva as relações nas vistas relevantes e mantém a letra legível. [Configuração de página da monografia](../../monografia/main.tex#L48)
 
 O XeLaTeX usado na monografia aceita PDF vetorial via `graphicx`. Converta cada SVG selecionado para PDF com `rsvg-convert -f pdf -o figura.pdf figura.svg` e insira-o com `\includegraphics[width=\textwidth]{figura.pdf}`. Os SVGs são os originais destinados a essa conversão.
 
-As fontes editáveis estão em dois arquivos. O fonte de classes contém cinco blocos PlantUML nomeados e gera cinco SVGs em uma execução. [PlantUML de classes](../../workers/worker3/resultados/SERN_diagrama_classes_v01.puml) · [PlantUML de componentes](../../workers/worker3/resultados/SERN_diagrama_componentes_v01.puml)
+As fontes editáveis estão em dois arquivos. O fonte de classes contém cinco blocos PlantUML nomeados e gera cinco SVGs em uma execução. [PlantUML de classes](../uml/DiagramClasse/SERN_diagrama_classes_v01.puml) · [PlantUML de componentes](SERN_diagrama_componentes_v01.puml)
 
 ## 2. Classes e relações
 
@@ -84,7 +84,7 @@ O cálculo usa até dez posições e a lista ideal da mesma impressão para NDCG
 
 ## 5. Rastreabilidade
 
-Cada linha vincula um requisito funcional à operação correspondente do Worker 02 e aos elementos que a realizam. Os vínculos e telas seguem a § 10 da v0.2. [Casos de uso do Worker 02](../uml/SERN_casos_de_uso_especificacoes_v01.md)
+Cada linha vincula um requisito funcional à operação correspondente do Worker 02 e aos elementos que a realizam. Os vínculos e telas seguem a § 10 da v0.2. [Casos de uso do Worker 02](../uml/DiagramCasosUsos/SERN_casos_de_uso_especificacoes_v01.md)
 
 | Requisito | Caso de uso | Tela ou operação interna | Classes | Componente |
 | --- | --- | --- | --- | --- |

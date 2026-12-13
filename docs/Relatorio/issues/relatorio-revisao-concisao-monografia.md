@@ -4,7 +4,7 @@
 `docs/22-revisao-concisao-monografia` parte do merge `29289ce` da `main`, que
 contém `05a457c`, entrega da Issue #20 aprovada tecnicamente pelo Antigravity.
 Foram consultados o PDF das orientações de 25/11 disponibilizado pelo autor,
-o [Parecer V6](../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx),
+o [Parecer V6](../../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx),
 os pareceres independentes locais e os relatórios das
 [Issues #16](relatorio-saneamento-ressalvas-sern.md),
 [#18](relatorio-integracao-monografia-sern.md) e [#20](relatorio-adequacoes-cientificas-sern.md).
@@ -155,12 +155,12 @@ ensaios de implementação do TCC II continuam registrados separadamente.
 | Material | Localização |
 | --- | --- |
 | PDF candidato | `.ai-review/issue-22/monografia-candidata-tcc-i.pdf`, compilado dos fontes revisados. |
-| Monografia editável | [Documento principal](../../monografia/main.tex), fontes e bibliografia sob `monografia/`. |
-| PlantUML e vistas vetoriais | [Índice UML](../README.md#uml-e-casos-de-uso) e [vistas da monografia](../../monografia/analise-projeto/apendices/vistas-uml.tex). Os PlantUML estão nos resultados dos Workers 02–04. |
-| Mockups revisados | [Inventário de telas e links do Figma](../../workers/worker5/resultados/SERN_comparativo_antes_depois_v01.md). |
-| Riscos e mitigação | [Matriz oficial do Worker 06](../../workers/worker6/resultados/SERN_matriz_riscos_v01.md) e apêndice C (pp. 79–87). |
+| Monografia editável | [Documento principal](../../../monografia/main.tex), fontes e bibliografia sob `monografia/`. |
+| PlantUML e vistas vetoriais | [Índice UML](../../README.md#uml-e-casos-de-uso) e [vistas da monografia](../../../monografia/analise-projeto/apendices/vistas-uml.tex). Os PlantUML estão nos resultados dos Workers 02–04. |
+| Mockups revisados | [Inventário de telas e links do Figma](../../interfaces/SERN_comparativo_antes_depois_v01.md). |
+| Riscos e mitigação | [Matriz oficial do Worker 06](../../qualidade/SERN_matriz_riscos_v01.md) e apêndice C (pp. 79–87). |
 | Inspeção do MIND-small | § 4.2 (pp. 19–21) e síntese abaixo. |
-| Especificação dos modelos | §§ 4.4–4.5 (pp. 23–31), Quadro 5 e [requisitos](../requisitos/SERN_especificacao_software_requisitos_v02.md). |
+| Especificação dos modelos | §§ 4.4–4.5 (pp. 23–31), Quadro 5 e [requisitos](../../requisitos/SERN_especificacao_software_requisitos_v02.md). |
 | Cronograma | § 4.8 (pp. 37–38), Quadro 7. |
 | Recomendações do orientador | [Tabela de atendimento](tabela-atendimento-orientador.md). |
 

@@ -1,6 +1,6 @@
 # SERN — Matriz de rastreabilidade da interface
 
-**Versão** — v0.1, 10 de dezembro de 2026. Os vínculos funcionais e as telas seguem a § 10 da v0.2. A matriz distingue a evidência visível, sua ausência na captura e as operações internas que podem sustentar a informação mostrada. Cada captura é identificada pelo número e título registrados no inventário. [Especificação oficial v0.2](../requisitos/SERN_especificacao_software_requisitos_v02.md) · [Inventário e análise](../../workers/worker5/resultados/SERN_auditoria_mockups_v01.md)
+**Versão** — v0.1, 10 de dezembro de 2026. Os vínculos funcionais e as telas seguem a § 10 da v0.2. A matriz distingue a evidência visível, sua ausência na captura e as operações internas que podem sustentar a informação mostrada. Cada captura é identificada pelo número e título registrados no inventário. [Especificação oficial v0.2](../requisitos/SERN_especificacao_software_requisitos_v02.md) · [Inventário e análise](auditoria/SERN_auditoria_mockups_v01.md)
 
 ## 1. Elementos, operações e cobertura
 
@@ -47,4 +47,4 @@
 | UC05 — Comparar configurações | RF10–RF11, T04 | Sete contrastes conferidos na ilustração. IC, semente e disponibilidade global ainda precisam de representação. Capturas 03 e 04. |
 | UC06 — Consultar e exportar resultados | RF07, RF11, RF12, T01 e T04 | Consulta ilustrada, histórico e exportação sem controle visível. Capturas 01, 04 e 05. |
 
-As oito dimensões RNF01–RNF08 aparecem nos vínculos aplicáveis. A avaliação de usabilidade, integridade metodológica, persistência e desempenho como propriedades do software depende da implementação. [Pendências e propostas](../../workers/worker5/resultados/SERN_pendencias_mockups_v01.md) · [Verificações e limitações](../../workers/worker5/resultados/relatorio-validacao-ui.md)
+As oito dimensões RNF01–RNF08 aparecem nos vínculos aplicáveis. A avaliação de usabilidade, integridade metodológica, persistência e desempenho como propriedades do software depende da implementação. [Pendências e propostas](auditoria/SERN_pendencias_mockups_v01.md) · [Verificações e limitações](../Relatorio/historico-workers/relatorio-validacao-ui.md)

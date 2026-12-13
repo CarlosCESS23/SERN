@@ -1,6 +1,6 @@
 # SERN — Especificação das sequências
 
-**Versão** — v0.1, 10 de dezembro de 2026. **Escopo** — projeto do comportamento do SERN para o TCC II. A issue #5 usa a especificação oficial v0.2 e os artefatos dos Workers 02 e 03. A base `5fcf086` da `main` já contém a modelagem estrutural incorporada pelo PR #4. [Issue #5](https://github.com/CarlosCESS23/SERN/issues/5) · [Especificação v0.2](../requisitos/SERN_especificacao_software_requisitos_v02.md) · [Modelagem estrutural](../arquitetura/SERN_modelagem_estrutural_v01.md)
+**Versão** — v0.1, 10 de dezembro de 2026. **Escopo** — projeto do comportamento do SERN para o TCC II. A issue #5 usa a especificação oficial v0.2 e os artefatos dos Workers 02 e 03. A base `5fcf086` da `main` já contém a modelagem estrutural incorporada pelo PR #4. [Issue #5](https://github.com/CarlosCESS23/SERN/issues/5) · [Especificação v0.2](../../requisitos/SERN_especificacao_software_requisitos_v02.md) · [Modelagem estrutural](../../arquitetura/SERN_modelagem_estrutural_v01.md)
 
 ## 1. Diagramas e notação
 
@@ -8,18 +8,18 @@ As figuras são vistas de dois diagramas UML de sequência. Os quadros `ref` rem
 
 | Diagrama | Vista | Interação |
 | --- | --- | --- |
-| 01 | [TR1 — Disparo do treinamento](../../workers/worker4/resultados/SERN_sequencia_treinamento_v01.svg) | Validação da configuração e dos dados, registro do lote e disparo assíncrono. |
-| 01 | [TR2 — Ajuste e validação](../../workers/worker4/resultados/SERN_sequencia_treinamento_ajuste_v01.svg) | Inicialização neural, pares, épocas, validação interna, progresso e falhas. |
-| 01 | [TR3 — Seleção e reajuste final](../../workers/worker4/resultados/SERN_sequencia_treinamento_reajuste_v01.svg) | Congelamento de escolhas, reajuste, registro do artefato e encadeamento da avaliação. |
-| 01 | [TR4 — Acompanhamento e nova tentativa](../../workers/worker4/resultados/SERN_sequencia_treinamento_acompanhamento_v01.svg) | Consulta ao estado e solicitação de nova tentativa. |
-| 02 | [AV1 — Pontuação e ranking](../../workers/worker4/resultados/SERN_sequencia_avaliacao_v01.svg) | Avaliação automática após o reajuste válido e ordem das listas completas. |
-| 02 | [AV2 — Métricas do teste](../../workers/worker4/resultados/SERN_sequencia_avaliacao_metricas_v01.svg) | Acesso à relevância após o ranking, cálculo, exclusões e persistência. |
-| 02 | [AV3 — Comparação fatorial](../../workers/worker4/resultados/SERN_sequencia_avaliacao_comparacao_v01.svg) | Pareamento, contrastes, intervalos e diagnóstico de incompatibilidade. |
-| 02 | [AV4 — Consulta e exportação](../../workers/worker4/resultados/SERN_sequencia_avaliacao_consulta_v01.svg) | Estados, resultados disponíveis e geração de pacote autorizado. |
+| 01 | [TR1 — Disparo do treinamento](SERN_sequencia_treinamento_v01.svg) | Validação da configuração e dos dados, registro do lote e disparo assíncrono. |
+| 01 | [TR2 — Ajuste e validação](SERN_sequencia_treinamento_ajuste_v01.svg) | Inicialização neural, pares, épocas, validação interna, progresso e falhas. |
+| 01 | [TR3 — Seleção e reajuste final](SERN_sequencia_treinamento_reajuste_v01.svg) | Congelamento de escolhas, reajuste, registro do artefato e encadeamento da avaliação. |
+| 01 | [TR4 — Acompanhamento e nova tentativa](SERN_sequencia_treinamento_acompanhamento_v01.svg) | Consulta ao estado e solicitação de nova tentativa. |
+| 02 | [AV1 — Pontuação e ranking](SERN_sequencia_avaliacao_v01.svg) | Avaliação automática após o reajuste válido e ordem das listas completas. |
+| 02 | [AV2 — Métricas do teste](SERN_sequencia_avaliacao_metricas_v01.svg) | Acesso à relevância após o ranking, cálculo, exclusões e persistência. |
+| 02 | [AV3 — Comparação fatorial](SERN_sequencia_avaliacao_comparacao_v01.svg) | Pareamento, contrastes, intervalos e diagnóstico de incompatibilidade. |
+| 02 | [AV4 — Consulta e exportação](SERN_sequencia_avaliacao_consulta_v01.svg) | Estados, resultados disponíveis e geração de pacote autorizado. |
 
 As setas cheias representam chamadas síncronas, as tracejadas representam retornos e a seta aberta de TR1 representa o despacho assíncrono. O Painel recebe o ID do lote registrado e pode consultar o processamento pela interface local. `alt` distingue caminhos, `opt` exige a condição indicada, `loop` repete o trecho e `break` encerra a interação corrente quando a guarda é verdadeira. Em TR2, o encerramento afeta a tentativa representada. A forma de conexão entre o painel e o motor depende de D02.
 
-Os dois fontes devem ficar no mesmo diretório. O fonte de avaliação usa o bloco de estilo do fonte de treinamento. [Fonte de treinamento](../../workers/worker4/resultados/SERN_sequencia_treinamento_v01.puml) · [Fonte de avaliação](../../workers/worker4/resultados/SERN_sequencia_avaliacao_v01.puml)
+Os dois fontes devem ficar no mesmo diretório. O fonte de avaliação usa o bloco de estilo do fonte de treinamento. [Fonte de treinamento](SERN_sequencia_treinamento_v01.puml) · [Fonte de avaliação](SERN_sequencia_avaliacao_v01.puml)
 
 ## 2. Participantes e correspondência estrutural
 
@@ -38,7 +38,7 @@ O Pesquisador é o ator externo dos casos de uso. As demais linhas de vida corre
 | Persistência local | Registros e artefatos, `RepositorioExperimental` | Grava configuração, estados e artefatos válidos e fornece resultados recuperáveis por ID. |
 | Exportação | `ExportadorEvidencias` | Aplica as restrições de conteúdo e registra o vínculo do pacote com a execução ou lote. |
 
-O Treinador usa o ranking de validação e o cálculo de métricas de validação como parte da operação encapsulada em TR2. AV2 mostra separadamente o acesso ao contrato de rótulos do teste. [Diagrama de componentes do Worker 03](../../workers/worker3/resultados/SERN_diagrama_componentes_v01.svg) · [Casos de uso](SERN_casos_de_uso_especificacoes_v01.md)
+O Treinador usa o ranking de validação e o cálculo de métricas de validação como parte da operação encapsulada em TR2. AV2 mostra separadamente o acesso ao contrato de rótulos do teste. [Diagrama de componentes do Worker 03](../../arquitetura/SERN_diagrama_componentes_v01.svg) · [Casos de uso](../DiagramCasosUsos/SERN_casos_de_uso_especificacoes_v01.md)
 
 ## 3. Diagrama 01 — Treinamento
 
@@ -62,7 +62,7 @@ O Treinador usa o ranking de validação e o cálculo de métricas de validaçã
 
 **Consulta e exportação.** Em AV4, o Pesquisador consulta estados, avaliações e comparações por lote ou tentativa. A inspeção local do ranking usa origem e ID da impressão. T04 distingue resultados parciais dos concluídos. A exportação solicitada pelo Pesquisador em T04 lê os registros disponíveis, inclui contrastes e intervalos finalizados e aplica RNF08. O pacote padrão exclui ZIPs, TSVs, textos originais, históricos e identificadores de usuário dos registros brutos. Falha de leitura, conteúdo restrito ou destino indisponível gera diagnóstico e preserva o pacote anterior.
 
-A matriz A–D mantém histórico em todas as condições, hora registrada em B/D e menções notícia–entidade tipadas em C/D. [Metodologia do TCC](../../monografia/metodologia/metodologia.tex) · [Especificação v0.2, §§ 4–5 e 8](../requisitos/SERN_especificacao_software_requisitos_v02.md)
+A matriz A–D mantém histórico em todas as condições, hora registrada em B/D e menções notícia–entidade tipadas em C/D. [Metodologia do TCC](../../../monografia/metodologia/metodologia.tex) · [Especificação v0.2, §§ 4–5 e 8](../../requisitos/SERN_especificacao_software_requisitos_v02.md)
 
 ## 5. Rastreabilidade
 
@@ -96,4 +96,4 @@ RF01 e RF02 são dependências de UC01 com evidência em TR1, que verifica a dis
 
 A monografia usa A4 em retrato com 160 mm de largura útil. As oito vistas foram preparadas para uma caixa de até 160 × 215 mm, com espaço para legenda e fonte. As vistas TR1 e AV1 podem abrir as respectivas sequências no capítulo de projeto. As demais podem acompanhar o texto ou ficar no apêndice, com remissão aos quadros `ref`.
 
-Para XeLaTeX, converta o SVG em PDF vetorial com `rsvg-convert -f pdf -o figura.pdf figura.svg` e use `\includegraphics[width=\textwidth,height=215mm,keepaspectratio]{figura.pdf}`. A conversão de cada figura nessa escala foi verificada separadamente da edição da monografia. [Configuração de página da monografia](../../monografia/main.tex#L48)
+Para XeLaTeX, converta o SVG em PDF vetorial com `rsvg-convert -f pdf -o figura.pdf figura.svg` e use `\includegraphics[width=\textwidth,height=215mm,keepaspectratio]{figura.pdf}`. A conversão de cada figura nessa escala foi verificada separadamente da edição da monografia. [Configuração de página da monografia](../../../monografia/main.tex#L48)

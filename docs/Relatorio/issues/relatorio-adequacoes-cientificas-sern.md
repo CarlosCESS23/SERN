@@ -3,7 +3,7 @@
 **12/12/2026 · [Issue #20](https://github.com/CarlosCESS23/SERN/issues/20).** A branch
 `docs/20-adequacoes-cientificas-sern` parte de `23111b3` em `main`, com a integração
 da Issue #18 pelo PR #19. As adequações seguem as §§ 4.1–4.2 e 8 do
-[Parecer V6](../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx),
+[Parecer V6](../../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx),
 a auditoria acadêmica independente e o [relatório da Issue #18](relatorio-integracao-monografia-sern.md).
 
 ## Alterações e evidências
@@ -12,8 +12,8 @@ A coluna Página usa a numeração impressa. O índice físico do PDF é uma pá
 
 | Pendência | Alteração | Arquivo/Seção | Página | Evidência | Situação |
 | --- | --- | --- | --- | --- | --- |
-| INC-01 · P1-07 | Hipótese nula específica e ligação com a análise estatística | [Problema de pesquisa](../../monografia/introducao/problema-pesquisa.tex) § 1.1.1 e [metodologia](../../monografia/metodologia/metodologia.tex) § 4.6.3 | 11 e 57–59 | $H_{0,\mathrm{interação}}\colon I=0$, Eq. (4.18), estimativas em $Q$, interpretação de sinais e ICs | Formulação incorporada. Confirmação acadêmica e decisões de inferência em D07. |
-| INC-02 · P1-01 | Justificativa da referência neural e proposta para o comparador opcional | Metodologia §§ 4.5.1 e 4.5.7 e [bibliografia](../../monografia/referencias.bib) | 48–49, 53–54 e 87 | Núcleo comum por produto interno, perda logística pareada, fundamento em Rendle et al. (2009) e viabilidade a medir | Justificativa incorporada. Proposta sobre popularidade em D07. |
+| INC-01 · P1-07 | Hipótese nula específica e ligação com a análise estatística | [Problema de pesquisa](../../../monografia/introducao/problema-pesquisa.tex) § 1.1.1 e [metodologia](../../../monografia/metodologia/metodologia.tex) § 4.6.3 | 11 e 57–59 | $H_{0,\mathrm{interação}}\colon I=0$, Eq. (4.18), estimativas em $Q$, interpretação de sinais e ICs | Formulação incorporada. Confirmação acadêmica e decisões de inferência em D07. |
+| INC-02 · P1-01 | Justificativa da referência neural e proposta para o comparador opcional | Metodologia §§ 4.5.1 e 4.5.7 e [bibliografia](../../../monografia/referencias.bib) | 48–49, 53–54 e 87 | Núcleo comum por produto interno, perda logística pareada, fundamento em Rendle et al. (2009) e viabilidade a medir | Justificativa incorporada. Proposta sobre popularidade em D07. |
 | INC-03 · P1-02 | Candidatos, sementes, parada, regra de busca e plano do piloto | Metodologia §§ 4.5.7, 4.7.1 e 4.8.2 | 54, 59–61 e 64–65 | Quadro 11, validação em 14/11, reajuste com épocas fixadas e medições planejadas para o TCC II | Planejamento incorporado. D06 continua aberta. |
 
 ## Hipótese de interação e justificativa do modelo
@@ -79,12 +79,12 @@ no ambiente do TCC II.
 | D06 | Candidatos, orçamento, sementes, seleção e recorte do piloto documentados | Validar as escolhas operacionais com o orientador após o piloto, incluindo lote, dispositivo, custo, tolerância numérica e limites. Definir a ordem determinística dos IDs para desempates no ranking e o tratamento de entradas de treino sem par válido, se houver. |
 | D07 | Formulação da hipótese nula específica e proposta de preservar o escopo do fatorial registradas | Confirmar a redação, a opção por testes formais, a família de contrastes e a correção para testes múltiplos. Holm segue previsto para testes múltiplos, se adotados. Confirmar a proposta sobre popularidade. Se aprovado, o comparador é externo ao fatorial. |
 
-A [especificação v0.2](../requisitos/SERN_especificacao_software_requisitos_v02.md)
+A [especificação v0.2](../../requisitos/SERN_especificacao_software_requisitos_v02.md)
 já prevê em RF05, RF06, RF09, RF10, RNF01, RNF02 e RNF05 os registros do ajuste,
 pareamento, métricas, análise e validação de recursos. Seus critérios de
 aceite continuam aplicáveis no TCC II. As mitigações MET-01 a MET-08 e
-COM-01 a COM-05 da [matriz de riscos](../../workers/worker6/resultados/SERN_matriz_riscos_v01.md),
-os vínculos da [matriz de rastreabilidade](../../workers/worker6/resultados/SERN_matriz_rastreabilidade_final_v01.md)
+COM-01 a COM-05 da [matriz de riscos](../../qualidade/SERN_matriz_riscos_v01.md),
+os vínculos da [matriz de rastreabilidade](../../qualidade/SERN_matriz_rastreabilidade_final_v01.md)
 e as etapas M1–M5 continuam coerentes com os controles. O índice de `docs/`
 inclui este relatório e atualiza as referências de linha deslocadas.
 
@@ -101,7 +101,7 @@ inclui este relatório e atualiza as referências de linha deslocadas.
 
 Executou-se `python3 docs/processos/compilar_monografia.py` na base e na
 edição atualizada, com XeLaTeX e BibTeX (TeX Live 2026) e o contorno local
-do abnTeX2 descrito no [procedimento de compilação](compilacao_monografia.md).
+do abnTeX2 descrito no [procedimento de compilação](../../processos/compilacao_monografia.md).
 
 | Indicador | Base | Edição atualizada |
 | --- | ---: | ---: |

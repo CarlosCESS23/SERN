@@ -1,14 +1,14 @@
 # SERN — Especificação dos casos de uso
 
-**Versão da modelagem** — v0.1, 10 de dezembro de 2026. **Base oficial** — especificação do Worker 01 v0.2, §§ 4–10 e decisões D01–D08. Este documento descreve o comportamento projetado para o SERN no TCC I. [Especificação de software e requisitos](../requisitos/SERN_especificacao_software_requisitos_v02.md)
+**Versão da modelagem** — v0.1, 10 de dezembro de 2026. **Base oficial** — especificação do Worker 01 v0.2, §§ 4–10 e decisões D01–D08. Este documento descreve o comportamento projetado para o SERN no TCC I. [Especificação de software e requisitos](../../requisitos/SERN_especificacao_software_requisitos_v02.md)
 
 ## 1. Fronteira e decisões UML
 
 O **Pesquisador** opera o SERN, ferramenta local para conduzir e consultar o experimento. As elipses representam os seis casos de uso da § 10 da v0.2. As associações representam a participação do Pesquisador, inclusive ao acompanhar a avaliação e consultar a comparação. Os gatilhos e a ordem das etapas são descritos nos fluxos. Por isso, o diagrama usa associações simples e dispensa relações `«include»` e `«extend»`. Particionamento, pontuação, cálculo de métricas e reamostragem são ações internas dos fluxos em que ocorrem.
 
-O pesquisador indica os dados, configura e inicia a execução. O modo piloto usa treino e validação. Na execução final, o motor encadeia a avaliação após o reajuste válido e calcula a comparação quando há avaliações A–D compatíveis por semente. O pesquisador acompanha essas etapas e solicita a exportação. O núcleo neural usa Python com TensorFlow/Keras. As telas **T01 — Painel e histórico**, **T02 — Configuração**, **T03 — Execução** e **T04 — Resultados** representam o painel local previsto. Streamlit é a preferência tecnológica registrada para o painel. [Base oficial, §§ 4–6, 10 e 13](../requisitos/SERN_especificacao_software_requisitos_v02.md)
+O pesquisador indica os dados, configura e inicia a execução. O modo piloto usa treino e validação. Na execução final, o motor encadeia a avaliação após o reajuste válido e calcula a comparação quando há avaliações A–D compatíveis por semente. O pesquisador acompanha essas etapas e solicita a exportação. O núcleo neural usa Python com TensorFlow/Keras. As telas **T01 — Painel e histórico**, **T02 — Configuração**, **T03 — Execução** e **T04 — Resultados** representam o painel local previsto. Streamlit é a preferência tecnológica registrada para o painel. [Base oficial, §§ 4–6, 10 e 13](../../requisitos/SERN_especificacao_software_requisitos_v02.md)
 
-[Fonte PlantUML](../../workers/worker2/resultados/SERN_casos_de_uso_v01.puml) · [Diagrama SVG](../../workers/worker2/resultados/SERN_casos_de_uso_v01.svg)
+[Fonte PlantUML](SERN_casos_de_uso_v01.puml) · [Diagrama SVG](SERN_casos_de_uso_v01.svg)
 
 ## 2. Casos de uso
 
@@ -180,7 +180,7 @@ O pesquisador indica os dados, configura e inicia a execução. O modo piloto us
 
 ## 3. Matriz de rastreabilidade
 
-Os vínculos abaixo reproduzem as associações da v0.2, § 10. Os códigos AC apontam para os critérios das §§ 8–9, previstos para o TCC II. A coluna de controles indica onde o motor gera a evidência exibida ou recuperada pelo Pesquisador. [Requisitos, critérios e rastreabilidade da v0.2](../requisitos/SERN_especificacao_software_requisitos_v02.md)
+Os vínculos abaixo reproduzem as associações da v0.2, § 10. Os códigos AC apontam para os critérios das §§ 8–9, previstos para o TCC II. A coluna de controles indica onde o motor gera a evidência exibida ou recuperada pelo Pesquisador. [Requisitos, critérios e rastreabilidade da v0.2](../../requisitos/SERN_especificacao_software_requisitos_v02.md)
 
 | UC | RF | RNF | Telas | Operações e controles rastreados | Critérios funcionais |
 | --- | --- | --- | --- | --- | --- |

@@ -9,9 +9,9 @@
 
 | Outras fontes consultadas | Trechos e uso |
 | --- | --- |
-| [Instruções do Worker 02](../INSTRUCOES_WORKER_02_SERN.md) | Leitura integral para confirmar o escopo, as entregas e a precedência das fontes. |
+| [Instruções do Worker 02](INSTRUCOES_WORKER_02_SERN.md) | Leitura integral para confirmar o escopo, as entregas e a precedência das fontes. |
 | [Especificação v0.1](https://github.com/CarlosCESS23/SERN/blob/6ac95a047e3ec2b1a60fca4c77fbf379961f3561/workers/worker1/resultados/SERN_especificacao_software_requisitos_v01.md) | Leitura integral na etapa inicial. Comparação com a v0.2 para identificar a atualização e confirmar a continuidade de requisitos, critérios e protocolo. |
-| [Relatório do Worker 01](../../worker1/resultados/relatorio-worker-01.md) | O histórico registra a revisão tecnológica. A § 13 registra a adoção da v0.2, seu SHA-256 e o alcance da atualização. |
+| [Relatório do Worker 01](relatorio-worker-01.md) | O histórico registra a revisão tecnológica. A § 13 registra a adoção da v0.2, seu SHA-256 e o alcance da atualização. |
 | [Parecer V6 do orientador](../../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx), de 9 de dezembro de 2026 | Consulta textual às §§ 5.1–5.4 e ao checklist § 8 P0. A § 5.2 define o conteúdo mínimo das descrições e sugere os seis casos de uso. |
 | [TalentHire FASE 1 rev. 1](../../../referencias/TCC_TalentHire_FASE1_rev1.docx) | Consulta textual à § 3.3.1 e ao Apêndice A para referência de organização da fronteira e dos fluxos. |
 | [Metodologia do TCC I](../../../monografia/metodologia/metodologia.tex) | Conferência dos trechos sobre delineamento, dados, partições, condições, avaliação, incerteza e interface nas §§ 4.1, 4.3, 4.5, 4.6 e 4.8.2. |
@@ -31,13 +31,13 @@ Modelar o comportamento do SERN acessível ao Pesquisador e disponibilizar uma r
 
 ## 4. Arquivos entregues e verificação de existência
 
-Os quatro arquivos estão em `workers/worker2/resultados/`.
+Os quatro arquivos foram entregues originalmente em `workers/worker2/resultados/`. A tabela aponta para os caminhos atuais.
 
 | Arquivo | Conteúdo | Verificado? |
 | --- | --- | --- |
-| [SERN_casos_de_uso_especificacoes_v01.md](../../../docs/uml/SERN_casos_de_uso_especificacoes_v01.md) | Decisões UML, seis especificações textuais, matriz UC/RF/RNF/tela e critérios de aceite. | Sim. Presença, estrutura, cobertura e referências. |
-| [SERN_casos_de_uso_v01.puml](SERN_casos_de_uso_v01.puml) | Fonte editável de um diagrama de casos de uso. | Sim. Presença, sintaxe e correspondência com o SVG. |
-| [SERN_casos_de_uso_v01.svg](SERN_casos_de_uso_v01.svg) | Renderização vetorial de 701 × 515, com texto selecionável. | Sim. Presença, XML, reprodução e inspeção visual. |
+| [SERN_casos_de_uso_especificacoes_v01.md](../../uml/DiagramCasosUsos/SERN_casos_de_uso_especificacoes_v01.md) | Decisões UML, seis especificações textuais, matriz UC/RF/RNF/tela e critérios de aceite. | Sim. Presença, estrutura, cobertura e referências. |
+| [SERN_casos_de_uso_v01.puml](../../uml/DiagramCasosUsos/SERN_casos_de_uso_v01.puml) | Fonte editável de um diagrama de casos de uso. | Sim. Presença, sintaxe e correspondência com o SVG. |
+| [SERN_casos_de_uso_v01.svg](../../uml/DiagramCasosUsos/SERN_casos_de_uso_v01.svg) | Renderização vetorial de 701 × 515, com texto selecionável. | Sim. Presença, XML, reprodução e inspeção visual. |
 | [relatorio-worker-02.md](relatorio-worker-02.md) | Relatório de execução e verificação. | Sim. Presença, 12 seções e links locais. |
 
 ## 5. Matriz de atendimento
@@ -51,7 +51,7 @@ Os quatro arquivos estão em `workers/worker2/resultados/`.
 | UC05 | RF10, RF11 | RNF03, RNF06, RNF07 | T04 | Pareamento, sete contrastes, intervalos e bloqueio de lotes incompletos ou incompatíveis. | Conferido no projeto |
 | UC06 | RF07, RF11, RF12 | RNF01, RNF03, RNF04, RNF06–RNF08 | T01, T04 | Histórico, inspeção por impressão, exportação com vínculo e diagnóstico de falhas. | Conferido no projeto |
 
-A matriz detalhada e os critérios transversais estão na § 3 das [especificações textuais](../../../docs/uml/SERN_casos_de_uso_especificacoes_v01.md). Os critérios AC descrevem ensaios da implementação no TCC II. O status nesta tabela refere-se à conferência documental.
+A matriz detalhada e os critérios transversais estão na § 3 das [especificações textuais](../../uml/DiagramCasosUsos/SERN_casos_de_uso_especificacoes_v01.md). Os critérios AC descrevem ensaios da implementação no TCC II. O status nesta tabela refere-se à conferência documental.
 
 ## 6. Revisão técnica de UML
 

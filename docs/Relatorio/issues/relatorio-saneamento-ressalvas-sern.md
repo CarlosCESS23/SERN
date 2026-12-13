@@ -4,10 +4,10 @@
 
 | Ressalva | Estado anterior | Ação realizada | Evidência | Estado final |
 | --- | --- | --- | --- | --- |
-| Referência visual da matriz | Mockups v0.1 usados na síntese | Atualizadas as 20 linhas para a referência v0.2 e recalculada a cobertura | [Matriz consolidada](../../workers/worker6/resultados/SERN_matriz_rastreabilidade_final_v01.md#leitura-da-cobertura) | Resolvida |
-| Verificação dos casos de uso | Vínculos de UC em AR | Aplicada a verificação independente de UC01–UC06. RF08, RNF02 e RNF07 têm justificativa individual para interface NA | [Casos de uso](../uml/SERN_casos_de_uso_especificacoes_v01.md) e auditoria §§ 1, 2.2 e 2.5 | Resolvida |
-| SW-07 e PRJ-04 | Revisões documentais apresentadas como pendentes | Atualizadas as evidências da auditoria e conferida a pontuação dos 34 registros | [Matriz de riscos](../../workers/worker6/resultados/SERN_matriz_riscos_v01.md#evidências-de-sw-07-e-prj-04) | Resolvida |
-| LAC-01 a LAC-07 | Encaminhamentos propostos com base na referência histórica | Consolidados os estados documentais das sete lacunas, com vínculos para os PNGs e para as decisões do TCC II | [Relatório de lacunas](../../workers/worker6/resultados/SERN_relatorio_lacunas_v01.md) | Resolvida |
+| Referência visual da matriz | Mockups v0.1 usados na síntese | Atualizadas as 20 linhas para a referência v0.2 e recalculada a cobertura | [Matriz consolidada](../../qualidade/SERN_matriz_rastreabilidade_final_v01.md#leitura-da-cobertura) | Resolvida |
+| Verificação dos casos de uso | Vínculos de UC em AR | Aplicada a verificação independente de UC01–UC06. RF08, RNF02 e RNF07 têm justificativa individual para interface NA | [Casos de uso](../../uml/DiagramCasosUsos/SERN_casos_de_uso_especificacoes_v01.md) e auditoria §§ 1, 2.2 e 2.5 | Resolvida |
+| SW-07 e PRJ-04 | Revisões documentais apresentadas como pendentes | Atualizadas as evidências da auditoria e conferida a pontuação dos 34 registros | [Matriz de riscos](../../qualidade/SERN_matriz_riscos_v01.md#evidências-de-sw-07-e-prj-04) | Resolvida |
+| LAC-01 a LAC-07 | Encaminhamentos propostos com base na referência histórica | Consolidados os estados documentais das sete lacunas, com vínculos para os PNGs e para as decisões do TCC II | [Relatório de lacunas](../../qualidade/SERN_relatorio_lacunas_v01.md) | Resolvida |
 | Geometria e camadas do Figma | Conferência registrada nas exportações da Issue #10 | Lidos os 12 frames no arquivo oficial, reexportados os PNGs e conferidos textos, vetores e instâncias | [Evidência dos frames](#figma) | Resolvida |
 | Navegação em Apresentar | Destinos registrados na revisão anterior | Conferidos destinos, variantes e vínculos internos pela API. Navegador indisponível para executar cliques | [Conferência e roteiro](#interações-do-protótipo) | Aguardando verificação manual |
 | Compilação LaTeX | Colisão no BibTeX 0.99e | Reproduzida a falha e validado o contorno local com `BIBINPUTS` | [Compilação LaTeX](#compilação-latex) | Resolvida por procedimento reproduzível |
@@ -25,7 +25,7 @@ A união de P e N coincide exatamente com `RF01–RF07`, `RF09–RF12`, `RNF01`,
 
 ## Figma
 
-A API autenticada do Figma retornou os 12 frames da página `0:1`. Todos têm 1.440 px de largura, com originais em `y=0`, cópias com prefixo `REVISADO` em `y=1480` e mesmo X por par. O menor intervalo entre as fileiras é 470 px, e o intervalo horizontal entre quadros é 64 px. As 12 reexportações coincidiram em tamanho e FNV-1a de 32 bits com os PNGs do Git. Os originais foram comparados às capturas integrais `revisados/antes/`. [Arquivo oficial](https://www.figma.com/design/GVVTs8AxIAo8tAJcEnh9l0/Sem-t%C3%ADtulo?node-id=0-1) · [Dimensões, evidências visuais e SHA-256 da Issue #10](../../workers/worker5/resultados/SERN_comparativo_antes_depois_v01.md)
+A API autenticada do Figma retornou os 12 frames da página `0:1`. Todos têm 1.440 px de largura, com originais em `y=0`, cópias com prefixo `REVISADO` em `y=1480` e mesmo X por par. O menor intervalo entre as fileiras é 470 px, e o intervalo horizontal entre quadros é 64 px. As 12 reexportações coincidiram em tamanho e FNV-1a de 32 bits com os PNGs do Git. Os originais foram comparados às capturas integrais `revisados/antes/`. [Arquivo oficial](https://www.figma.com/design/GVVTs8AxIAo8tAJcEnh9l0/Sem-t%C3%ADtulo?node-id=0-1) · [Dimensões, evidências visuais e SHA-256 da Issue #10](../../interfaces/SERN_comparativo_antes_depois_v01.md)
 
 | Visão | Original → revisado | X (px) | Altura original → revisada (px) | Textos originais → revisados | Vetores originais → revisados |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -69,7 +69,7 @@ Ambiente Fedora 45, TeX Live 2026, XeTeX `0.999998`, BibTeX `0.99e`, Kpathsea `6
 | Arquivo de opções já sem a colisão | `BIBINPUTS=<diretório-com-opções-sem-colisão>: python3 docs/processos/compilar_monografia.py` | Código 0 e 66 páginas. O script compilou sem gerar nova cópia de compatibilidade |
 | Bibliografia e referências cruzadas | `pdfinfo main.pdf`, inspeção de `main.aux`, `main.bbl`, `main.blg` e `main.log`, extração com `pdftotext` | 25 chaves bibliográficas e 28 destinos de referências cruzadas conferidos. Nenhuma citação ou referência indefinida no log final e nenhum erro de BibTeX. As duas compilações bem-sucedidas produziram texto extraído e `.bbl` idênticos |
 
-O PDF foi gerado com `abntex2-alf.bst` e os fontes acadêmicos da base. Permaneceram avisos de versão e de depreciação do LaTeX, avisos tipográficos e um aviso de objeto de página do `xdvipdfmx`. O contorno tem escopo de processo e nenhum arquivo do TeX Live foi modificado. [Guia de reprodução](compilacao_monografia.md)
+O PDF foi gerado com `abntex2-alf.bst` e os fontes acadêmicos da base. Permaneceram avisos de versão e de depreciação do LaTeX, avisos tipográficos e um aviso de objeto de página do `xdvipdfmx`. O contorno tem escopo de processo e nenhum arquivo do TeX Live foi modificado. [Guia de reprodução](../../processos/compilacao_monografia.md)
 
 ## Verificação da entrega documental
 

@@ -6,13 +6,13 @@
 - **Produto proposto** — SERN, Sistema Experimental de Recomendação de Notícias. Worker 01.
 - **Versão** — v0.1, revisão tecnológica de 10 de dezembro de 2026.
 - **Estado** — proposta para revisão. Os critérios descrevem verificações a executar no TCC II.
-- **Relatório de execução** — [relatorio-worker-01.md](relatorio-worker-01.md).
+- **Relatório de execução** — [relatorio-worker-01.md](../../Relatorio/historico-workers/relatorio-worker-01.md).
 
 ## 2. Fontes e versões
 
 | Ref. | Fonte efetivamente consultada | Uso nesta especificação |
 | --- | --- | --- |
-| O | [Ordem de Trabalho do Worker 01](../INSTRUCOES_WORKER_01_SERN.md), leitura integral | Escopo, IDs, entregáveis e critérios desta etapa. |
+| O | [Ordem de Trabalho do Worker 01](../../Relatorio/historico-workers/INSTRUCOES_WORKER_01_SERN.md), leitura integral | Escopo, IDs, entregáveis e critérios desta etapa. |
 | V | [Parecer V6 do orientador](../../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx), de 09/12/2026, especialmente §§ 3, 4, 5.1–5.4, 6, 8 e 9 | Exigências de projeto de software e continuidade do TCC I. |
 | M | [TCC I, compilação local main.pdf](../../../monografia/main.pdf), 66 páginas, 09/12/2026 às 18h43 em Manaus. §§ 1.1.1, 1.3, 4.2–4.8 e caps. 5–6, com conferência no [LaTeX da metodologia](https://github.com/CarlosCESS23/SERN/blob/047683c4c20eefc428d3051fba02f1441d31c8a5/monografia/metodologia/metodologia.tex) | Referência do protocolo científico e localizadores das alterações propostas. A numeração citada é a impressa. |
 | M0 | Exportação local com o nome-base citado no parecer, PDF de 66 páginas, às 18h23 | Contraprova de versão. A cópia local está sem extensão. A comparação textual com M revelou diferenças de composição em fórmulas e na Figura 9, sem divergência identificada nas regras do protocolo ou na exclusão da interface gráfica. |

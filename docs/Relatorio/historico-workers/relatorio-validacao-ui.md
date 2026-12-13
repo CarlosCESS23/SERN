@@ -12,9 +12,9 @@
 | Fonte | Evidência de versão e uso |
 | --- | --- |
 | [Especificação oficial v0.2](https://github.com/CarlosCESS23/SERN/blob/6ac95a047e3ec2b1a60fca4c77fbf379961f3561/workers/worker1/resultados/SERN_especificacao_software_requisitos_v02.md) | SHA-256 `489a4d86e01fbb673085d0244e8ffcf24e02a0c46ec0198e57755f03cc8a1bbd`. §§ 4–10 e 13 usados para protocolo, arquitetura, requisitos, vínculos e decisões abertas. |
-| [Casos de uso e diagrama do Worker 02](../../../docs/uml/SERN_casos_de_uso_especificacoes_v01.md) | UC01–UC06 e telas T01–T04. A fronteira e o papel do Pesquisador foram confrontados com o [diagrama do Worker 02](../../worker2/resultados/SERN_casos_de_uso_v01.svg). |
-| [Modelagem estrutural do Worker 03](../../../docs/arquitetura/SERN_modelagem_estrutural_v01.md) | Commit `4d5a72a` integrado pelo [PR #4](https://github.com/CarlosCESS23/SERN/pull/4). Contrato de operação local, separação de componentes, tentativa e resultados. |
-| [Sequências do Worker 04](../../../docs/uml/SERN_especificacao_sequencias_v01.md) | Commit `423ce0a` integrado pelo [PR #6](https://github.com/CarlosCESS23/SERN/pull/6). TR1–TR4 e AV1–AV4 conferidos para disparo, avaliação automática, consulta, falhas e exportação. |
+| [Casos de uso e diagrama do Worker 02](../../uml/DiagramCasosUsos/SERN_casos_de_uso_especificacoes_v01.md) | UC01–UC06 e telas T01–T04. A fronteira e o papel do Pesquisador foram confrontados com o [diagrama do Worker 02](../../uml/DiagramCasosUsos/SERN_casos_de_uso_v01.svg). |
+| [Modelagem estrutural do Worker 03](../../arquitetura/SERN_modelagem_estrutural_v01.md) | Commit `4d5a72a` integrado pelo [PR #4](https://github.com/CarlosCESS23/SERN/pull/4). Contrato de operação local, separação de componentes, tentativa e resultados. |
+| [Sequências do Worker 04](../../uml/DiagramSequencial/SERN_especificacao_sequencias_v01.md) | Commit `423ce0a` integrado pelo [PR #6](https://github.com/CarlosCESS23/SERN/pull/6). TR1–TR4 e AV1–AV4 conferidos para disparo, avaliação automática, consulta, falhas e exportação. |
 | [Metodologia do TCC](../../../monografia/metodologia/metodologia.tex) | Alinhamento da issue #1 incorporado pelo [PR #2](https://github.com/CarlosCESS23/SERN/pull/2). Confirmados TensorFlow/Keras, painel local proposto, cortes experimentais, métricas e bootstrap pareado. |
 | [Parecer V6](../../../referencias/Parecer_Orientacoes_TCC_I_Carlos_Souza_V6.docx) | § 5.4, que prevê pelo menos quatro mockups identificados e coerentes com os casos de uso. |
 | [AGENTS](../../../.agents/AGENTS.md) e [guia GitFlow](../../../.agents/Skill/GUIA_GITFLOW_AGENTES.md) | Branch isolada, escopo de commit, revisão independente e descrição do PR em caminho local excluído do índice. |
@@ -32,9 +32,9 @@ A integração das três dependências foi conferida na história Git da base. O
 
 | Entregável | Conteúdo |
 | --- | --- |
-| [SERN_auditoria_mockups_v01.md](SERN_auditoria_mockups_v01.md) | Inventário, análise por visão, aritmética ilustrativa e parecer técnico. |
-| [SERN_matriz_rastreabilidade_ui_v01.md](../../../docs/interfaces/SERN_matriz_rastreabilidade_ui_v01.md) | Elementos, requisitos, casos de uso, estados de cobertura e evidência. |
-| [SERN_pendencias_mockups_v01.md](SERN_pendencias_mockups_v01.md) | Quatorze divergências ou alinhamentos classificados e condições de conferência. |
+| [SERN_auditoria_mockups_v01.md](../../interfaces/auditoria/SERN_auditoria_mockups_v01.md) | Inventário, análise por visão, aritmética ilustrativa e parecer técnico. |
+| [SERN_matriz_rastreabilidade_ui_v01.md](../../interfaces/SERN_matriz_rastreabilidade_ui_v01.md) | Elementos, requisitos, casos de uso, estados de cobertura e evidência. |
+| [SERN_pendencias_mockups_v01.md](../../interfaces/auditoria/SERN_pendencias_mockups_v01.md) | Quatorze divergências ou alinhamentos classificados e condições de conferência. |
 | [relatorio-validacao-ui.md](relatorio-validacao-ui.md) | Atividades, provas, testes e limites desta auditoria. |
 
 A descrição local do PR está em `.ai-review/issue-7/PR.md`.
