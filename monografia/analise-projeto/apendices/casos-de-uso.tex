@@ -1,16 +1,13 @@
 \chapter{Descrições completas dos casos de uso}
 \label{ap:sern-casos}
 
-As descrições detalham os fluxos do Pesquisador e do motor a partir das
-associações apresentadas na Figura~\ref{fig:sern-casos}. Os critérios de
-aceite do Apêndice~\ref{ap:sern-rastreabilidade} orientam a verificação futura.
+O Pesquisador é o ator dos seis casos da Figura~\ref{fig:sern-casos}. Os critérios de aceite estão no Apêndice~\ref{ap:sern-rastreabilidade}.
 
 
 \section{UC01 --- Preparar conjunto de dados}
 \label{uc:sern-uc01}
 
-\textbf{Objetivo.} Validar as origens do MIND-small e obter partições rastreáveis. \textbf{Ator.}
-Pesquisador. \textbf{Gatilho.} Indica as duas pastas de origem em T02. \textbf{Pré-condição.} Dispõe de
+\textbf{Objetivo.} Validar as origens do MIND-small e obter partições rastreáveis. \textbf{Gatilho.} Indica as duas pastas de origem em T02. \textbf{Pré-condição.} Dispõe de
 acesso local de leitura às distribuições.
 
 \textbf{Entradas e validações.} Cada origem \texttt{train} ou \texttt{dev} fornece \texttt{behaviors.tsv} e
@@ -21,6 +18,8 @@ ID original. O mesmo ID em origens distintas, históricos vazios e anotações v
 \textbf{Fluxo principal}
 
 \begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{Pesquisador} --- Indica em T02 as pastas correspondentes a \texttt{train} e \texttt{dev}.
     \item \textbf{SERN} --- Identifica os dois arquivos por origem, registra as referências e valida
     estrutura, chaves, horários, menções e vínculos às notícias.
@@ -34,6 +33,8 @@ ID original. O mesmo ID em origens distintas, históricos vazios e anotações v
 \textbf{Fluxos alternativos e de exceção}
 
 \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{UC01-A1, passo 2.} Origem distinta com ID coincidente, histórico vazio ou anotações
     vazias. O SERN conserva o registro conforme o protocolo e continua no passo 3 após concluir a validação.
     \item \textbf{UC01-E1, passos 2--3.} Origem ausente, TSV ilegível, campo truncado, data inválida ou
@@ -59,7 +60,7 @@ avaliável é definida em UC04.
 \label{uc:sern-uc02}
 
 \textbf{Objetivo.} Registrar uma configuração válida e reproduzível para execução individual ou para o lote
-A--D. \textbf{Ator.} Pesquisador. \textbf{Gatilho.} Abre a configuração em T02 após preparar os dados.
+A--D. \textbf{Gatilho.} Abre a configuração em T02 após preparar os dados.
 \textbf{Pré-condição.} Manifesto válido de UC01.
 
 \textbf{Entradas e validações.} Referência ao manifesto, modo da execução, condições, sementes, dimensão
@@ -70,6 +71,8 @@ tipadas por título ou resumo e D combina hora e menções.
 \textbf{Fluxo principal}
 
 \begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{Pesquisador} --- Abre a configuração associada às partições preparadas.
     \item \textbf{SERN} --- Apresenta os períodos, o protocolo e a matriz de fatores de A--D.
     \item \textbf{Pesquisador} --- Define condições, modo, sementes e controles de busca e execução.
@@ -83,6 +86,8 @@ tipadas por título ou resumo e D combina hora e menções.
 \textbf{Fluxos alternativos e de exceção}
 
 \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{UC02-A1, passos 3--4.} Seleção parcial compatível com o protocolo de execução. O SERN
     identifica as condições escolhidas e o caráter não fatorial da seleção. Continua no passo 5.
     \item \textbf{UC02-A2, passo 1.} O pesquisador parte de uma configuração registrada e altera parâmetros.
@@ -107,7 +112,7 @@ escolhas congeladas em UC03.
 \label{uc:sern-uc03}
 
 \textbf{Objetivo.} Iniciar e acompanhar o treino, a validação e, na execução final, o reajuste, com
-identificação e histórico por tentativa. \textbf{Ator.} Pesquisador. \textbf{Gatilho.} Inicia em T03 a
+identificação e histórico por tentativa. \textbf{Gatilho.} Inicia em T03 a
 execução de uma configuração registrada. \textbf{Pré-condições.} Partições válidas, configuração de UC02 e
 ambiente local disponível.
 
@@ -119,6 +124,8 @@ compartilhados entre as condições correspondentes e ficam fixos durante as ép
 \textbf{Fluxo principal --- execução final}
 
 \begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{Pesquisador} --- Seleciona a configuração registrada e inicia a execução em T03.
     \item \textbf{SERN} --- Confere entradas e modo, identifica lote e tentativas e publica os estados
     iniciais em T03.
@@ -135,6 +142,8 @@ compartilhados entre as condições correspondentes e ficam fixos durante as ép
 \textbf{Fluxos alternativos e de exceção}
 
 \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{UC03-A1, passo 4.} Modo piloto. O SERN registra os resultados de treino e validação e
     encerra o processamento piloto. O pesquisador consulta os registros no passo 6. O teste final permanece
     reservado.
@@ -167,7 +176,7 @@ confere reabertura do histórico, IDs distintos e preservação de versões vál
 \label{uc:sern-uc04}
 
 \textbf{Objetivo.} Acompanhar a avaliação final e obter rankings e métricas vinculados ao modelo reajustado.
-\textbf{Ator.} Pesquisador. \textbf{Gatilho.} Após solicitar a execução final em T03, o pesquisador
+\textbf{Gatilho.} Após solicitar a execução final em T03, o pesquisador
 acompanha a etapa de avaliação que o motor encadeia ao reajuste. \textbf{Pré-condições.} Modelo reajustado e
 congelado, configuração congelada e partição de teste válida.
 
@@ -180,6 +189,8 @@ condições previstas.
 \textbf{Fluxo principal}
 
 \begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{SERN} --- Após UC03, verifica o vínculo do modelo reajustado e congelado às escolhas e
     prepara as entradas de pontuação sem rótulos do teste.
     \item \textbf{Pesquisador} --- Acompanha estado e andamento da avaliação em T03.
@@ -197,6 +208,8 @@ condições previstas.
 \textbf{Fluxos alternativos e de exceção}
 
 \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{UC04-A1, passo 4.} Impressão sem candidatos ou sem clique. O SERN registra o motivo da
     exclusão de \texttt{Q}. Para \texttt{Q} não vazio, continua no passo 5 com o denominador correspondente.
     \item \textbf{UC04-E1, passo 1.} Reajuste inválido ou ausente, configuração descongelada ou partição
@@ -225,7 +238,7 @@ vazio.
 \label{uc:sern-uc05}
 
 \textbf{Objetivo.} Consultar os efeitos fatoriais e seus intervalos, calculados a partir de avaliações
-comparáveis. \textbf{Ator.} Pesquisador. \textbf{Gatilho.} O motor recebe as avaliações compatíveis de A--D
+comparáveis. \textbf{Gatilho.} O motor recebe as avaliações compatíveis de A--D
 por semente e disponibiliza o resultado da análise em T04. O pesquisador abre os resultados do lote.
 \textbf{Pré-condições.} Quatro avaliações pareáveis com população avaliável, listas, regras, relevâncias e
 protocolo compatíveis e agrupamento por usuário disponível.
@@ -237,6 +250,8 @@ reamostragem.
 \textbf{Fluxo principal}
 
 \begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{SERN} --- Verifica a completude de A--D e o pareamento por métrica, semente e chave da
     impressão. Confere protocolo, listas, relevâncias, \texttt{Q} e disponibilidade dos agrupamentos.
     \item \textbf{SERN} --- Calcula, para cada métrica, os contrastes simples \textbf{B-A}, \textbf{D-C},
@@ -254,6 +269,8 @@ reamostragem.
 \textbf{Fluxos alternativos e de exceção}
 
 \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{UC05-A1, passo 1.} Lote ainda incompleto. O SERN identifica as avaliações já disponíveis
     como parciais, mantém a comparação indisponível e encerra a verificação atual. O motor retorna ao passo
     1 quando as avaliações requeridas ficam disponíveis.
@@ -278,7 +295,7 @@ AC-RF11 confere a apresentação, incluindo a distinção de resultados parciais
 \label{uc:sern-uc06}
 
 \textbf{Objetivo.} Recuperar estados, rankings, métricas e análises e exportar evidências autorizadas e
-reabríveis. \textbf{Ator.} Pesquisador. \textbf{Gatilho.} Seleciona um lote ou execução no histórico T01 e,
+reabríveis. \textbf{Gatilho.} Seleciona um lote ou execução no histórico T01 e,
 conforme a evidência disponível, consulta ou solicita a exportação em T04. \textbf{Pré-condições.} Registro
 local recuperável. A consulta detalhada depende da disponibilidade de rankings. A exportação depende de
 conteúdo autorizado e destino local gravável.
@@ -290,6 +307,8 @@ verifica o estado e a procedência do resultado e aplica as restrições de cont
 \textbf{Fluxo principal}
 
 \begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{Pesquisador} --- Abre T01 e seleciona uma execução ou lote.
     \item \textbf{SERN} --- Recupera a configuração, tentativas, estados, diagnósticos e artefatos
     disponíveis, mantendo os vínculos com seus registros de origem.
@@ -307,6 +326,8 @@ verifica o estado e a procedência do resultado e aplica as restrições de cont
 \textbf{Fluxos alternativos e de exceção}
 
 \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
     \item \textbf{UC06-A1, após o passo 4.} O pesquisador encerra a consulta sem solicitar exportação. A
     consulta é concluída.
     \item \textbf{UC06-A2, passos 2--4.} Lote incompleto ou avaliação parcial. O SERN identifica estados e

@@ -1,174 +1,19 @@
 \section{Delineamento da Pesquisa}
 \label{sec:met-delineamento}
 
-Esta pesquisa caracteriza-se, quanto à natureza, como aplicada, por investigar um problema relacionado à utilização de diferentes fontes de informação em sistemas de recomendação. Quanto à abordagem, classifica-se como quantitativa, uma vez que a avaliação será realizada por meio de métricas numéricas e procedimentos de análise estatística.
+A pesquisa é aplicada, quantitativa e predominantemente explicativa. A etapa exploratória caracterizou as bases candidatas. A etapa experimental usará registros de interações já coletados para avaliar offline o desempenho preditivo. O fatorial \(2 \times 2\) combina presença e ausência do contexto temporal e da informação semântico-relacional. O histórico e as listas de candidatos são comuns a A--D. A impressão é a unidade de avaliação.
 
-Quanto aos objetivos, a investigação apresenta caráter predominantemente explicativo, ao buscar examinar as contribuições individuais e combinadas da incorporação de informações contextuais e conhecimento semântico-relacional sobre a qualidade das recomendações.
-
-O estudo também contempla uma etapa exploratória, destinada à identificação, caracterização e análise preliminar dos conjuntos de dados disponíveis.
-Em relação aos procedimentos, será adotado um delineamento experimental
-computacional com avaliação offline, fundamentado na utilização de registros de interações previamente coletados.
-
-Com isso, a pesquisa apresenta caráter empírico, pois suas conclusões serão fundamentadas em evidências obtidas por meio da implementação, execução e avaliação de modelos computacionais.
-
-O experimento será estruturado segundo um delineamento fatorial \(2 \times 2\), considerando dois fatores: a utilização de informações contextuais e a utilização de conhecimento semântico-relacional.
-
-Cada fator apresentará dois níveis, correspondentes à presença ou à ausência da respectiva fonte de informação.
-
-A combinação desses fatores resultará em quatro configurações experimentais: \textbf{(A)} histórico de interações; \textbf{(B)} histórico de interações acrescido de contexto; \textbf{(C)} histórico de interações acrescido de conhecimento semântico-relacional; e \textbf{(D)} histórico de interações combinado com ambas as fontes adicionais.
-
-A unidade principal de avaliação será a impressão registrada no MIND-small, correspondente a uma lista de notícias expostas a um usuário em determinado instante.
-
-Para cada impressão, as quatro configurações deverão ordenar os mesmos itens candidatos, utilizando os respectivos rótulos de clique como referência para avaliar a qualidade do ranking produzido.
-
-O histórico de interações permanecerá como fonte de informação comum às quatro configurações.
-
-Será preservada uma arquitetura de referência compartilhada, permitindo a incorporação independente dos componentes contextual e semântico-relacional.
-
-As configurações serão treinadas separadamente, sob condições comparáveis de preparação, treinamento e avaliação, buscando reduzir fatores de confusão na interpretação dos resultados.
-
-A investigação buscará examinar a contribuição individual de cada fator e verificar a existência de possíveis efeitos de interação entre contexto e conhecimento semântico-relacional.
-Não será pressuposta a superioridade de qualquer configuração, considerando que a incorporação de novas informações poderá produzir ganhos, perdas ou diferenças não conclusivas.
-
-A avaliação será realizada no domínio de recomendação de notícias, utilizando o conjunto de dados MIND-small.
-
-A tarefa experimental consistirá na reordenação das notícias expostas em cada impressão, considerando os históricos de interação, as informações contextuais e os vínculos semântico-relacionais disponíveis.
-
-A utilização de outros conjuntos
-de dados poderá ser considerada
-como ampliação posterior da pesquisa,
-desde que não comprometa a execução
-do experimento principal. Como instrumento da investigação, será desenvolvido um protótipo experimental capaz de preparar os dados, executar as quatro configurações propostas, produzir rankings de notícias e registrar os resultados obtidos.
-
-O protótipo não terá como finalidade reproduzir integralmente uma plataforma comercial, mas permitir a execução controlada e reproduzível do experimento.
-
-
-A Figura~\ref{fig:met-fluxo} apresenta a organização geral das etapas previstas para a execução do experimento computacional.
-
-\begin{figure}[htbp]
-	\centering
-	\caption{Fluxo geral da metodologia experimental}
-	\label{fig:met-fluxo}
-	
-	\begin{tikzpicture}[
-		bloco/.style={
-			draw,
-			rounded corners=3pt,
-			minimum width=3.4cm,
-			minimum height=1.2cm,
-			text width=3cm,
-			align=center,
-			font=\small
-		},
-		seta/.style={
-			-{Stealth[length=2.5mm]},
-			thick
-		}
-		]
-		
-		\node[bloco] (dados) at (0,0)
-		{Conjunto de dados\\MIND-small};
-		
-		\node[bloco] (prep) at (4.1,0)
-		{Preparação e\\particionamento};
-		
-		\node[bloco] (repr) at (8.2,0)
-		{Representações\\das informações};
-		
-		\node[bloco] (config) at (8.2,-2.5)
-		{Configurações\\A, B, C e D};
-		
-		\node[bloco] (ranking) at (4.1,-2.5)
-		{Treinamento e\\reordenação};
-		
-		\node[bloco] (avaliacao) at (0,-2.5)
-		{Avaliação e\\análise estatística};
-		
-		\draw[seta] (dados) -- (prep);
-		\draw[seta] (prep) -- (repr);
-		\draw[seta] (repr) -- (config);
-		\draw[seta] (config) -- (ranking);
-		\draw[seta] (ranking) -- (avaliacao);
-		
-	\end{tikzpicture}
-	
-	\par\smallskip
-	{\raggedright\footnotesize
-		Fonte: elaboração própria.\par}
-\end{figure}
-
-Os resultados serão analisados
-considerando as características
-do conjunto de dados MIND-small,
-os procedimentos de avaliação
-e as limitações das representações
-utilizadas.
-
-Por se tratar de uma avaliação
-computacional com dados previamente
-coletados, as conclusões estarão
-relacionadas ao desempenho preditivo
-dos modelos nas condições investigadas,
-não implicando necessariamente efeitos
-sobre a satisfação dos usuários
-em ambientes reais.
+O SERN, descrito no Capítulo~\ref{cap:sern-projeto}, apoiará a execução desse protocolo no TCC II. A comparação considerará ganhos, perdas ou resultados inconclusivos, nas condições de exposição observadas.
 
 \section{Seleção e Caracterização do Conjunto de Dados}
 \label{sec:met-selecao}
 
-A seleção do conjunto de dados constitui uma etapa fundamental para a viabilidade da pesquisa, uma vez que o delineamento experimental proposto depende da disponibilidade de registros de interação, informações contextuais e conhecimento semântico-relacional associado aos itens.
-
-A escolha não se fundamentou exclusivamente na quantidade de registros ou na utilização prévia das bases em estudos científicos. Foram consideradas a qualidade e a disponibilidade das informações, sua adequação à tarefa de recomendação e a possibilidade de implementar as quatro configurações experimentais sob condições comparáveis.
-
-Após a inspeção preliminar dos conjuntos de dados Amazon-Book, Last-FM, MIND-small e LDOS-CoMoDa, o MIND-small foi selecionado como conjunto de dados principal da pesquisa. 
-
-
-A escolha considerou a disponibilidade
-de registros de impressão, históricos
-de interação, informações temporais,
-listas de notícias candidatas e vínculos
-tipados de menção entre notícias e
-entidades identificadas nos títulos
-e resumos.
-
-
-
-Essas características permitem estabelecer
-uma tarefa de reordenação de notícias
-com condições comparáveis de avaliação
-para as quatro configurações experimentais.
-
-
+A inspeção comparou Amazon-Book, Last-FM, LDOS-CoMoDa e MIND-small quanto às fontes necessárias ao fatorial e à possibilidade de avaliá-las em condições equivalentes.
 
 \subsection{Critérios de seleção}
 \label{subsec:met-criterios}
 
-Para a seleção do conjunto de dados, foram considerados critérios relacionados à disponibilidade, à qualidade e à estrutura das informações necessárias à pesquisa, buscando assegurar a viabilidade do delineamento experimental proposto.
-
-O primeiro critério correspondeu à existência de registros de interação entre usuários e itens, permitindo construir uma configuração de referência baseada no histórico de
-interações. Também foi considerada a possibilidade de identificar os usuários,
-os itens e os eventos que constituem a tarefa de recomendação.
-
-O segundo critério considerou a disponibilidade de variáveis contextuais associadas às interações ou às consultas de recomendação.
-Essas variáveis deveriam possuir significado identificável e apresentar relação justificável com a tarefa investigada.  Especial atenção foi dedicada ao momento de disponibilidade das informações, de modo a distinguir atributos conhecidos antes da recomendação daqueles derivados de eventos posteriores.
-
-
-O terceiro critério correspondeu à disponibilidade de conhecimento semântico-relacional associado aos itens. Foram considerados a existência de entidades, os tipos de relação, a compatibilidade entre identificadores e a cobertura dos itens representados. Também foi observada a possibilidade de construir relações
-tipadas a partir dos metadados disponíveis, distinguindo essas representações de grafos de conhecimento externos.
-
-Outro critério correspondeu à possibilidade de estabelecer condições comparáveis
-de avaliação, considerando a definição de conjuntos de treinamento, validação e teste, bem como a utilização das mesmas consultas, dos mesmos itens candidatos
-e das mesmas métricas nas quatro configurações experimentais.
-
-Adicionalmente, foram considerados a documentação das bases, suas condições
-de acesso e utilização, a quantidade de registros e as limitações identificadas
-durante a inspeção. A viabilidade computacional também integra os critérios,
-considerando os recursos de memória e processamento necessários à preparação
-dos dados e à execução dos modelos.
-
-O Quadro~\ref{qua:met-criterios-dados}
-sintetiza os critérios utilizados para orientar a inspeção e a comparação dos
-conjuntos de dados candidatos.
+Os critérios de seleção estão no Quadro~\ref{qua:met-criterios-dados}. A inspeção verificou a disponibilidade das informações antes da pontuação, as condições de uso e os recursos necessários.
 
 \begin{quadro}[htbp]
 	\centering
@@ -241,148 +86,16 @@ Os metadados disponíveis permitiram identificar relações entre itens e atribu
 
 Por fim, foi examinado o MIND-small, versão reduzida do conjunto de dados Microsoft News Dataset, apresentado por \citeonline{wu2020mind}. A inspeção compreendeu os arquivos de treinamento e validação, contendo registros de impressões, históricos de interação, notícias e representações de entidades.
 
-Considerando conjuntamente as
-distribuições originais de treinamento
-(\texttt{train}) e validação
-(\texttt{dev}) do MIND-small,
-foram identificados 94.057 usuários
-distintos, 65.238 notícias catalogadas
-e 230.117 impressões, totalizando
-8.584.442 exposições de notícias
-e 347.727 cliques registrados.
+Na união das distribuições \texttt{train} e \texttt{dev}, foram identificados 94.057 usuários distintos, 65.238 notícias catalogadas e 230.117 impressões, com 8.584.442 exposições e 347.727 cliques. Cada exposição é uma ocorrência de um candidato em uma impressão. O mesmo item pode voltar a aparecer em outras impressões.
 
-A contagem de usuários distintos
-corresponde à união dos identificadores
-presentes nas duas distribuições,
-sem contabilizar repetidamente
-um mesmo usuário.
-
-Nesse levantamento, cada exposição
-corresponde à ocorrência de uma notícia
-na lista de candidatos de uma impressão,
-independentemente de ter recebido clique.
-
-Assim, uma mesma notícia pode contribuir
-com múltiplas exposições quando aparece
-em impressões diferentes. Os cliques
-registrados correspondem aos candidatos
-com rótulo positivo de interação.
-
-Diferentemente dos conjuntos anteriores, o MIND-small disponibiliza, para cada impressão, o horário registrado, o histórico de notícias previamente clicadas pelo usuário, a lista de notícias expostas e os respectivos rótulos de clique. Essa estrutura permite delimitar uma tarefa de reordenação dos itens apresentados em cada impressão.
-
-
-A cobertura observada correspondeu
-a 87,46\% das notícias catalogadas
-na união dos arquivos e a 79,67\%
-das exposições registradas na
-distribuição original \texttt{dev},
-reservada para o teste final
-desta pesquisa.
-
-
-
-As estatísticas de cobertura foram
-obtidas para fins de caracterização
-dos arquivos examinados, incluindo
-as distribuições originais de
-treinamento e validação do MIND-small.
-
-Essas estatísticas possuem finalidade
-descritiva e não serão utilizadas
-para ajustar parâmetros ou selecionar
-hiperparâmetros com base no conjunto
-de teste final.
-
-Durante a execução experimental,
-o vocabulário de entidades e os
-parâmetros de suas representações
-serão definidos a partir dos dados
-autorizados para cada etapa de ajuste,
-respeitando o particionamento temporal.
-
-
-
-Os vínculos semântico-relacionais
-associados ao conteúdo das notícias
-candidatas poderão ser utilizados
-inclusive para notícias não observadas
-durante o treinamento, desde que
-seus metadados estejam disponíveis
-no momento da impressão.
-
-Nessas situações, a representação
-semântico-relacional considerará
-somente as entidades pertencentes
-ao vocabulário aprendido durante
-o ajuste do modelo, conforme
-a regra estabelecida na
-Equação~\ref{eq:met-agregacao-entidades}.
-
-
-Esses vínculos permitem construir uma representação relacional baseada nas associações entre notícias e entidades. Entretanto, essa representação não equivale a um grafo completo de relações entre entidades do Wikidata, cuja construção exigiria informações adicionais.
-
-A inspeção temporal também identificou a possibilidade de estabelecer partições cronológicas. Os registros de treinamento abrangem os dias 9 a 14 de novembro de 2019, enquanto a partição de validação disponibilizada originalmente corresponde ao dia 15 de novembro de 2019.
-
-A caracterização demonstrou que o MIND-small apresenta condições favoráveis à utilização de histórico, contexto temporal e relações semântico-relacionais em uma mesma tarefa de recomendação. O horário da impressão será considerado uma aproximação do instante da consulta, sem pressupor a existência de um registro separado do momento exato da solicitação.
-
-Os resultados das inspeções fundamentaram a seleção do MIND-small como conjunto de dados principal da pesquisa. A análise de sua adequação às quatro configurações experimentais será detalhada na Subseção~\ref{subsec:met-viabilidade}.
-
+Os vínculos tipados cobriram 87,46\% das notícias catalogadas na união das distribuições e 79,67\% das exposições em \texttt{dev}. Esses dados descrevem a base. O vocabulário e os parâmetros das entidades serão ajustados nos dados autorizados de cada etapa. Os metadados de itens novos podem ser usados nas condições da Equação~\eqref{eq:met-agregacao-entidades}.
 
 \subsection{Análise de Viabilidade Experimental}
 \label{subsec:met-viabilidade}
 
-A análise de viabilidade considerou a capacidade dos conjuntos de dados examinados de sustentar as quatro configurações previstas no delineamento fatorial \(2 \times 2\), preservando condições comparáveis de treinamento e avaliação.
+O MIND-small foi selecionado por reunir histórico de cliques, horário da impressão, candidatos expostos e menções a entidades na mesma tarefa. O horário é uma aproximação do momento da consulta. As menções de título e resumo são relações notícia--entidade, com a cobertura observada na subseção anterior.
 
-As inspeções do Amazon-Book e do Last-FM demonstraram a disponibilidade de históricos de interação e de representações semântico-relacionais com correspondência verificada para os itens dos respectivos catálogos. Entretanto, foram identificadas limitações relacionadas à interpretação e à disponibilidade das informações contextuais no momento da recomendação.
-
-O LDOS-CoMoDa, por sua vez, apresentou variáveis contextuais associadas ao consumo de conteúdos audiovisuais. Contudo, essas informações foram registradas retrospectivamente, e a ausência de registros de consultas e exposições limita sua utilização em uma avaliação de recomendação anterior ao consumo.
-
-Diante dessas características, o MIND-small foi selecionado como conjunto de dados principal da pesquisa, considerando a disponibilidade de históricos de interação, horários de impressão, listas de notícias expostas e vínculos semântico-relacionais entre notícias e entidades.
-
-A tarefa experimental será definida como a reordenação das notícias apresentadas em cada impressão. As quatro configurações utilizarão os mesmos registros avaliáveis e as mesmas listas de itens candidatos, variando somente as fontes adicionais de informação incorporadas ao modelo.  A configuração A utilizará o histórico de interações como fonte de informação. A configuração B acrescentará a informação contextual correspondente ao horário registrado da impressão.
-
-A configuração C incorporará ao histórico os vínculos semântico-relacionais entre notícias e entidades identificadas em títulos e resumos. Por fim, a configuração D combinará as informações contextuais e semântico-relacionais, preservando o histórico de interações. 
-
-O componente contextual utilizará o horário da impressão como aproximação do momento da consulta. Essa informação será associada à consulta e compartilhada entre os seus itens candidatos. Sua incorporação ao modelo deverá permitir que o contexto interaja com características dos itens, de modo que possa influenciar a ordenação produzida.
-
-O componente semântico-relacional será baseado em relações tipadas de menção entre notícias e entidades, distinguindo os vínculos identificados nos títulos daqueles presentes nos resumos. Essa representação não pressupõe a disponibilidade de um grafo completo de relações entre entidades externas.
-
-
-O experimento adotará um particionamento
-cronológico dos registros do MIND-small,
-contemplando o treinamento inicial, a
-validação interna, o reajuste final
-dos modelos e o teste.
-
-Os períodos correspondentes, as
-quantidades de impressões e os
-procedimentos de prevenção de vazamento
-de informação serão detalhados na
-Subseção~\ref{subsec:met-particionamento-temp}.
-
-
-As configurações compartilharão os mesmos critérios de preparação, partições,
-consultas, candidatos e métricas de avaliação. Notícias sem vínculos semântico-relacionais e usuários sem histórico registrado serão mantidos na população avaliada, mediante regras de tratamento definidas de forma comum às quatro configurações.
-
-Também será previsto um experimento piloto com uma amostra reduzida, destinado a
-verificar o funcionamento das etapas de preparação, treinamento e avaliação,
-sem utilizar os resultados do conjunto de teste para orientar decisões de modelagem.
-
-Dessa forma, a inspeção dos dados
-demonstrou a viabilidade técnica
-inicial de estruturar as quatro
-configurações experimentais sobre
-uma mesma tarefa de recomendação.
-
-Essa constatação não representa
-evidência de superioridade de
-qualquer configuração, uma vez que
-os possíveis ganhos, perdas e
-efeitos de interação entre as
-fontes contextuais e
-semântico-relacionais dependerão
-dos resultados obtidos durante
-a avaliação experimental.
+A inspeção confirmou que é possível estruturar as quatro condições com os mesmos candidatos, impressões, partições e métricas. A execução e a capacidade computacional serão verificadas no piloto, antes da busca e com o teste final isolado. O desenho dos modelos está na Seção~\ref{sec:met-configuracoes}, e os recursos, na Subseção~\ref{subsec:met-recursos}.
 
 \section{Preparação e Tratamento dos Dados}
 \label{sec:met-preparacao}
@@ -390,16 +103,7 @@ a avaliação experimental.
 \subsection{Preparação e Organização dos Registros}
 \label{subsec:met-organizacao}
 
-A preparação dos dados será realizada a partir dos arquivos disponibilizados no conjunto de dados MIND-small, selecionado como base principal da pesquisa.
-
-Essa etapa terá como finalidade organizar os registros necessários à tarefa de reordenação de notícias, preservando as informações utilizadas pelas quatro configurações experimentais.  Serão utilizados principalmente os arquivos \texttt{behaviors.tsv} e \texttt{news.tsv}, presentes nas distribuições de treinamento e validação originalmente disponibilizadas pelo conjunto de dados.
-
-O arquivo \texttt{behaviors.tsv} contém os registros de impressões, incluindo os identificadores das consultas, dos usuários, os horários registrados, os históricos de notícias clicadas e as listas de candidatos com seus respectivos rótulos de clique. O arquivo \texttt{news.tsv} disponibiliza os identificadores das notícias e seus metadados, incluindo informações de categoria, título, resumo e anotações de entidades identificadas nos títulos e resumos.
-
-O Quadro~\ref{qua:met-arquivos}
-apresenta os principais campos
-considerados na preparação dos dados
-para a execução experimental.
+Os arquivos das distribuições \texttt{train} e \texttt{dev} permitem associar as impressões e os históricos aos metadados das notícias. O Quadro~\ref{qua:met-arquivos} relaciona os campos empregados.
 
 \begin{quadro}[htbp]
 	\centering
@@ -480,82 +184,14 @@ para a execução experimental.
 		com base na estrutura do MIND-small.\par}
 \end{quadro}
 
-Durante a preparação, os registros de impressão serão organizados de modo a identificar, para cada consulta, o usuário associado, o histórico disponível, o horário registrado e o conjunto de notícias expostas.
+A chave da impressão combina a distribuição de origem com o identificador original, evitando colisões entre \texttt{train} e \texttt{dev}. A associação de históricos, candidatos e metadados usa o identificador da notícia. O histórico de cada impressão vem do campo correspondente em \texttt{behaviors.tsv}. Preservam-se as ocorrências repetidas e a lista original. Cliques de outras impressões ficam fora da construção desse histórico.
 
-
-Como os identificadores das impressões
-podem se repetir entre as distribuições
-originais do MIND-small, cada impressão
-será identificada por uma chave composta
-pela distribuição de origem e pelo
-identificador original da impressão.
-
-
-Essa chave permitirá distinguir registros provenientes das distribuições \texttt{train} e \texttt{dev}, evitando a associação indevida de impressões distintas que compartilhem o mesmo identificador numérico. 
-
-A identificação composta será preservada durante o particionamento, a geração dos rankings e a organização dos resultados da avaliação. Os identificadores das notícias serão utilizados para estabelecer a correspondência entre os registros de interação e os metadados disponíveis no arquivo de notícias.
-
-O histórico de interações associado a cada impressão será obtido diretamente do campo de histórico disponível no arquivo \texttt{behaviors.tsv}. Não serão reconstruídos históricos adicionais a partir dos rótulos de clique de outras impressões.
-
-As ocorrências presentes no histórico original serão preservadas, inclusive eventuais repetições de uma mesma notícia, conforme a regra de agregação estabelecida para o modelo.
-
-
-Os rótulos de clique serão preservados
-e organizados conforme as partições
-experimentais.
-
-Nas impressões de treinamento, esses
-rótulos serão utilizados para construir
-os pares de notícias clicadas e não
-clicadas empregados no aprendizado
-da função de pontuação.
-
-Na validação interna, os rótulos
-permitirão calcular as métricas
-utilizadas na seleção dos
-hiperparâmetros e do número de
-épocas de treinamento.
-
-No conjunto de teste final, os
-rótulos serão utilizados
-exclusivamente como referência
-para a avaliação dos rankings
-produzidos.
-
-Em nenhuma dessas etapas os rótulos
-de clique da própria impressão
-serão utilizados como atributos
-de entrada da função de pontuação.
-
-
-Serão verificadas a integridade dos identificadores, a consistência dos horários registrados, a presença de campos obrigatórios e a correspondência entre os registros de interação e os metadados. Registros com valores ausentes ou inconsistentes serão identificados e documentados. O tratamento será definido de acordo com o significado do campo afetado, evitando exclusões desnecessárias ou alterações nos rótulos observados.
-
-As listas originais de notícias candidatas serão preservadas durante a preparação, de modo que as quatro configurações sejam avaliadas sobre as mesmas impressões e os mesmos itens. As transformações destinadas ao aprendizado dos modelos serão realizadas respeitando as partições experimentais, sem utilizar os rótulos reservados ao conjunto de teste.
+Serão verificadas a integridade dos identificadores, a correspondência dos registros com os metadados, os horários e os campos obrigatórios. Inconsistências serão registradas e tratadas conforme o campo afetado. A utilização dos rótulos de clique segue a separação temporal descrita a seguir.
 
 \subsection{Particionamento Temporal e Prevenção de Vazamento}
 \label{subsec:met-particionamento-temp}
 
-O particionamento dos registros
-será realizado considerando os
-horários associados às impressões
-do conjunto de dados MIND-small.
-
-A utilização de uma separação
-cronológica busca preservar a
-ordem temporal dos registros e
-reduzir o risco de utilização
-de informações provenientes
-de interações posteriores
-durante o treinamento.
-
-
-Inicialmente, as impressões registradas entre 9 e 13 de novembro de 2019 serão destinadas ao treinamento. As impressões de 14 de novembro de 2019 serão utilizadas para validação, incluindo a seleção de hiperparâmetros e decisões de modelagem.  As impressões de 15 de
-novembro de 2019, pertencentes à partição de validação original do MIND-small, serão reservadas para o teste final da pesquisa.
-
-A Figura~\ref{fig:met-particoes2}
-apresenta o particionamento
-cronológico previsto para
-o experimento.
+As impressões de 9 a 13 de novembro de 2019 formam o treino inicial. As de 14/11 são destinadas à validação interna. As de 15/11, provenientes de \texttt{dev}, constituem o teste final. A Figura~\ref{fig:met-particoes2} apresenta os totais por partição.
 
 \begin{figure}[htbp]
 	\centering
@@ -606,119 +242,15 @@ o experimento.
 \end{figure}
 
 
-Após a seleção dos hiperparâmetros e
-dos procedimentos de treinamento,
-as quatro configurações experimentais
-serão reajustadas utilizando as
-impressões de 9 a 14 de novembro de 2019,
-totalizando 156.965 impressões.
+Após a seleção de hiperparâmetros e épocas, as quatro configurações serão reajustadas com as 156.965 impressões de 9 a 14 de novembro de 2019. Os rótulos formam pares de treino no período autorizado e servem para calcular as métricas de seleção na validação interna. No teste, a junção dos rótulos aos rankings ocorre depois da pontuação, exclusivamente para calcular métricas. Os rótulos da própria impressão ficam fora da função de pontuação em todas as etapas.
 
-As impressões de 15 de novembro de 2019,
-correspondentes à partição de validação
-original do MIND-small, permanecerão
-reservadas exclusivamente para o
-teste final da pesquisa.
-
-
-Estatísticas dependentes dos
-registros de treinamento,
-vocabulários aprendidos e
-parâmetros de transformação
-serão ajustados apenas com
-os dados autorizados em
-cada etapa experimental.
-
-O histórico utilizado para uma impressão deverá corresponder às informações disponíveis antes da respectiva recomendação. Os cliques registrados na própria impressão não poderão ser incorporados ao histórico empregado para produzir sua pontuação.
-
-Da mesma forma, os rótulos
-das impressões reservadas
-ao teste não poderão
-participar da construção
-de representações aprendidas,
-da seleção de hiperparâmetros
-ou da preparação dos exemplos
-de treinamento.
-
-Os metadados das notícias
-candidatas serão tratados
-como informações de conteúdo.
-Sua utilização na avaliação
-não implicará o aprendizado
-de parâmetros a partir
-dos rótulos de teste.
-
-As quatro configurações
-utilizarão as mesmas partições
-temporais, os mesmos critérios
-de preparação e as mesmas
-listas de candidatos, de modo
-a preservar a comparabilidade
-dos resultados.
+Vocabulários, estatísticas, parâmetros e transformações aprendidos usam apenas dados autorizados na etapa correspondente. O histórico deve anteceder a recomendação, e os metadados usados na avaliação devem estar disponíveis no momento da impressão. O teste fica isolado da preparação dos exemplos, da construção de representações aprendidas e das decisões de modelagem.
 
 \subsection{Tratamento de Históricos e Itens
 	Não Observados}
 \label{subsec:met-ausencias}
 
-A preparação dos dados também considerará a presença de históricos vazios, identificadores não observados durante o treinamento e notícias sem anotações semântico-relacionais disponíveis. Essas situações serão tratadas sem exclusão automática das impressões ou dos candidatos, preservando a população de avaliação definida para as quatro configurações.
-
-Para impressões com histórico
-vazio, será utilizada uma
-representação vetorial nula,
-conforme a definição do
-modelo apresentada na
-Seção~\ref{sec:met-configuracoes}.
-
-Quando uma notícia candidata
-não possuir identificador
-observado durante o ajuste,
-sua representação de
-identidade receberá um
-vetor neutro, sem utilização
-de rótulos futuros.
-
-A ausência de uma representação
-histórica aprendida não
-impedirá, entretanto, o uso
-de vínculos semântico-relacionais
-válidos que estejam disponíveis
-para essa notícia.
-
-As entidades associadas aos títulos e resumos serão organizadas de acordo com seus identificadores, preservando a distinção entre os tipos de relação utilizados. Entidades sem representação aprendida no vocabulário de treinamento serão desconsideradas na respectiva operação de agregação. Quando não houver entidades válidas para determinada notícia, a representação semântico-relacional correspondente será definida como um vetor nulo.
-
-As mesmas regras de
-identificação, tratamento
-de ausências e preservação
-dos candidatos serão
-aplicadas às quatro
-configurações experimentais.
-
-A preparação também permitirá
-identificar impressões sem
-histórico e candidatos
-não observados anteriormente,
-possibilitando análises
-complementares sobre o
-desempenho nessas condições.
-
-Essas análises serão realizadas
-sem modificar a população
-principal de avaliação,
-permitindo examinar possíveis
-diferenças associadas à
-disponibilidade das fontes
-de informação utilizadas
-pelos modelos.
-
-As representações matemáticas
-do histórico, do contexto
-e dos vínculos semântico-relacionais
-serão detalhadas nas
-Seções~\ref{sec:met-representacoes}
-e~\ref{sec:met-configuracoes},
-enquanto os critérios de
-avaliação serão apresentados
-na Seção~\ref{sec:met-avaliacao}.
-
+As regras para ausências preservam impressões e candidatos. Um histórico vazio recebe vetor nulo. Um identificador de notícia fora do vocabulário do ajuste recebe vetor de identidade neutro e pode usar menções válidas disponíveis para o item. Entidades fora do vocabulário são excluídas da agregação, cujo vetor é nulo na ausência de menções válidas. Essas regras são comuns a A--D. Análises complementares de históricos vazios e itens novos serão apresentadas sem alterar a população principal \(Q\).
 
 \section{Representação Contextual e Semântico-Relacional}
 \label{sec:met-representacoes}
@@ -726,116 +258,7 @@ na Seção~\ref{sec:met-avaliacao}.
 \subsection{Seleção e codificação do contexto}
 \label{subsec:met-contexto}
 
-O contexto será entendido operacionalmente como o conjunto de atributos capazes de caracterizar condições associadas a uma interação e potencialmente úteis para a tarefa de recomendação. A seleção buscará variáveis funcionalmente relevantes, isto é, atributos cuja relação com o problema possa ser justificada e examinada empiricamente. Não será adotado o critério de utilizar todas as variáveis disponíveis apenas porque constam nos arquivos.
-
-A documentação da base será utilizada para diferenciar informações observadas e inferidas. Informações observadas correspondem a registros efetivamente coletados; informações inferidas correspondem a estimativas produzidas a partir de indícios e estão sujeitas a incerteza adicional. Sempre que necessário, será explicitado se o atributo caracteriza a sessão de recomendação, uma interação anterior ou um evento posterior, como a atribuição de uma avaliação.
-
-Após a verificação de significado e disponibilidade, serão examinadas a frequência, a diversidade e a completude das variáveis. Atributos com categorias extremamente raras poderão exigir agrupamento ou tratamento específico, desde que tal decisão não seja guiada pelo desempenho no conjunto de teste. Variáveis redundantes ou de significado incerto poderão ser descartadas mediante critérios documentados. As transformações deverão permitir que a configuração B utilize o contexto sem depender da camada semântico-relacional, preservando a separação dos dois fatores experimentais.
-
-Para o experimento principal, a variável contextual selecionada será a hora registrada da impressão no MIND-small, considerada uma aproximação do momento da consulta de recomendação. Essa escolha considera a disponibilidade da informação temporal e sua relação com a tarefa de reordenação das notícias expostas aos usuários.
-
-A hora será representada por uma
-codificação cíclica, utilizando
-as funções seno e cosseno, de modo
-a preservar a natureza periódica
-do ciclo diário de 24 horas.
-
-Para uma hora registrada
-\(h \in \{0,\ldots,23\}\),
-a representação será definida por:
-
-\begin{equation}
-	x_h =
-	\begin{bmatrix}
-		\sin\left(\frac{2\pi h}{24}\right)\\
-		\cos\left(\frac{2\pi h}{24}\right)
-	\end{bmatrix}.
-\end{equation}
-
-Essa codificação será transformada
-em uma representação contextual
-por meio de \(c_h = W_c x_h\),
-em que \(W_c\) corresponde
-a uma matriz de parâmetros
-aprendidos durante o ajuste
-do modelo.
-
-O horário registrado será
-aplicado igualmente a todos
-os itens candidatos de uma
-mesma impressão, enquanto
-sua interação com as
-representações dos itens
-ocorrerá na função de
-pontuação.
-
-A Figura~\ref{fig:met-contexto} apresenta o processamento da variável contextual selecionada.
-
-\begin{figure}[htbp]
-	\centering
-	\caption{Processamento da informação contextual}
-	\label{fig:met-contexto}
-	
-	\begin{tikzpicture}[
-		bloco/.style={
-			draw,
-			rounded corners=3pt,
-			minimum width=3cm,
-			minimum height=1.3cm,
-			text width=2.8cm,
-			align=center,
-			font=\small
-		},
-		seta/.style={
-			-{Stealth[length=2.5mm]},
-			thick
-		}
-		]
-		
-		\node[bloco] (hora) at (0,0)
-		{Hora da impressão\\$h \in \{0,\ldots,23\}$};
-		
-		\node[bloco] (ciclo) at (3.7,0)
-		{Codificação cíclica\\
-			seno e cosseno};
-		
-		\node[bloco] (transformacao) at (7.4,0)
-		{Transformação\\
-			$c_h = W_c x_h$};
-		
-		\node[bloco] (modelo) at (11.1,0)
-		{Entrada contextual\\
-			nas condições B e D};
-		
-		\draw[seta] (hora) -- (ciclo);
-		\draw[seta] (ciclo) -- (transformacao);
-		\draw[seta] (transformacao) -- (modelo);
-		
-	\end{tikzpicture}
-	
-	\par\smallskip
-	{\raggedright\footnotesize
-		Fonte: elaboração própria.\par}
-\end{figure}
-
-
-
-A utilização desse atributo não
-pressupõe o conhecimento do fuso
-horário ou da localização do usuário.
-
-A variável será interpretada como
-a hora registrada no conjunto
-de dados, sem assumir que ela
-corresponda necessariamente ao
-horário local de cada usuário.
-
-Dessa forma, o experimento examinará
-a contribuição preditiva desse
-atributo temporal, sem atribuir
-a ele interpretações sobre
-hábitos individuais associados
-a períodos específicos do dia.
+A variável selecionada é a hora registrada da impressão. A mesma hora vale para todos os seus candidatos e participa da pontuação nas condições B e D. É uma aproximação do momento da recomendação, sem informação de fuso local, localização ou intenção. A distribuição e a completude serão verificadas nos dados autorizados. O valor entra no modelo por uma codificação cíclica e uma transformação aprendida, detalhadas na Equação~\eqref{eq:met-contexto-ciclico} e na Equação~\eqref{eq:met-contexto-vetor}.
 
 \subsection{Construção e uso da camada semântico-relacional}
 \label{subsec:met-semantica}
@@ -991,93 +414,7 @@ nos metadados do MIND-small.
 \section{Modelos e Configurações Experimentais}
 \label{sec:met-configuracoes}
 
- A pesquisa adotará uma arquitetura neural modular de recomendação, destinada à tarefa de reordenação das notícias expostas em cada impressão do conjunto de dados MIND-small.
-
-A arquitetura utilizará representações vetoriais das notícias e dos históricos de interação, combinadas por uma função de pontuação baseada em produto interno.
-
-A escolha de uma estrutura modular busca permitir a ativação independente de dois componentes adicionais: um responsável pela incorporação de informações contextuais e outro pelo conhecimento semântico-relacional.
-
-Dessa forma, as quatro configurações experimentais compartilharão a mesma estrutura de referência, diferenciando-se pelas fontes de informação habilitadas.
-
-
-A Figura~\ref{fig:met-arquitetura} apresenta a organização conceitual da arquitetura modular proposta, destacando as fontes de informação utilizadas na composição das representações e na pontuação das notícias candidatas.
-
-
-\begin{figure}[htbp]
-	\centering
-	\caption{Arquitetura modular do modelo de recomendação}
-	\label{fig:met-arquitetura}
-	
-	\begin{tikzpicture}[
-		bloco/.style={
-			draw,
-			rounded corners=3pt,
-			text width=3cm,
-			minimum height=1.1cm,
-			align=center,
-			font=\small
-		},
-		seta/.style={
-			-{Stealth[length=2.5mm]},
-			thick
-		}
-		]
-		
-		% Fontes de informação
-		\node[bloco] (historico) at (0,3)
-		{Histórico de cliques\\$H_q$};
-		
-		\node[bloco] (candidato) at (0,1.5)
-		{Notícia candidata\\$i$};
-		
-		\node[bloco] (contexto) at (0,0)
-		{Hora da impressão\\$h$};
-		
-		\node[bloco] (relacional) at (0,-1.5)
-		{Vínculos notícia--entidade};
-		
-		% Combinação das representações
-		\node[bloco] (integracao) at (5.2,0.75)
-		{Representações combinadas\\
-			Histórico, contexto e relações};
-		
-		% Pontuação
-		\node[bloco] (pontuacao) at (9.6,0.75)
-		{Função de pontuação\\
-			$s_{\alpha,\beta}(q,i)$};
-		
-		% Saída
-		\node[bloco] (ranking) at (9.6,-1.5)
-		{Ranking das notícias\\
-			da impressão};
-		
-		% Fluxos
-		\draw[seta]
-		(historico.east) -- (integracao.west);
-		
-		\draw[seta]
-		(candidato.east) -- (integracao.west);
-		
-		\draw[seta]
-		(contexto.east) -- (integracao.west);
-		
-		\draw[seta]
-		(relacional.east) -- (integracao.west);
-		
-		\draw[seta]
-		(integracao.east) -- (pontuacao.west);
-		
-		\draw[seta]
-		(pontuacao.south) -- (ranking.north);
-		
-	\end{tikzpicture}
-	
-	\par\smallskip
-	{\raggedright\footnotesize
-		Fonte: elaboração própria.\par}
-\end{figure}
-
-
+As quatro condições compartilham uma arquitetura neural com pontuação por produto interno. Os módulos de contexto e relações podem ser ativados independentemente, conforme o Quadro~\ref{qua:met-fatorial}.
 
 \subsection{Definição do modelo-base e dos controles}
 \label{subsec:met-modelo}
@@ -1311,7 +648,7 @@ A representação semântico-relacional do histórico será obtida pela agregaç
 
 Para históricos vazios, será utilizada uma representação nula, preservando uma regra de tratamento consistente com o componente histórico do modelo.
 
-A configuração C utilizará o histórico e essas representações semântico-relacionais, sem incorporar o contexto temporal. A representação proposta se restringe às relações de menção entre notícias e entidades presentes no conjunto de dados. Não será pressuposta a existência de relações adicionais entre entidades do Wikidata.
+A configuração C combina histórico e vínculos de menção, mantendo o contexto desativado. Essa representação usa exclusivamente as relações anotadas de notícia para entidade no MIND-small.
 
 \subsection{Integração das informações}
 
@@ -1407,11 +744,7 @@ de forma abreviada, a função
 para a configuração experimental
 considerada.
 
-Para cada notícia clicada em uma
-impressão de treinamento, será
-selecionada uma notícia exposta
-sem clique na mesma impressão,
-formando um par positivo-negativo.
+Em cada impressão de treino, forma-se um par por notícia clicada. O exemplo negativo é outra notícia exposta sem clique nessa impressão.
 
 A seleção dos exemplos negativos
 será realizada por amostragem
@@ -1856,52 +1189,7 @@ As conclusões serão restritas ao desempenho preditivo na reordenação retrosp
 \subsection{Etapas de execução e registro experimental}
 \label{subsec:met-execucao}
 
-A execução experimental será organizada em
-etapas sucessivas, considerando a inspeção
-preliminar já realizada sobre os conjuntos
-de dados candidatos e a seleção do MIND-small
-como base principal da pesquisa.
-
-As etapas compreenderão a preparação e o
-particionamento dos registros, a construção
-das representações contextuais e
-semântico-relacionais, a implementação do
-modelo-base, o treinamento das quatro
-configurações, a avaliação dos rankings
-e a análise estatística dos resultados.
-
-Como instrumento computacional da pesquisa,
-será desenvolvido um protótipo experimental
-destinado à execução controlada e
-reproduzível do delineamento fatorial
-\(2 \times 2\).
-
-O protótipo deverá contemplar, no mínimo,
-a leitura dos registros de impressões e
-notícias do MIND-small, a preparação dos
-históricos de interação e das listas de
-candidatos, a extração da hora da impressão
-e a construção dos vínculos tipados entre
-notícias e entidades.
-
-Também deverá permitir o treinamento
-independente das configurações A, B, C e D,
-a atribuição de pontuações às notícias
-candidatas e a produção de rankings para
-as impressões avaliadas.
-
-A avaliação deverá compreender o cálculo
-das métricas NDCG@10 e Recall@10, a obtenção
-dos contrastes fatoriais e a estimativa
-de incerteza estatística conforme o
-protocolo estabelecido na
-Seção~\ref{sec:met-avaliacao}.
-
-O Sistema Experimental de Recomendação de Notícias (SERN) é apresentado
-no Capítulo~\ref{cap:sern-projeto}. A implementação será realizada em
-Python, com TensorFlow e Keras para definir, treinar e avaliar os modelos
-neurais. As bibliotecas empregadas e suas versões serão documentadas.
-
+O SERN usará Python com TensorFlow e Keras. O Capítulo~\ref{cap:sern-projeto} detalha o instrumento e suas saídas. A execução seguirá os controles registrados no manifesto e a ordem do cronograma.
 
 O Quadro~\ref{qua:met-hiperparametros} apresenta os candidatos iniciais
 para A--D. O piloto do TCC II verificará a viabilidade desses valores
@@ -1925,7 +1213,8 @@ a redução da taxa ou o aumento de \(\lambda\), uma mudança por vez.
 		Sementes & Inicialização: 11, 23, 47. Pares: 1011, 1023, 1047. Embaralhamento: 2011, 2023, 2047. \textit{Bootstrap}: 3079. & Parear A--D e reproduzir os sorteios. \\ \hline
 		Orçamento de busca & 6 candidatos com a primeira semente e 2 execuções com o candidato escolhido, por condição & Restringir a busca a 32 ajustes iniciais no total. \\ \hline
 	\end{tabularx}
-	\fonte{Elaboração própria.}
+	\par\smallskip
+	{\raggedright\footnotesize Fonte: elaboração própria.\par}
 \end{quadro}
 \FloatBarrier
 
@@ -1956,202 +1245,16 @@ de usuários será reutilizada nas análises por semente. A reprodução será
 verificada no ambiente registrado. Os resultados numéricos podem variar
 entre dispositivos e versões de software.
 
-Os programas de preparação, treinamento
-e avaliação serão mantidos sob controle
-de versão. Também serão registradas
-as versões das bibliotecas, as
-características do ambiente computacional,
-as sementes de aleatoriedade, os
-hiperparâmetros utilizados e os
-procedimentos de otimização.
-
-Serão documentadas as regras de
-particionamento, a seleção dos pares
-de treinamento, o tratamento de valores
-ausentes e a preservação das listas
-originais de candidatos utilizadas
-na avaliação.
-
-Sempre que viável, a execução será
-organizada por arquivos de configuração,
-permitindo identificar e reproduzir
-as condições utilizadas em cada uma
-das quatro configurações experimentais.
-
-Como saídas do protótipo, serão produzidos
-registros das execuções, pontuações ou
-rankings das impressões avaliadas,
-resultados individuais e agregados das
-métricas e sínteses das comparações
-estatísticas.
-
-Esses registros permitirão verificar
-as condições em que os resultados
-foram obtidos e facilitarão a
-identificação de diferenças associadas
-às configurações experimentais.
-
-O uso do SERN será restrito à operação
-local pelo pesquisador para investigar
-os efeitos das fontes de informação
-consideradas na reordenação das notícias
-já expostas em cada impressão.
+O código será versionado. Para reconstituir cada execução serão registrados os insumos autorizados, as partições, os pares, as regras de tratamento dos dados, o ambiente e suas versões, as configurações e as saídas. O SERN registrará rankings, métricas individuais e agregadas e sínteses das comparações.
 
 \subsection{Limitações e alcance das conclusões}
 \label{subsec:met-limitacoes}
 
-A interpretação dos resultados considerará
-as restrições do conjunto de dados
-MIND-small e do delineamento experimental
-adotado.
+A hora da impressão aproxima o instante da recomendação e deixa de fora aspectos como localização, dispositivo e circunstâncias de leitura. Os vínculos de menção têm cobertura variável e correspondem às relações disponíveis no MIND-small. Históricos vazios e notícias novas podem limitar a qualidade das representações. A inclusão de módulos pode alterar a capacidade e o custo das condições, que serão considerados na análise.
 
-A informação contextual utilizada será
-limitada à hora registrada da impressão,
-considerada uma aproximação do momento
-da consulta de recomendação.
+O clique é um sinal implícito. A ausência de clique pode refletir a posição original ou a seleção prévia de candidatos. Os resultados se referem à reordenação dos itens efetivamente expostos, com relevância operacional baseada em cliques. O teste abrange apenas 15 de novembro de 2019, e a avaliação offline limita inferências sobre satisfação, implantação e estabilidade ao longo do tempo.
 
-Essa representação não contempla outras
-dimensões contextuais, como localização,
-dispositivo utilizado ou condições
-particulares de acesso às notícias.
-
-A representação semântico-relacional
-será construída a partir das entidades
-identificadas nos títulos e resumos
-das notícias, distinguindo os vínculos
-de menção segundo sua origem.
-
-A cobertura dessas anotações não é
-uniforme entre os itens. Além disso,
-a representação não corresponderá a
-um grafo completo de conhecimento
-externo, restringindo-se às relações
-tipadas disponíveis no conjunto
-de dados utilizado.
-
-As interações observadas representam
-sinais implícitos de preferência,
-obtidos a partir dos registros de
-clique. A ausência de clique não
-será interpretada como evidência
-definitiva de desinteresse ou
-insatisfação do usuário.
-
-A avaliação também estará sujeita
-às limitações dos registros de
-exposição previamente coletados,
-incluindo possíveis efeitos da
-posição original das notícias e
-dos mecanismos responsáveis pela
-seleção dos candidatos apresentados.
-
-Consequentemente, os resultados
-estarão relacionados à capacidade
-dos modelos de reordenar as notícias
-efetivamente expostas, não permitindo
-avaliar diretamente sua atuação
-sobre todo o catálogo disponível.
-
-Outra limitação corresponde à
-presença de usuários sem histórico
-registrado e de notícias não
-observadas durante o treinamento.
-Essas situações poderão afetar
-a qualidade das representações
-aprendidas e serão consideradas
-na análise dos resultados.
-
-Embora as quatro configurações
-compartilhem a mesma arquitetura
-de referência e condições
-comparáveis de treinamento,
-a incorporação dos módulos
-adicionais poderá aumentar
-o número de parâmetros
-treináveis.
-
-Dessa forma, eventuais diferenças
-de desempenho deverão ser
-interpretadas considerando também
-a capacidade representacional
-e o custo computacional
-das configurações.
-
-O conjunto de dados MIND-small é
-disponibilizado para fins de pesquisa
-não comercial, sob os Termos de
-Licença de Pesquisa da Microsoft.
-
-A obtenção, o processamento e a
-utilização dos registros respeitarão
-as condições estabelecidas pelos
-responsáveis pelo conjunto de dados.
-
-A disponibilização de códigos,
-configurações e resultados
-experimentais observará essas
-condições, sem pressupor autorização
-para redistribuir os arquivos
-originais do conjunto de dados.
-
-Também serão adotados cuidados para
-evitar a divulgação indevida de
-informações associadas aos usuários.
-
-As condições oficiais de acesso
-e utilização estão disponíveis em
-\url{https://msnews.github.io/}.
-
-A ausência de avaliação com
-usuários em tempo real limitará
-as conclusões sobre satisfação,
-experiência de uso e efeitos da
-implantação em serviços reais.
-
-Os resultados serão discutidos
-como evidências referentes ao
-domínio de recomendação de notícias,
-à tarefa de reordenação por
-impressão, ao conjunto de dados
-MIND-small e às condições
-experimentais efetivamente
-investigadas.
-
-A utilização de outros conjuntos
-de dados ou domínios poderá
-constituir uma ampliação
-posterior da pesquisa, sem
-integrar os requisitos mínimos
-de execução do experimento
-principal.
-
-
-Outra limitação corresponde à
-abrangência temporal do conjunto
-de teste final, composto por
-impressões registradas em um
-único dia, 15 de novembro de 2019.
-
-Dessa forma, os resultados não
-permitem avaliar diretamente
-a estabilidade dos modelos em
-períodos prolongados, em outras
-datas ou diante de mudanças
-temporais nas preferências
-dos usuários.
-
-
-A investigação buscará, assim,
-produzir evidências comparativas
-sobre a contribuição individual
-e combinada do contexto temporal
-e do conhecimento
-semântico-relacional, sem
-pressupor superioridade de uma
-configuração ou generalização
-automática para outros sistemas
-de recomendação.
-
+Os dados são destinados à pesquisa não comercial segundo os termos da Microsoft, disponíveis em \url{https://msnews.github.io/}. A divulgação de código, configurações e resultados respeitará a licença, a proteção de dados ligados aos usuários e as restrições à redistribuição dos arquivos originais.
 
 \section{Planejamento de Execução do TCC II}
 \label{sec:met-planejamento-tcc2}
@@ -2160,75 +1263,7 @@ de recomendação.
 \subsection{Cronograma de Execução}
 \label{subsec:met-cronograma}
 
-A execução das atividades previstas para
-o TCC II será organizada em etapas
-sucessivas, considerando o desenvolvimento
-do protótipo experimental, a implementação
-das quatro configurações do delineamento
-fatorial \(2 \times 2\), a avaliação
-dos resultados e a documentação
-dos procedimentos realizados.
-
-O cronograma será estruturado em cinco
-meses de referência, identificados
-como M1 a M5, a serem associados
-posteriormente ao calendário acadêmico
-do período de realização do TCC II.
-
-Inicialmente, serão preparados os dados
-do MIND-small e implementados os
-procedimentos de particionamento
-temporal e prevenção de vazamento
-de informação.
-
-Em seguida, serão desenvolvidos o
-modelo-base e os componentes contextual
-e semântico-relacional, permitindo a
-execução das configurações A, B, C e D.
-
-Após a verificação do funcionamento
-do motor experimental, serão realizados os
-experimentos piloto, o ajuste dos
-hiperparâmetros e a seleção do
-número de épocas com base na
-validação interna.
-
-Entre M1 e M2, será definido o contrato de
-integração que especifica como o painel
-envia configurações, solicita execuções
-e recupera estados e resultados do motor
-experimental.
-Após a verificação do contrato no piloto,
-a integração e os testes do painel
-ocorrerão em M3 e M4, com dados de
-treinamento e validação.
-
-Os requisitos, contratos e fluxos do
-Capítulo~\ref{cap:sern-projeto} orientam essas entregas.
-O piloto fornecerá as medições de recursos e a evidência
-para revisar os riscos antes do teste final.
-
-Com as decisões de modelagem
-estabelecidas, os modelos serão
-reajustados com os registros
-de 9 a 14 de novembro de 2019,
-mantendo as impressões de
-15 de novembro de 2019 reservadas
-exclusivamente ao teste final.
-
-Posteriormente, serão calculadas
-as métricas de avaliação, os
-contrastes fatoriais e as
-estimativas de incerteza estatística.
-
-A etapa final compreenderá a análise
-dos resultados, a documentação das
-condições de execução e do uso do painel
-e a redação do TCC~II.
-
-O Quadro~\ref{qua:met-cronograma-tcc2}
-apresenta a distribuição preliminar
-das atividades.
+O Quadro~\ref{qua:met-cronograma-tcc2} organiza a execução em cinco meses relativos ao início do TCC II. Entre M1 e M2 serão preparados os dados e definidos o modelo-base e o contrato motor--painel. O piloto, a seleção por validação e a integração do painel ocupam M3 e M4, com dados autorizados para desenvolvimento e ensaio. A avaliação final segue o reajuste e precede a análise e a redação. As datas serão associadas ao calendário acadêmico quando disponível.
 
 \begin{quadro}[htbp]
 	\centering
@@ -2333,47 +1368,7 @@ ou as decisões de modelagem.
 \subsection{Recursos Computacionais Necessários}
 \label{subsec:met-recursos}
 
-A execução do experimento exigirá
-recursos computacionais para o
-processamento dos registros do
-MIND-small, a construção das
-representações utilizadas pelos
-modelos, o treinamento das quatro
-configurações e a avaliação
-dos rankings produzidos.
-
-Na preparação do ambiente em Python,
-serão selecionadas as bibliotecas
-auxiliares para manipulação de dados,
-operações numéricas e análise estatística.
-Serão registradas as versões de Python,
-TensorFlow, Keras e das demais dependências
-para fins de reprodutibilidade.
-
-A implementação será organizada
-em módulos responsáveis pela
-leitura e preparação dos dados,
-construção das representações,
-treinamento dos modelos,
-pontuação dos candidatos
-e avaliação dos resultados.
-
-O treinamento das configurações
-será realizado em ambiente
-computacional com capacidade
-de processamento e memória
-compatíveis com o volume dos
-dados e com as representações
-vetoriais utilizadas.
-
-
-Para a execução experimental, estará
-disponível uma unidade de processamento
-gráfico NVIDIA GeForce GTX 1650,
-com 4 GB de memória de vídeo (VRAM),
-que poderá ser utilizada para acelerar
-o treinamento das configurações
-experimentais.
+A execução local dispõe de uma NVIDIA GeForce GTX 1650 com 4 GB de VRAM. O ambiente, as versões de Python, TensorFlow, Keras e demais dependências serão registrados. O armazenamento deverá comportar insumos, dados preparados, parâmetros e resultados.
 
 O piloto usará uma amostra inicial fixa de 10\% das impressões de
 cada dia de treino e de validação interna, sorteada com a semente 3149
@@ -2391,46 +1386,5 @@ Antes da busca, o piloto subsidiará a escolha de lote e dispositivo
 comuns, a estimativa de custo do orçamento e a definição dos limites
 operacionais e da tolerância de reprodução (D06). As medições serão
 realizadas no TCC II.
-
-
-Também será necessário espaço
-de armazenamento para os arquivos
-originais do MIND-small,
-os dados preparados, os
-parâmetros aprendidos, os
-registros de execução e
-os resultados experimentais.
-
-Os arquivos de configuração,
-as sementes de aleatoriedade,
-as versões das bibliotecas
-e os parâmetros efetivamente
-utilizados serão documentados.
-
-O código-fonte será mantido
-sob controle de versão,
-permitindo acompanhar
-as alterações realizadas
-durante o desenvolvimento.
-
-A reprodução dos experimentos
-dependerá da disponibilidade
-dos dados segundo suas
-condições de uso, do código,
-das configurações e dos
-registros necessários para
-reconstituir o procedimento
-executado.
-
-O SERN contará com um painel gráfico local
-para o pesquisador, previsto para o TCC II
-e preferencialmente desenvolvido em Streamlit.
-O painel permitirá configurar e iniciar
-execuções, acompanhar seu andamento,
-consultar resultados e exportar evidências.
-O motor experimental manterá uma entrada
-por linha de comando e concentrará as regras
-de preparação, treinamento e avaliação.
-
 
 

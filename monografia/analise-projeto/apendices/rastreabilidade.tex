@@ -7,7 +7,7 @@
 A Tabela~\ref{tab:sern-matriz-rastreabilidade} relaciona as declarações das
 Tabelas~\ref{tab:sern-rf} e~\ref{tab:sern-rnf} às evidências de projeto.
 C representa cobertura, P representa cobertura parcial e NA indica que a
-dimensão de interface não se aplica. Os vínculos estruturais remetem ao
+dimensão de interface não se aplica. Cada registro reúne casos de uso (UC), vínculos estruturais (estrutura), sequências (seq.), interface e síntese documental. A estrutura remete ao
 diagrama da Figura~\ref{fig:sern-componentes} e às cinco vistas de classes.
 Os códigos de aceite remetem aos critérios previstos no final deste apêndice.
 A implementação e o ensaio dos 20 critérios estão planejados para o TCC~II.
@@ -33,221 +33,221 @@ A implementação e o ensaio dos 20 critérios estão planejados para o TCC~II.
 \multicolumn{2}{@{}l}{\footnotesize Fonte: Elaboração própria (2026).} \\
 \endlastfoot
 \textbf{RF01}\newline\hyperlink{ac-sern-RF01}{AC-RF01} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}
-\newline\textbf{Classes e componentes.} C · PreparadorMIND e ParticoesMIND \(\to\) Preparação
-\newline\textbf{Sequência.} P · \hyperref[fig:sern-tr1]{TR1} · TR1 consome manifesto e verifica entradas. A
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}
+ \textbf{Estrutura.} C · PreparadorMIND e ParticoesMIND \(\to\) Preparação
+ \textbf{Seq.} P · \hyperref[fig:sern-tr1]{TR1} · TR1 consome manifesto e verifica entradas. A
 indicação das pastas fica no fluxo UC01.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t02]{T02}. Origens locais train/dev e os dois TSVs
+ \textbf{Interface.} C · \hyperref[fig:sern-t02]{T02}. Origens locais train/dev e os dois TSVs
 de cada origem.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC01 detalha indicação e erro de acesso. TR1 consome
+ \textbf{Síntese.} \textbf{Coberto.} UC01 detalha indicação e erro de acesso. TR1 consome
 as entradas já preparadas. \\[3pt]
 \textbf{RF02}\newline\hyperlink{ac-sern-RF02}{AC-RF02} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}
-\newline\textbf{Classes e componentes.} C · PreparadorMIND, Impressao e Noticia \(\to\) Preparação
-\newline\textbf{Sequência.} P · \hyperref[fig:sern-tr1]{TR1} · A guarda de disparo verifica a base
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}
+ \textbf{Estrutura.} C · PreparadorMIND, Impressao e Noticia \(\to\) Preparação
+ \textbf{Seq.} P · \hyperref[fig:sern-tr1]{TR1} · A guarda de disparo verifica a base
 preparada. A validação inicial e seus diagnósticos estão no UC01.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t02]{T02}. Validação, diagnóstico de TSV ausente e
+ \textbf{Interface.} C · \hyperref[fig:sern-t02]{T02}. Validação, diagnóstico de TSV ausente e
 confirmação bloqueada no cenário inválido.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC01 cobre diagnósticos e bloqueios, com verificação
+ \textbf{Síntese.} \textbf{Coberto.} UC01 cobre diagnósticos e bloqueios, com verificação
 da preparação em TR1. \\[3pt]
 \textbf{RF03}\newline\hyperlink{ac-sern-RF03}{AC-RF03} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}
-\newline\textbf{Classes e componentes.} C · ParticoesMIND, Impressao e RotulosTeste \(\to\) Preparação
-\newline\textbf{Sequência.} P · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-av1]{AV1},
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}
+ \textbf{Estrutura.} C · ParticoesMIND, Impressao e RotulosTeste \(\to\) Preparação
+ \textbf{Seq.} P · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-av1]{AV1},
 \hyperref[fig:sern-av2]{AV2} · As projeções são consumidas no fluxo. TR1 verifica a preparação prévia e o
 manifesto.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t02]{T02},
+ \textbf{Interface.} C · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t02]{T02},
 \hyperref[fig:sern-interface-arquitetura]{Arquitetura}. Cortes, manifesto e trilha de teste sem rótulos como
 exemplos.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC01 descreve a preparação. TR1 consome o manifesto e
+ \textbf{Síntese.} \textbf{Coberto.} UC01 descreve a preparação. TR1 consome o manifesto e
 AV1/AV2 separam candidatos e relevância. \\[3pt]
 \textbf{RF04}\newline\hyperlink{ac-sern-RF04}{AC-RF04} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc02]{UC02}
-\newline\textbf{Classes e componentes.} C · ConfiguracaoExperimento e Condicao \(\to\) Gestão de experimentos
-\newline\textbf{Sequência.} P · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr2]{TR2} · TR1 confere a
+\textbf{UC.} C · \hyperref[uc:sern-uc02]{UC02}
+ \textbf{Estrutura.} C · ConfiguracaoExperimento e Condicao \(\to\) Gestão de experimentos
+ \textbf{Seq.} P · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr2]{TR2} · TR1 confere a
 seleção registrada e TR2 usa a condição. A confirmação da seleção está no UC02.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t02]{T02}. Fatorial A--D, seleção de condições, modo
+ \textbf{Interface.} C · \hyperref[fig:sern-t02]{T02}. Fatorial A--D, seleção de condições, modo
 e escopo individual ou em lote.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC02 documenta a seleção parcial e as rejeições. TR1
+ \textbf{Síntese.} \textbf{Coberto.} UC02 documenta a seleção parcial e as rejeições. TR1
 usa a seleção registrada. \\[3pt]
 \textbf{RF05}\newline\hyperlink{ac-sern-RF05}{AC-RF05} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc02]{UC02}, \hyperref[uc:sern-uc03]{UC03}
-\newline\textbf{Classes e componentes.} C · ConfiguracaoExperimento, TentativaExecucao e Treinador \(\to\)
+\textbf{UC.} C · \hyperref[uc:sern-uc02]{UC02}, \hyperref[uc:sern-uc03]{UC03}
+ \textbf{Estrutura.} C · ConfiguracaoExperimento, TentativaExecucao e Treinador \(\to\)
 Gestão e treino
-\newline\textbf{Sequência.} P · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr2]{TR2},
+ \textbf{Seq.} P · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr2]{TR2},
 \hyperref[fig:sern-tr3]{TR3} · Consome configuração registrada e congela escolhas. A escrita inicial e a
 reabertura estão no UC02.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t02]{T02}, \hyperref[fig:sern-t03]{T03}. Sementes,
+ \textbf{Interface.} C · \hyperref[fig:sern-t02]{T02}, \hyperref[fig:sern-t03]{T03}. Sementes,
 controles de busca, dimensão, orçamento e registro ilustrativo de CFG-SIM-001.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC02 descreve o registro e TR1--TR3 usam seus
+ \textbf{Síntese.} \textbf{Coberto.} UC02 descreve o registro e TR1--TR3 usam seus
 parâmetros. Faixas e orçamento operacionais seguem D06. \\[3pt]
 \textbf{RF06}\newline\hyperlink{ac-sern-RF06}{AC-RF06} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc03]{UC03}
-\newline\textbf{Classes e componentes.} C · Orquestrador, LoteExperimental, TentativaExecucao, Treinador e
+\textbf{UC.} C · \hyperref[uc:sern-uc03]{UC03}
+ \textbf{Estrutura.} C · Orquestrador, LoteExperimental, TentativaExecucao, Treinador e
 ModeloNeural \(\to\) Gestão, treino e núcleo
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr2]{TR2},
+ \textbf{Seq.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr2]{TR2},
 \hyperref[fig:sern-tr3]{TR3}, \hyperref[fig:sern-tr4]{TR4} · Disparo em T03, treino, validação, reajuste,
 exceções e novo ID em tentativa após correção.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t02]{T02}, \hyperref[fig:sern-t03]{T03}. Confirmação
+ \textbf{Interface.} C · \hyperref[fig:sern-t02]{T02}, \hyperref[fig:sern-t03]{T03}. Confirmação
 em T02, início em T03 e estados do lote por condição.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC03 e TR1--TR4 cobrem disparo, processamento e
+ \textbf{Síntese.} \textbf{Coberto.} UC03 e TR1--TR4 cobrem disparo, processamento e
 acompanhamento. Checkpoints seguem D05. \\[3pt]
 \textbf{RF07}\newline\hyperlink{ac-sern-RF07}{AC-RF07} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc03]{UC03}, \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · TentativaExecucao e RepositorioExperimental \(\to\) Gestão e
+\textbf{UC.} C · \hyperref[uc:sern-uc03]{UC03}, \hyperref[uc:sern-uc06]{UC06}
+ \textbf{Estrutura.} C · TentativaExecucao e RepositorioExperimental \(\to\) Gestão e
 persistência
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr4]{TR4}, \hyperref[fig:sern-av2]{AV2},
+ \textbf{Seq.} C · \hyperref[fig:sern-tr4]{TR4}, \hyperref[fig:sern-av2]{AV2},
 \hyperref[fig:sern-av3]{AV3}, \hyperref[fig:sern-av4]{AV4} · Consulta por ID, saída parcial e artefatos por
 etapa. TR4 vincula nova tentativa à anterior.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t03]{T03},
+ \textbf{Interface.} C · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t03]{T03},
 \hyperref[fig:sern-t04]{T04}. Histórico, registro por tentativa, falha anterior e resultados de lote
 identificado.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC03/UC06, TR4 e AV2--AV4 documentam registro e
+ \textbf{Síntese.} \textbf{Coberto.} UC03/UC06, TR4 e AV2--AV4 documentam registro e
 recuperação. Formato físico segue D04. \\[3pt]
 \textbf{RF08}\newline\hyperlink{ac-sern-RF08}{AC-RF08} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc04]{UC04}
-\newline\textbf{Classes e componentes.} C · Impressao, ModeloNeural, GeradorRanking e Ranking \(\to\)
+\textbf{UC.} C · \hyperref[uc:sern-uc04]{UC04}
+ \textbf{Estrutura.} C · Impressao, ModeloNeural, GeradorRanking e Ranking \(\to\)
 Pontuação e ranking
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr3]{TR3}, \hyperref[fig:sern-av1]{AV1} · Após
+ \textbf{Seq.} C · \hyperref[fig:sern-tr3]{TR3}, \hyperref[fig:sern-av1]{AV1} · Após
 congelamento, AV1 recebe candidatos sem rótulo e ordena a lista completa por escore e desempate.
-\newline\textbf{Interface v0.2.} NA · \hyperref[fig:sern-interface-arquitetura]{Arquitetura}. Geração
+ \textbf{Interface.} NA · \hyperref[fig:sern-interface-arquitetura]{Arquitetura}. Geração
 interna do motor, ilustrada no fluxo auxiliar. A consulta de rankings pertence a RF11.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC04 verificado e TR3/AV1 cobrem ordenação integral
+ \textbf{Síntese.} \textbf{Coberto.} UC04 verificado e TR3/AV1 cobrem ordenação integral
 após o congelamento, com candidatos sem rótulos. \\[3pt]
 \textbf{RF09}\newline\hyperlink{ac-sern-RF09}{AC-RF09} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc04]{UC04}
-\newline\textbf{Classes e componentes.} C · CalculadorMetricas, RotulosTeste e Avaliacao \(\to\) Métricas
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-av2]{AV2} · Leitura segregada, Q comum, exclusões, média
+\textbf{UC.} C · \hyperref[uc:sern-uc04]{UC04}
+ \textbf{Estrutura.} C · CalculadorMetricas, RotulosTeste e Avaliacao \(\to\) Métricas
+ \textbf{Seq.} C · \hyperref[fig:sern-av2]{AV2} · Leitura segregada, Q comum, exclusões, média
 e bloqueio se Q vazio.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t04]{T04}. NDCG@10, Recall@10, Q comum, exclusões e
+ \textbf{Interface.} C · \hyperref[fig:sern-t04]{T04}. NDCG@10, Recall@10, Q comum, exclusões e
 denominadores ilustrados.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC04/AV2 documentam fórmulas, população comum e
+ \textbf{Síntese.} \textbf{Coberto.} UC04/AV2 documentam fórmulas, população comum e
 bloqueio se Q vazio. \\[3pt]
 \textbf{RF10}\newline\hyperlink{ac-sern-RF10}{AC-RF10} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc05]{UC05}
-\newline\textbf{Classes e componentes.} C · ComparadorFatorial, ComparacaoFatorial e Avaliacao \(\to\) Comparação
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-av3]{AV3} · Pareamento, sete contrastes, bootstrap por
+\textbf{UC.} C · \hyperref[uc:sern-uc05]{UC05}
+ \textbf{Estrutura.} C · ComparadorFatorial, ComparacaoFatorial e Avaliacao \(\to\) Comparação
+ \textbf{Seq.} C · \hyperref[fig:sern-av3]{AV3} · Pareamento, sete contrastes, bootstrap por
 usuário e rejeição de entradas incompatíveis.
-\newline\textbf{Interface v0.2.} P · \hyperref[fig:sern-t03]{T03}, \hyperref[fig:sern-t04]{T04}. Sete
+ \textbf{Interface.} P · \hyperref[fig:sern-t03]{T03}, \hyperref[fig:sern-t04]{T04}. Sete
 contrastes e indicação de bloqueio em lote incompleto. A faixa de IC indica o bootstrap, sem exibir
 intervalos.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC05 e AV3 especificam comparabilidade, sete
+ \textbf{Síntese.} \textbf{Coberto.} UC05 e AV3 especificam comparabilidade, sete
 contrastes e estimação de incerteza. D07 segue em aberto. \\[3pt]
 \textbf{RF11}\newline\hyperlink{ac-sern-RF11}{AC-RF11} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc05]{UC05}, \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · RepositorioExperimental, Avaliacao, Ranking e ComparacaoFatorial
+\textbf{UC.} C · \hyperref[uc:sern-uc05]{UC05}, \hyperref[uc:sern-uc06]{UC06}
+ \textbf{Estrutura.} C · RepositorioExperimental, Avaliacao, Ranking e ComparacaoFatorial
 \(\to\) Painel e persistência
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-av3]{AV3}, \hyperref[fig:sern-av4]{AV4} ·
+ \textbf{Seq.} C · \hyperref[fig:sern-av3]{AV3}, \hyperref[fig:sern-av4]{AV4} ·
 Disponibilidade, consulta parcial, origem e ID de impressão na recuperação.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t04]{T04},
+ \textbf{Interface.} C · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t04]{T04},
 \hyperref[fig:sern-rankings]{Rankings}. Histórico, métricas, contraste e subvisão por impressão. O exemplo
 mostra 5 de 12 candidatos anunciados.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC05/UC06 e AV3/AV4 descrevem consulta, resultados
+ \textbf{Síntese.} \textbf{Coberto.} UC05/UC06 e AV3/AV4 descrevem consulta, resultados
 parciais e recuperação de rankings. \\[3pt]
 \textbf{RF12}\newline\hyperlink{ac-sern-RF12}{AC-RF12} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · ExportadorEvidencias e RepositorioExperimental \(\to\) Exportação
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-av4]{AV4} · Consulta dados autorizados, trata erro de
+\textbf{UC.} C · \hyperref[uc:sern-uc06]{UC06}
+ \textbf{Estrutura.} C · ExportadorEvidencias e RepositorioExperimental \(\to\) Exportação
+ \textbf{Seq.} C · \hyperref[fig:sern-av4]{AV4} · Consulta dados autorizados, trata erro de
 escrita e preserva pacote anterior.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t04]{T04}. Ação de exportação, destino local, escopo
+ \textbf{Interface.} C · \hyperref[fig:sern-t04]{T04}. Ação de exportação, destino local, escopo
 autorizado e exemplos de sucesso e erro.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC06/AV4 cobrem autorização, erro de escrita e
+ \textbf{Síntese.} \textbf{Coberto.} UC06/AV4 cobrem autorização, erro de escrita e
 preservação do pacote anterior. Formatos seguem D04. \\[3pt]
 \textbf{RNF01}\newline\hyperlink{ac-sern-RNF01}{AC-RNF01} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc02]{UC02}, \hyperref[uc:sern-uc03]{UC03},
+\textbf{UC.} C · \hyperref[uc:sern-uc02]{UC02}, \hyperref[uc:sern-uc03]{UC03},
 \hyperref[uc:sern-uc04]{UC04}, \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · ParticoesMIND, ConfiguracaoExperimento e TentativaExecucao
+ \textbf{Estrutura.} C · ParticoesMIND, ConfiguracaoExperimento e TentativaExecucao
 \(\to\) Registros e artefatos
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr2]{TR2}, \hyperref[fig:sern-tr3]{TR3},
+ \textbf{Seq.} C · \hyperref[fig:sern-tr2]{TR2}, \hyperref[fig:sern-tr3]{TR3},
 \hyperref[fig:sern-av3]{AV3}, \hyperref[fig:sern-av4]{AV4} · Pares, escolhas congeladas, semente e vínculo
 de artefatos dão base à reconstrução.
-\newline\textbf{Interface v0.2.} P · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t02]{T02},
+ \textbf{Interface.} P · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t02]{T02},
 \hyperref[fig:sern-t04]{T04}, \hyperref[fig:sern-interface-arquitetura]{Arquitetura}. Manifesto, semente e
 saída identificados. O exemplo não associa uma versão de ambiente a cada saída.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} Casos de uso e UML vinculam insumos, configuração e
+ \textbf{Síntese.} \textbf{Coberto.} Casos de uso e UML vinculam insumos, configuração e
 artefatos. A tolerância depende do piloto D06. \\[3pt]
 \textbf{RNF02}\newline\hyperlink{ac-sern-RNF02}{AC-RNF02} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc03]{UC03},
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc03]{UC03},
 \hyperref[uc:sern-uc04]{UC04}
-\newline\textbf{Classes e componentes.} C · ParticoesMIND, RotulosTeste e CalculadorMetricas \(\to\)
+ \textbf{Estrutura.} C · ParticoesMIND, RotulosTeste e CalculadorMetricas \(\to\)
 contrato Rótulos do teste
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr2]{TR2}, \hyperref[fig:sern-tr3]{TR3},
+ \textbf{Seq.} C · \hyperref[fig:sern-tr2]{TR2}, \hyperref[fig:sern-tr3]{TR3},
 \hyperref[fig:sern-av1]{AV1}, \hyperref[fig:sern-av2]{AV2} · Ajuste e seleção usam as etapas autorizadas.
 AV1 pontua e AV2 consome relevância depois do ranking.
-\newline\textbf{Interface v0.2.} NA · \hyperref[fig:sern-interface-arquitetura]{Arquitetura}. Isolamento
+ \textbf{Interface.} NA · \hyperref[fig:sern-interface-arquitetura]{Arquitetura}. Isolamento
 interno do motor, explicado na figura auxiliar do fluxo de teste.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC01/UC03/UC04 verificados. TR2/TR3 restringem
+ \textbf{Síntese.} \textbf{Coberto.} UC01/UC03/UC04 verificados. TR2/TR3 restringem
 seleção e ajustes. AV1 pontua sem relevância e AV2 lê os rótulos após o ranking. \\[3pt]
 \textbf{RNF03}\newline\hyperlink{ac-sern-RNF03}{AC-RNF03} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc02]{UC02},
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc02]{UC02},
 \hyperref[uc:sern-uc03]{UC03}, \hyperref[uc:sern-uc04]{UC04}, \hyperref[uc:sern-uc05]{UC05},
 \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · LoteExperimental, TentativaExecucao, Avaliacao e
+ \textbf{Estrutura.} C · LoteExperimental, TentativaExecucao, Avaliacao e
 ComparacaoFatorial \(\to\) Registros
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr3]{TR3},
+ \textbf{Seq.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr3]{TR3},
 \hyperref[fig:sern-tr4]{TR4}, \hyperref[fig:sern-av2]{AV2}, \hyperref[fig:sern-av3]{AV3},
 \hyperref[fig:sern-av4]{AV4} · Os IDs conectam configuração, eventos, modelo, resultados e pacote.
-\newline\textbf{Interface v0.2.} P · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t02]{T02},
+ \textbf{Interface.} P · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t02]{T02},
 \hyperref[fig:sern-t03]{T03}, \hyperref[fig:sern-t04]{T04}. IDs de configuração, lote e tentativa presentes.
 Os exemplos não exibem a trilha integral do pacote até seus insumos.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC01--UC06 e a modelagem ligam manifesto, parâmetros,
+ \textbf{Síntese.} \textbf{Coberto.} UC01--UC06 e a modelagem ligam manifesto, parâmetros,
 execução, resultados e pacote. \\[3pt]
 \textbf{RNF04}\newline\hyperlink{ac-sern-RNF04}{AC-RNF04} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc03]{UC03},
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc03]{UC03},
 \hyperref[uc:sern-uc04]{UC04}, \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · PreparadorMIND e TentativaExecucao \(\to\) Gestão, persistência
+ \textbf{Estrutura.} C · PreparadorMIND e TentativaExecucao \(\to\) Gestão, persistência
 e exportação
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr2]{TR2},
+ \textbf{Seq.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr2]{TR2},
 \hyperref[fig:sern-tr3]{TR3}, \hyperref[fig:sern-tr4]{TR4}, \hyperref[fig:sern-av2]{AV2},
 \hyperref[fig:sern-av4]{AV4} · Fluxos bloqueiam falha, registram diagnóstico e preservam artefatos
 completos.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t02]{T02}, \hyperref[fig:sern-t03]{T03},
+ \textbf{Interface.} C · \hyperref[fig:sern-t02]{T02}, \hyperref[fig:sern-t03]{T03},
 \hyperref[fig:sern-t04]{T04}. Entrada inválida, falha de memória, orientação para nova tentativa e erro de
 escrita.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC e sequências descrevem diagnóstico, preservação de
+ \textbf{Síntese.} \textbf{Coberto.} UC e sequências descrevem diagnóstico, preservação de
 artefatos e recuperação. \\[3pt]
 \textbf{RNF05}\newline\hyperlink{ac-sern-RNF05}{AC-RNF05} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc03]{UC03}, \hyperref[uc:sern-uc04]{UC04}
-\newline\textbf{Classes e componentes.} P · TentativaExecucao e Treinador \(\to\) Treino e núcleo
-\newline\textbf{Sequência.} P · \hyperref[fig:sern-tr2]{TR2}, \hyperref[fig:sern-tr4]{TR4} · Há ambiente,
+\textbf{UC.} C · \hyperref[uc:sern-uc03]{UC03}, \hyperref[uc:sern-uc04]{UC04}
+ \textbf{Estrutura.} P · TentativaExecucao e Treinador \(\to\) Treino e núcleo
+ \textbf{Seq.} P · \hyperref[fig:sern-tr2]{TR2}, \hyperref[fig:sern-tr4]{TR4} · Há ambiente,
 tempo e exceções. Medição de RAM, VRAM, armazenamento e custo por condição depende do piloto.
-\newline\textbf{Interface v0.2.} P · \hyperref[fig:sern-t03]{T03}. Tempo decorrido e falha de memória
+ \textbf{Interface.} P · \hyperref[fig:sern-t03]{T03}. Tempo decorrido e falha de memória
 ilustrados. As medições por etapa, condição e dispositivo cabem ao piloto.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} A especificação AC-RNF05/D06 descreve medições e
+ \textbf{Síntese.} \textbf{Coberto.} A especificação AC-RNF05/D06 descreve medições e
 contingência. A modelagem representa acompanhamento e falhas de recursos. \\[3pt]
 \textbf{RNF06}\newline\hyperlink{ac-sern-RNF06}{AC-RNF06} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc02]{UC02},
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc02]{UC02},
 \hyperref[uc:sern-uc03]{UC03}, \hyperref[uc:sern-uc04]{UC04}, \hyperref[uc:sern-uc05]{UC05},
 \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · Painel do Pesquisador e Operação local \(\to\) Gestão
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr4]{TR4},
+ \textbf{Estrutura.} C · Painel do Pesquisador e Operação local \(\to\) Gestão
+ \textbf{Seq.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-tr4]{TR4},
 \hyperref[fig:sern-av4]{AV4} · A operação vincula ações e saídas do motor às vistas do pesquisador.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t02]{T02},
+ \textbf{Interface.} C · \hyperref[fig:sern-t01]{T01}, \hyperref[fig:sern-t02]{T02},
 \hyperref[fig:sern-t03]{T03}, \hyperref[fig:sern-t04]{T04}, \hyperref[fig:sern-rankings]{Rankings}. Ações
 locais, estados e subvisão identificados na representação estática do percurso.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} O fluxo local está especificado nos UC e na Operação
+ \textbf{Síntese.} \textbf{Coberto.} O fluxo local está especificado nos UC e na Operação
 local. A avaliação de usabilidade do software segue AC-RNF06. \\[3pt]
 \textbf{RNF07}\newline\hyperlink{ac-sern-RNF07}{AC-RNF07} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc03]{UC03},
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc03]{UC03},
 \hyperref[uc:sern-uc04]{UC04}, \hyperref[uc:sern-uc05]{UC05}, \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · Orquestrador e RepositorioExperimental \(\to\) Operação local e
+ \textbf{Estrutura.} C · Orquestrador e RepositorioExperimental \(\to\) Operação local e
 Registros
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-av1]{AV1},
+ \textbf{Seq.} C · \hyperref[fig:sern-tr1]{TR1}, \hyperref[fig:sern-av1]{AV1},
 \hyperref[fig:sern-av2]{AV2}, \hyperref[fig:sern-av4]{AV4} · As linhas de vida separam painel, orquestração,
 cálculo e armazenamento. A entrada por CLI está no diagrama de componentes.
-\newline\textbf{Interface v0.2.} NA · \hyperref[fig:sern-interface-arquitetura]{Arquitetura}. Propriedade
+ \textbf{Interface.} NA · \hyperref[fig:sern-interface-arquitetura]{Arquitetura}. Propriedade
 estrutural ilustrada pelas entradas independentes painel/CLI, pelo motor e pelos registros.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC01/UC03--UC06 verificados. A modelagem define
+ \textbf{Síntese.} \textbf{Coberto.} UC01/UC03--UC06 verificados. A modelagem define
 Operação local e Registros. A integração e a persistência físicas seguem D02/D04. \\[3pt]
 \textbf{RNF08}\newline\hyperlink{ac-sern-RNF08}{AC-RNF08} &
-\textbf{Casos de uso.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc06]{UC06}
-\newline\textbf{Classes e componentes.} C · ExportadorEvidencias e RepositorioExperimental \(\to\)
+\textbf{UC.} C · \hyperref[uc:sern-uc01]{UC01}, \hyperref[uc:sern-uc06]{UC06}
+ \textbf{Estrutura.} C · ExportadorEvidencias e RepositorioExperimental \(\to\)
 Persistência e exportação
-\newline\textbf{Sequência.} C · \hyperref[fig:sern-av4]{AV4} · Pacote filtrado, consulta detalhada local e
+ \textbf{Seq.} C · \hyperref[fig:sern-av4]{AV4} · Pacote filtrado, consulta detalhada local e
 bloqueio para conteúdo restrito.
-\newline\textbf{Interface v0.2.} C · \hyperref[fig:sern-t04]{T04}. Destino, escopo permitido e exclusão
+ \textbf{Interface.} C · \hyperref[fig:sern-t04]{T04}. Destino, escopo permitido e exclusão
 explícita de conteúdo bruto e identificadores.
-\newline\textbf{Síntese documental.} \textbf{Coberto.} UC01/UC06 e AV4 documentam uso local, filtragem e
+ \textbf{Síntese.} \textbf{Coberto.} UC01/UC06 e AV4 documentam uso local, filtragem e
 governança de derivados. \\[3pt]
 \end{longtable}
 \endgroup
@@ -280,7 +280,7 @@ origem como erro, e distinguir as contagens brutas das avaliáveis pelo RF09.
 \par\medskip\noindent\hypertarget{ac-sern-RF04}{\textbf{AC-RF04.}}
 Conferir a apresentação e o registro dos fatores de A (0,0), B (1,0), C (0,1) e D (1,1). Rejeitar uma
 configuração carregada que associe a condição a fatores incompatíveis. Com parâmetros controlados,
-confrontar os escores de A--D com a função de a Seção 4.5.6, incluindo histórico vazio, ID novo e menções
+confrontar os escores de A--D com a função da Equação~\eqref{eq:met-pontuacao}, incluindo histórico vazio, ID novo e menções
 distintas por tipo. Identificar uma seleção parcial e impedir que ela seja apresentada como lote fatorial
 concluído.
 
@@ -321,7 +321,7 @@ Verificar os sete contrastes com dados de referência e conferir uma sequência 
 com usuários de tamanhos diferentes e repetição de agrupamento. Repetir a análise com mesma entrada e mesma
 semente para conferir os intervalos. Retirar uma condição ou alterar a lista ou a população de uma execução
 e verificar que a comparação é bloqueada com causa identificável. Se forem adotados testes de hipóteses para
-múltiplos contrastes, verificar a correção definida no plano científico, conforme a Seção 4.6.3 e D07.
+múltiplos contrastes, verificar a correção definida no plano científico, conforme a Seção~\ref{subsec:met-estatistica} e D07.
 
 \par\medskip\noindent\hypertarget{ac-sern-RF11}{\textbf{AC-RF11.}}
 Abrir uma execução concluída pelo histórico, verificar IDs, denominador e valores de duas métricas nos

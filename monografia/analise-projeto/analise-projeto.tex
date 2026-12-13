@@ -7,7 +7,23 @@
         \caption{#2}
         \label{#3}
         \includegraphics[width=\linewidth,height=215mm,keepaspectratio]{#1}
-        \fonte{Elaboração própria (2026).}
+        \par\smallskip
+        {\raggedright\footnotesize Fonte: elaboração própria (2026).\par}
+    \end{figure}%
+}
+
+\newcommand{\parFigurasSern}[7]{%
+    \begin{figure}[H]
+        \centering
+        \caption{#3}
+        \label{#4}
+        \includegraphics[width=#1]{#2}\par
+        \smallskip
+        \caption{#6}
+        \label{#7}
+        \includegraphics[width=#1]{#5}\par
+        \smallskip
+        {\raggedright\footnotesize Fonte das duas figuras: elaboração própria (2026).\par}
     \end{figure}%
 }
 
